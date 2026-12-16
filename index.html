@@ -1,139 +1,252 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="fogo">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Game of Thrones</title>
-
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game of Thrones · tributo de fã por NBK's Web</title>
+<meta name="description" content="Um tributo de fã ao mundo de As Crônicas de Gelo e Fogo: linha do tempo de Westeros, casas, mapa interativo, laços de sangue e quiz. Desenvolvido por NBK's Web.">
+<meta name="theme-color" content="#07080a">
+<meta property="og:title" content="Game of Thrones · tributo de fã">
+<meta property="og:description" content="Linha do tempo, casas, mapa interativo e quiz. Ilustrado inteiramente em código.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://my-got-project.vercel.app/og.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/CormorantGaramond-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<script>try{var t=localStorage.getItem('got-tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-<header class="nav">
-  <div class="nav-content">
-    <h2>GOT</h2>
-    <nav>
-      <a href="https://github.com/PRADOZZZ">GitHub</a>
-      <a href="https://www.instagram.com/nbk_pradoz/">Instagram</a>
-      <a href="https://www.linkedin.com/in/pradoz/">LinkedIn</a>
-    </nav>
+<header class="nav" id="topo">
+  <a class="brand" href="#home" aria-label="GOT, voltar ao início">GOT</a>
+  <nav class="nav-links" aria-label="Seções">
+    <a href="#historia">Linha do Tempo</a>
+    <a href="#casas">Casas</a>
+    <a href="#mapa">Mapa</a>
+    <a href="#lacos">Laços</a>
+    <a href="#trailers">Trailers</a>
+    <a href="#atividades">Quiz</a>
+  </nav>
+  <div class="nav-tools">
+    <div class="theme" role="group" aria-label="Tema do site">
+      <button type="button" data-set-theme="gelo" aria-pressed="false">Gelo</button>
+      <button type="button" data-set-theme="fogo" aria-pressed="true">Fogo</button>
+    </div>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu"><span class="sr">Abrir menu</span><i></i><i></i></button>
   </div>
 </header>
 
-<section class="hero" id="home">
-  <div class="overlay"></div>
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Menu">
+    <a href="#historia">Linha do Tempo</a>
+    <a href="#casas">Casas</a>
+    <a href="#mapa">Mapa</a>
+    <a href="#lacos">Laços de sangue</a>
+    <a href="#trailers">Trailers</a>
+    <a href="#atividades">Quiz</a>
+  </nav>
+  <div class="menu-social mono">
+    <a href="https://github.com/PRADOZZZ" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.instagram.com/nbk_pradoz/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.linkedin.com/in/pradoz/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</div>
+
+<main id="conteudo">
+
+<section class="hero" id="home" data-section="hero" aria-labelledby="hero-title">
+  <svg class="throne" id="throne" viewBox="0 0 1200 760" aria-hidden="true"></svg>
+  <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+  <div class="veil" aria-hidden="true"></div>
   <div class="hero-content">
-    <h1>Game of Thrones</h1>
-    <p>O inverno está chegando</p>
-    <button onclick="document.querySelector('#historia').scrollIntoView({behavior: 'smooth'})">Explorar</button>
+    <h1 id="hero-title"><span class="h1-line">Game of Thrones</span><span class="h1-sub">As Crônicas de Gelo e Fogo</span></h1>
+    <p class="sub">O inverno está chegando</p>
+    <a class="btn btn-red" href="#historia">Explorar <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"/></svg></a>
+  </div>
+  <div class="hero-foot mono">
+    <span>Tributo de fã · sem vínculo com a HBO</span>
+    <span class="tech-note">O trono é desenhado em código, espada por espada</span>
+  </div>
+  <span class="tech" aria-hidden="true">SVG gerado · canvas 60fps</span>
+</section>
+
+<section class="section" id="historia" data-section="linha-do-tempo" aria-labelledby="t-historia">
+  <div class="s-head">
+    <p class="eyebrow mono">I · A história</p>
+    <h2 id="t-historia">Linha do Tempo de Westeros</h2>
+    <p class="lead">Explore os eventos que moldaram o mundo de Game of Thrones, da chegada dos Primeiros Homens à Guerra dos Cinco Reis. Abra cada marco para ler o que a série não contou.</p>
+  </div>
+  <span class="tech" aria-hidden="true">GSAP ScrollTrigger · rolagem horizontal fixada</span>
+  <div class="tl" id="tl">
+    <div class="tl-rail" aria-hidden="true"><i class="tl-progress"></i></div>
+    <ol class="tl-track" id="tl-track"></ol>
   </div>
 </section>
 
-<section class="section" id="historia">
-  <h2>Linha do Tempo de Westeros</h2>
-  <p>Explore os eventos e segredos que moldaram o mundo de Game of Thrones, desde a Longa Noite até o início da série. Descubra o que as séries não revelaram.</p>
-  <div class="timeline">
-    <div class="timeline-item">
-      <h3>~12.000 anos AC: A Longa Noite</h3>
-      <p>A Longa Noite foi um período de escuridão e frio extremo causado pelos White Walkers. Os Primeiros Homens e os Filhos da Floresta lutaram juntos para sobreviver.</p>
-      <button class="expand-btn">Saiba Mais</button>
-      <div class="extra-info" style="display: none;">
-        <p>Durante a Longa Noite, o sol desapareceu por gerações, e os White Walkers marcharam pelo continente. Os Filhos da Floresta usaram magia antiga para ajudar os Primeiros Homens a construir a Muralha e selar os White Walkers além dela.</p>
+<section class="section" id="casas" data-section="casas" aria-labelledby="t-casas">
+  <div class="s-head">
+    <p class="eyebrow mono">II · As casas</p>
+    <h2 id="t-casas">Nove casas, nove temperamentos</h2>
+    <p class="lead">Cada emblema foi desenhado do zero, linha por linha. Vire o cartão para ler a história da casa.</p>
+  </div>
+  <span class="tech" aria-hidden="true">SVG à mão · cartão 3D com teclado</span>
+  <ul class="houses" id="houses"></ul>
+  <p class="fine mono">Emblemas originais, interpretados a partir das descrições dos livros.</p>
+</section>
+
+<section class="section section-wide" id="mapa" data-section="mapa" aria-labelledby="t-mapa">
+  <div class="s-head">
+    <p class="eyebrow mono">III · O mundo conhecido</p>
+    <h2 id="t-mapa">Mapa dos Sete Reinos</h2>
+    <p class="lead">Clique num lugar para ler sobre ele, ou escolha uma jornada para ver o caminho de um personagem. Arraste para mover e use os botões para aproximar.</p>
+  </div>
+  <span class="tech" aria-hidden="true">SVG interativo · zoom e arrasto</span>
+  <div class="map-ui">
+    <div class="map-frame" id="map-frame">
+      <div class="map-inner" id="map-inner">
+        <svg class="map-svg" id="map-svg" viewBox="0 0 1000 800" role="img" aria-label="Mapa ilustrado de Westeros e da costa oeste de Essos"></svg>
+        <div class="map-pins" id="map-pins"></div>
+      </div>
+      <div class="map-zoom">
+        <button type="button" data-zoom="1" aria-label="Aproximar">+</button>
+        <button type="button" data-zoom="-1" aria-label="Afastar">−</button>
+        <button type="button" data-zoom="0" aria-label="Ver o mapa inteiro">⤢</button>
       </div>
     </div>
-    <div class="timeline-item">
-      <h3>~8.000 anos AC: Construção da Muralha</h3>
-      <p>Os Primeiros Homens e os Filhos da Floresta construíram a Muralha para proteger Westeros dos White Walkers.</p>
-      <button class="expand-btn">Saiba Mais</button>
-      <div class="extra-info" style="display: none;">
-        <p>A Muralha, feita de gelo e magia, se estende por 300 milhas de costa a costa. Foi erguida com a ajuda dos gigantes e dragões dos Filhos da Floresta. A Patrulha da Noite foi criada para guardá-la.</p>
+    <aside class="map-side" aria-live="polite">
+      <div class="journeys" role="group" aria-label="Jornadas">
+        <p class="mono">Jornadas</p>
+        <button type="button" data-route="ned" aria-pressed="false">Eddard: do Norte à capital</button>
+        <button type="button" data-route="jon" aria-pressed="false">Jon: rumo à Muralha</button>
+        <button type="button" data-route="dany" aria-pressed="false">Daenerys: do exílio a Pedra do Dragão</button>
       </div>
-    </div>
-    <div class="timeline-item">
-      <h3>~6.000 anos AC: Chegada dos Ândalos</h3>
-      <p>Os Ândalos invadiram Westeros, trazendo cavalos, ferro e os Sete Deuses, conquistando grande parte do continente.</p>
-      <button class="expand-btn">Saiba Mais</button>
-      <div class="extra-info" style="display: none;">
-        <p>Os Ândalos vieram de Essos, trazendo tecnologia superior como aço valiriano. Eles estabeleceram o sistema feudal e converteram muitos ao culto dos Sete. As casas antigas, como Stark e Lannister, descendem dessa era.</p>
+      <div class="place" id="place">
+        <p class="mono" id="place-region">Escolha um lugar</p>
+        <h3 id="place-name">Westeros</h3>
+        <p id="place-text">O continente dos Sete Reinos, governado do Trono de Ferro em Porto Real. A leste, do outro lado do Mar Estreito, fica Essos.</p>
       </div>
-    </div>
-    <div class="timeline-item">
-      <h3>~300 anos AC: A Conquista de Aegon</h3>
-      <p>Aegon Targaryen e suas irmãs conquistaram os Sete Reinos, unificando Westeros sob o Trono de Ferro.</p>
-      <button class="expand-btn">Saiba Mais</button>
-      <div class="extra-info" style="display: none;">
-        <p>Aegon, o Conquistador, montado em Balerion, o Terror Negro, queimou cidades rebeldes. Ele forjou o Trono de Ferro com as espadas dos reis derrotados. As casas Targaryen, Velaryon e Celtigar o apoiaram.</p>
-      </div>
-    </div>
-    <div class="timeline-item">
-      <h3>~200 anos AC: A Dança dos Dragões</h3>
-      <p>Uma guerra civil entre os Targaryen que quase destruiu a dinastia. Irmão contra irmã, dragão contra dragão.</p>
-      <button class="expand-btn">Saiba Mais</button>
-      <div class="extra-info" style="display: none;">
-        <p>Aegon II e Rhaenyra disputaram o trono. Dragões como Vhagar e Caraxes lutaram em batalhas aéreas. A guerra matou milhares e enfraqueceu os Targaryen, levando à extinção dos dragões por um tempo.</p>
-      </div>
-    </div>
-    <div class="timeline-item">
-      <h3>~280 anos AC: A Rebelião de Robert</h3>
-      <p>Robert Baratheon liderou uma revolta contra o Rei Louco, Aerys II Targaryen, culminando na Batalha dos Sinos e no fim da dinastia Targaryen.</p>
-      <button class="expand-btn">Saiba Mais</button>
-      <div class="extra-info" style="display: none;">
-        <p>Aerys planejava queimar Porto Real. Eddard Stark e Robert lideraram a rebelião. Jon Arryn, Tywin Lannister e outros se juntaram. A Batalha do Tridente selou a vitória, mas deixou cicatrizes profundas.</p>
-      </div>
-    </div>
-    <div class="timeline-item">
-      <h3>298 anos AC: Início da Série</h3>
-      <p>Eddard Stark é nomeado Mão do Rei. Intrigas políticas começam a se desenrolar em Porto Real.</p>
-      <button class="expand-btn">Saiba Mais</button>
-      <div class="extra-info" style="display: none;">
-        <p>Ned Stark descobre a verdade sobre os filhos de Cersei. A guerra iminente com Daenerys e os White Walkers começa a se formar. O Norte se prepara para o inverno literal e metafórico.</p>
-      </div>
-    </div>
-    <div class="timeline-item">
-      <h3>299-300 anos AC: Eventos da Série</h3>
-      <p>Guerra dos Cinco Reis, invasão dos White Walkers, e a luta pelo Trono de Ferro.</p>
-      <button class="expand-btn">Saiba Mais</button>
-      <div class="extra-info" style="display: none;">
-        <p>Daenerys reconquista Westeros com dragões. Jon Snow descobre sua herança. Bran se torna o Rei, unindo os reinos contra ameaças maiores. O inverno finalmente chega.</p>
-      </div>
-    </div>
+    </aside>
   </div>
 </section>
 
-<section class="section" id="trailers">
-  <h2>Trailers Oficiais</h2>
-  <div class="trailers-grid">
-    <div class="trailer">
-      <h3>Game of Thrones - Temporada 1</h3>
-      <iframe width="560" height="315" src="https://www.youtube.com/embed/bjqEWgDVPe0" frameborder="0" allowfullscreen></iframe>
-    </div>
-    <div class="trailer">
-      <h3>House of the Dragon - Temporada 1</h3>
-      <iframe width="560" height="315" src="https://www.youtube.com/embed/DotnJ7tTA34" frameborder="0" allowfullscreen></iframe>
-    </div>
-    <div class="trailer">
-      <h3>Tales of the Seven Kingdoms</h3>
-      <iframe width="560" height="315" src="https://youtu.be/UPFRItMOgPo?si=XsJ6d0K28pvZNcod" frameborder="0" allowfullscreen></iframe>
-    </div>
+<section class="section" id="lacos" data-section="lacos" aria-labelledby="t-lacos">
+  <div class="s-head">
+    <p class="eyebrow mono">IV · Laços de sangue</p>
+    <h2 id="t-lacos">Quem é quem, e quem deve a quem</h2>
+    <p class="lead">Passe o cursor ou navegue com o teclado por um nome para acender as ligações dele. Contém revelações da série.</p>
+  </div>
+  <span class="tech" aria-hidden="true">Grafo em SVG · filtros e foco</span>
+  <div class="graph-filters" role="group" aria-label="Filtrar por casa" id="graph-filters"></div>
+  <div class="graph-ui">
+    <div class="graph-wrap"><svg class="graph" id="graph" viewBox="0 0 1000 640" aria-hidden="true"></svg><div class="graph-nodes" id="graph-nodes"></div></div>
+    <aside class="graph-side" aria-live="polite">
+      <p class="mono" id="g-house">Escolha um personagem</p>
+      <h3 id="g-name">Westeros</h3>
+      <ul id="g-links" class="g-links"><li>Cada linha liga duas pessoas: sangue, casamento, segredo ou conflito.</li></ul>
+      <ul class="legend mono" aria-label="Legenda">
+        <li><i class="l-sangue"></i>Sangue</li><li><i class="l-casamento"></i>Casamento ou noivado</li><li><i class="l-segredo"></i>Segredo</li><li><i class="l-conflito"></i>Conflito</li>
+      </ul>
+    </aside>
   </div>
 </section>
 
-<section class="section" id="atividades">
-  <h2>QUIZ</h2>
+<section class="section" id="trailers" data-section="trailers" aria-labelledby="t-trailers">
+  <div class="s-head">
+    <p class="eyebrow mono">V · Na tela</p>
+    <h2 id="t-trailers">Trailers Oficiais</h2>
+    <p class="lead">O vídeo só carrega quando você clica, para a página abrir rápido.</p>
+  </div>
+  <span class="tech" aria-hidden="true">Vídeo sob demanda · zero peso inicial</span>
+  <div class="trailers">
+    <article class="trailer">
+      <button type="button" class="facade" data-yt="bjqEWgDVPe0" aria-label="Assistir ao trailer de Game of Thrones, temporada 1">
+        <span class="mono">2011 · HBO</span><strong>Game of Thrones</strong><em>Temporada 1</em><i class="play" aria-hidden="true"></i>
+      </button>
+    </article>
+    <article class="trailer">
+      <button type="button" class="facade" data-yt="DotnJ7tTA34" aria-label="Assistir ao trailer de House of the Dragon, temporada 1">
+        <span class="mono">2022 · HBO</span><strong>House of the Dragon</strong><em>Temporada 1</em><i class="play" aria-hidden="true"></i>
+      </button>
+    </article>
+    <article class="trailer">
+      <button type="button" class="facade" data-yt="UPFRItMOgPo" aria-label="Assistir ao trailer de Tales of the Seven Kingdoms">
+        <span class="mono">HBO</span><strong>Tales of the Seven Kingdoms</strong><em>Trailer</em><i class="play" aria-hidden="true"></i>
+      </button>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="atividades" data-section="quiz" aria-labelledby="t-quiz">
+  <div class="s-head">
+    <p class="eyebrow mono">VI · Atividades</p>
+    <h2 id="t-quiz">QUIZ</h2>
+    <p class="lead">Teste o que você sabe, ou descubra a qual casa você pertence.</p>
+  </div>
+  <span class="tech" aria-hidden="true">Estado em JS puro · acessível por teclado</span>
   <div class="quiz">
-    <h3>Quiz: Você é um verdadeiro fã?</h3>
-    <div id="quiz-container">
-      
+    <div class="quiz-tabs" role="tablist" aria-label="Modo do quiz">
+      <button type="button" role="tab" id="tab-fa" aria-selected="true" aria-controls="quiz-fa">Você é um verdadeiro fã?</button>
+      <button type="button" role="tab" id="tab-casa" aria-selected="false" aria-controls="quiz-casa" tabindex="-1">Qual casa é a sua?</button>
     </div>
-    <button id="start-quiz">Iniciar Quiz</button>
+    <div class="quiz-panel" role="tabpanel" id="quiz-fa" aria-labelledby="tab-fa">
+      <div id="quiz-container" class="quiz-body">
+        <h3>Quiz: Você é um verdadeiro fã?</h3>
+        <p>Dez perguntas sobre Westeros. Depois de cada resposta, você lê a explicação.</p>
+        <button type="button" class="btn btn-red" id="start-quiz">Iniciar Quiz</button>
+      </div>
+    </div>
+    <div class="quiz-panel" role="tabpanel" id="quiz-casa" aria-labelledby="tab-casa" hidden>
+      <div id="house-quiz" class="quiz-body">
+        <h3>Qual casa é a sua?</h3>
+        <p>Seis escolhas, sem resposta certa. No fim, a casa que mais combina com você.</p>
+        <button type="button" class="btn btn-red" id="start-house">Descobrir minha casa</button>
+      </div>
+    </div>
   </div>
 </section>
 
-<footer>
-  <p> © PRADOZ</p>
+<section class="section bastidores" id="bastidores" data-section="bastidores" aria-labelledby="t-bast">
+  <div class="bast-grid">
+    <div>
+      <p class="eyebrow mono">Bastidores</p>
+      <h2 id="t-bast">Feito à mão, do trono ao último emblema</h2>
+      <p class="lead">Este site não usa nenhuma foto: o trono, os emblemas, o mapa e o grafo são desenhados em código. Ligue o modo bastidores para ver a técnica por trás de cada seção.</p>
+      <div class="bast-actions">
+        <button type="button" class="btn btn-line" id="tech-toggle" aria-pressed="false">Ligar modo bastidores</button>
+        <a class="btn btn-red" href="https://wa.me/5511941055353?text=Ol%C3%A1%2C%20vi%20o%20site%20de%20Game%20of%20Thrones%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">Quero um site assim</a>
+      </div>
+    </div>
+    <ul class="bast-list">
+      <li><strong>Ilustração em código</strong><span>Trono, emblemas, mapa e grafo em SVG gerado. Nenhum arquivo de imagem.</span></li>
+      <li><strong>Animação a 60 quadros</strong><span>GSAP e canvas, só com transform e opacidade. A neve para quando sai da tela.</span></li>
+      <li><strong>Acessível</strong><span>Tudo funciona pelo teclado e com leitor de tela, e respeita quem prefere menos movimento.</span></li>
+      <li><strong>Leve</strong><span>Fontes no próprio servidor e vídeos que só carregam no clique.</span></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="foot-top">
+    <p class="foot-brand">GOT</p>
+    <p class="foot-cred">Desenvolvido por <a href="https://www.instagram.com/nbk_pradoz/" target="_blank" rel="noopener">NBK's Web</a> · Eduardo Prado</p>
+    <nav class="foot-social mono" aria-label="Redes sociais">
+      <a href="https://github.com/PRADOZZZ" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.instagram.com/nbk_pradoz/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.linkedin.com/in/pradoz/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <p class="foot-legal">Projeto de fã, sem fins lucrativos e sem vínculo com a HBO ou com George R. R. Martin. Game of Thrones e As Crônicas de Gelo e Fogo pertencem aos seus donos. Todas as ilustrações deste site são originais.</p>
+  <p class="foot-copy mono">© PRADOZ</p>
 </footer>
 
-<script src="app.js"></script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="js/data.js" defer></script>
+<script src="js/emblems.js" defer></script>
+<script src="js/app.js" defer></script>
 </body>
 </html>
