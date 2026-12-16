@@ -78,10 +78,18 @@
     <h2 id="t-historia">Linha do Tempo de Westeros</h2>
     <p class="lead">Explore os eventos que moldaram o mundo de Game of Thrones, da chegada dos Primeiros Homens à Guerra dos Cinco Reis. Abra cada marco para ler o que a série não contou.</p>
   </div>
-  <span class="tech" aria-hidden="true">GSAP ScrollTrigger · rolagem horizontal fixada</span>
+  <span class="tech" aria-hidden="true">Rolagem nativa · scroll-snap · arrastar com o mouse</span>
   <div class="tl" id="tl">
     <div class="tl-rail" aria-hidden="true"><i class="tl-progress"></i></div>
-    <ol class="tl-track" id="tl-track"></ol>
+    <ol class="tl-track" id="tl-track" tabindex="0" aria-label="Eventos da linha do tempo. Use as setas do teclado para percorrer."></ol>
+    <div class="tl-controls">
+      <p class="tl-hint mono" aria-hidden="true">Arraste para o lado <span>→</span></p>
+      <div class="tl-bar" aria-hidden="true"><i id="tl-bar"></i></div>
+      <div class="tl-arrows">
+        <button type="button" id="tl-prev" aria-label="Evento anterior">←</button>
+        <button type="button" id="tl-next" aria-label="Próximo evento">→</button>
+      </div>
+    </div>
   </div>
 </section>
 

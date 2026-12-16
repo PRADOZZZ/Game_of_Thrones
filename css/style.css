@@ -93,13 +93,28 @@ p{text-wrap:pretty}
 .tech-on .tech{display:block}
 .tech-on [data-section]{outline:1px dashed color-mix(in srgb,var(--accent) 22%,transparent);outline-offset:-12px}
 
-/* linha do tempo */
-.tl{position:relative}
-.tl-rail{position:absolute;left:0;right:0;top:34px;height:1px;background:var(--border)}
-.tl-progress{position:absolute;inset:0;background:var(--accent);transform:scaleX(0);transform-origin:left}
-.tl-track{list-style:none;padding:0;display:flex;gap:28px;width:max-content}
-.tl-item{position:relative;width:min(380px,78vw);padding-top:72px}
-.tl-item::before{content:"";position:absolute;left:0;top:28px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:1px solid var(--accent)}
+/* linha do tempo: rolagem lateral nativa, a página nunca fica presa */
+#historia{--tlpad:max(var(--pad),calc((100vw - 1440px)/2 + var(--pad)));max-width:none;padding-inline:var(--tlpad)}
+.tl{position:relative;margin-inline:calc(var(--tlpad) * -1)}
+.tl-rail{display:none}
+.tl-track{list-style:none;margin:0;display:flex;gap:28px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:0 var(--tlpad) 8px;scroll-padding-inline:var(--tlpad);scrollbar-width:none;cursor:grab}
+.tl-track::-webkit-scrollbar{display:none}
+.tl-track.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.tl-track:focus-visible{outline-offset:-2px}
+.tl-item{position:relative;flex:0 0 min(360px,78vw);scroll-snap-align:start;padding-top:72px}
+.tl-item::after{content:"";position:absolute;left:0;right:-28px;top:34px;height:1px;background:var(--border)}
+.tl-item:last-child::after{right:0}
+.tl-item::before{content:"";position:absolute;left:0;top:28px;z-index:1;width:13px;height:13px;border-radius:50%;background:var(--bg);border:1px solid var(--accent)}
+.tl-controls{display:flex;align-items:center;gap:24px;margin:36px var(--tlpad) 0}
+.tl-hint{white-space:nowrap}
+.tl-hint span{display:inline-block;color:var(--accent);animation:nudge 1.8s var(--ease) infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+.tl-bar{flex:1;height:2px;background:var(--border);position:relative;overflow:hidden}
+.tl-bar i{position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+.tl-arrows{display:flex;gap:8px}
+.tl-arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--border);background:none;cursor:pointer;font-size:18px;transition:border-color .3s,background-color .3s,color .3s,opacity .3s}
+.tl-arrows button:hover:not(:disabled){border-color:var(--fg);background:var(--fg);color:var(--bg)}
+.tl-arrows button:disabled{opacity:.3;cursor:default}
 .tl-glyph{position:absolute;right:0;top:0;width:56px;height:56px;stroke:var(--muted);fill:none;stroke-width:1.2}
 .tl-date{color:var(--accent);text-transform:none}
 .tl-item h3{font-size:30px;line-height:1.05;margin:10px 0 12px}
@@ -291,11 +306,14 @@ p{text-wrap:pretty}
   .bast-list li{grid-template-columns:1fr;gap:4px}
   .options{grid-template-columns:1fr}
   .result{grid-template-columns:1fr}
-  .tl-track{flex-direction:column;width:auto;gap:44px;padding-left:28px}
-  .tl-item{width:auto;padding-top:0}
-  .tl-item::before{left:-34px;top:8px}
-  .tl-rail{left:6px;right:auto;top:0;bottom:0;width:1px;height:auto}
-  .tl-progress{transform:scaleY(0);transform-origin:top}
+  .tl{margin-inline:0}
+  .tl-track{flex-direction:column;gap:44px;overflow:visible;scroll-snap-type:none;padding:0 0 0 28px;cursor:auto}
+  .tl-item{flex:none;padding-top:0}
+  .tl-item::after{display:none}
+  .tl-item::before{left:-28px;top:8px}
+  .tl-rail{display:block;position:absolute;left:6px;top:0;bottom:0;width:1px;background:var(--border)}
+  .tl-progress{position:absolute;inset:0;background:var(--accent);transform:scaleY(0);transform-origin:top}
+  .tl-controls{display:none}
   .tl-glyph{width:44px;height:44px;top:-4px}
   .tl-item h3{padding-right:52px}
   .graph-wrap{aspect-ratio:auto;height:auto}
@@ -316,4 +334,3 @@ p{text-wrap:pretty}
   .back{transform:none;visibility:hidden}
   .card.flipped .back{visibility:visible}
 }
-#historia{max-width:none;overflow:clip;padding-inline:max(var(--pad),calc((100vw - 1440px)/2 + var(--pad)))}

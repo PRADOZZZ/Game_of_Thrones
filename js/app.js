@@ -154,6 +154,44 @@
     });
   });
 
+  (function scroller() {
+    var tr = $('#tl-track'), bar = $('#tl-bar'), prev = $('#tl-prev'), next = $('#tl-next'), hint = $('.tl-hint');
+    function wide() { return innerWidth > 920; }
+    function update() {
+      var max = tr.scrollWidth - tr.clientWidth, p = max > 0 ? tr.scrollLeft / max : 0;
+      bar.style.transform = 'scaleX(' + Math.max(0.04, p).toFixed(3) + ')';
+      prev.disabled = tr.scrollLeft < 4; next.disabled = tr.scrollLeft > max - 4;
+      if (tr.scrollLeft > 30) hint.style.opacity = '0';
+    }
+    function step(dir) {
+      var item = $('.tl-item', tr), w = item ? item.getBoundingClientRect().width + 28 : 380;
+      tr.scrollBy({ left: dir * w, behavior: reduce.matches ? 'auto' : 'smooth' });
+    }
+    prev.addEventListener('click', function () { step(-1); });
+    next.addEventListener('click', function () { step(1); });
+    tr.addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    // arrastar com o mouse (toque e trackpad já rolam de forma nativa)
+    var d = null, moved = false;
+    tr.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || !wide() || e.target.closest('button')) return;
+      d = { x: e.clientX, l: tr.scrollLeft }; moved = false;
+    });
+    addEventListener('pointermove', function (e) {
+      if (!d) return;
+      var dx = e.clientX - d.x;
+      if (!moved && Math.abs(dx) > 5) { moved = true; tr.classList.add('drag'); }
+      if (moved) tr.scrollLeft = d.l - dx;
+    });
+    addEventListener('pointerup', function () {
+      if (!d) return;
+      d = null;
+      if (moved) { tr.classList.remove('drag'); var l = tr.scrollLeft; tr.scrollLeft = l; }
+    });
+    tr.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    update();
+  })();
+
   /* ---------- Casas ---------- */
   $('#houses').innerHTML = GOT.houses.map(function (h) {
     return '<li class="house reveal"><div class="card" id="card-' + h.id + '">' +
@@ -553,17 +591,9 @@
       $$('.s-head').forEach(function (h) {
         gsap.from(h.children, { opacity: 0, y: 24, duration: 0.9, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: h, start: 'top 82%', once: true } });
       });
-      // linha do tempo
-      var tlEl = $('#tl'), trackEl = $('#tl-track');
+      // linha do tempo (sem fixar a página)
       if (c.conditions.wide) {
-        gsap.set('.tl-item', { opacity: 1, y: 0 });
-        var dist = function () { return Math.max(0, trackEl.scrollWidth - tlEl.clientWidth); };
-        var tween = gsap.to(trackEl, { x: function () { return -dist(); }, ease: 'none',
-          scrollTrigger: { trigger: '#historia', start: 'top top', end: function () { return '+=' + dist(); }, pin: true, scrub: 0.6, invalidateOnRefresh: true } });
-        gsap.fromTo('.tl-progress', { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '#historia', start: 'top top', end: function () { return '+=' + dist(); }, scrub: 0.6, invalidateOnRefresh: true } });
-        $$('.tl-glyph').forEach(function (g) {
-          gsap.fromTo(g, { rotate: -12, opacity: 0.2 }, { rotate: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: g.parentNode, containerAnimation: tween, start: 'left 85%', end: 'left 45%', scrub: true } });
-        });
+        ScrollTrigger.batch('.tl-item', { start: 'top 90%', once: true, onEnter: function (b) { gsap.to(b, { opacity: 1, y: 0, duration: 0.8, stagger: 0.08, ease: 'power3.out' }); } });
       } else {
         gsap.fromTo('.tl-progress', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '#tl', start: 'top 70%', end: 'bottom 70%', scrub: true } });
         ScrollTrigger.batch('.tl-item', { start: 'top 88%', once: true, onEnter: function (b) { gsap.to(b, { opacity: 1, y: 0, duration: 0.8, stagger: 0.08, ease: 'power3.out' }); } });
