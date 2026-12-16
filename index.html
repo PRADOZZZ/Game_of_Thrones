@@ -61,8 +61,8 @@
   <canvas class="fx" id="fx" aria-hidden="true"></canvas>
   <div class="veil" aria-hidden="true"></div>
   <div class="hero-content">
-    <h1 id="hero-title"><span class="h1-line">Game of Thrones</span><span class="h1-sub">As Crônicas de Gelo e Fogo</span></h1>
-    <p class="sub">O inverno está chegando</p>
+    <h1 id="hero-title"><span class="h1-line"><span class="h1-in">Game of</span></span><span class="h1-line h1-big"><span class="h1-in">Thrones</span><svg class="scrib scrib-under" viewBox="0 0 300 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13 C 46 6, 98 4, 150 8 S 240 15, 296 6"/><path d="M22 18 C 92 12, 176 13, 284 12"/></svg></span><span class="h1-sub">As Crônicas de Gelo e Fogo</span></h1>
+    <p class="sub hand">O inverno está chegando<svg class="scrib scrib-arrow" viewBox="0 0 70 60" aria-hidden="true"><path d="M6 4 C 30 8, 54 24, 60 52"/><path d="M47 43 L60 54 L67 39"/></svg></p>
     <a class="btn btn-red" href="#historia">Explorar <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"/></svg></a>
   </div>
   <div class="hero-foot mono">
@@ -72,11 +72,14 @@
   <span class="tech" aria-hidden="true">SVG gerado · canvas 60fps</span>
 </section>
 
+<div class="marquee" aria-hidden="true"><div class="mq-track" id="mq-track"></div></div>
+
 <section class="section" id="historia" data-section="linha-do-tempo" aria-labelledby="t-historia">
   <div class="s-head">
     <p class="eyebrow mono">I · A história</p>
     <h2 id="t-historia">Linha do Tempo de Westeros</h2>
     <p class="lead">Explore os eventos que moldaram o mundo de Game of Thrones, da chegada dos Primeiros Homens à Guerra dos Cinco Reis. Abra cada marco para ler o que a série não contou.</p>
+    <p class="hand-note" aria-hidden="true">arraste pro lado, ou use as setas →</p>
   </div>
   <span class="tech" aria-hidden="true">Rolagem nativa · scroll-snap · arrastar com o mouse</span>
   <div class="tl" id="tl">
@@ -96,25 +99,28 @@
 <section class="section" id="casas" data-section="casas" aria-labelledby="t-casas">
   <div class="s-head">
     <p class="eyebrow mono">II · As casas</p>
-    <h2 id="t-casas">Nove casas, nove temperamentos</h2>
-    <p class="lead">Cada emblema foi desenhado do zero, linha por linha. Vire o cartão para ler a história da casa.</p>
+    <h2 id="t-casas">Vinte e quatro casas, um só trono</h2>
+    <p class="lead">As nove grandes casas e as famílias que fazem a história andar. Cada emblema foi desenhado do zero, linha por linha. Vire o cartão para ler a história da casa.</p>
+    <p class="hand-note" aria-hidden="true">toque no brasão para virar a carta</p>
   </div>
   <span class="tech" aria-hidden="true">SVG à mão · cartão 3D com teclado</span>
-  <ul class="houses" id="houses"></ul>
+  <div class="chips" role="group" aria-label="Filtrar casas por região" id="house-filters"></div>
+  <ul class="houses" id="houses" aria-live="polite"></ul>
   <p class="fine mono">Emblemas originais, interpretados a partir das descrições dos livros.</p>
 </section>
 
 <section class="section section-wide" id="mapa" data-section="mapa" aria-labelledby="t-mapa">
   <div class="s-head">
     <p class="eyebrow mono">III · O mundo conhecido</p>
-    <h2 id="t-mapa">Mapa dos Sete Reinos</h2>
+    <h2 id="t-mapa">Mapa do mundo conhecido</h2>
     <p class="lead">Clique num lugar para ler sobre ele, ou escolha uma jornada para ver o caminho de um personagem. Arraste para mover e use os botões para aproximar.</p>
+    <p class="hand-note" aria-hidden="true">escolha uma jornada e veja o caminho</p>
   </div>
   <span class="tech" aria-hidden="true">SVG interativo · zoom e arrasto</span>
   <div class="map-ui">
     <div class="map-frame" id="map-frame">
       <div class="map-inner" id="map-inner">
-        <svg class="map-svg" id="map-svg" viewBox="0 0 1000 800" role="img" aria-label="Mapa ilustrado de Westeros e da costa oeste de Essos"></svg>
+        <svg class="map-svg" id="map-svg" viewBox="0 0 1600 1000" role="img" aria-label="Mapa ilustrado do mundo conhecido: Westeros, Essos e o norte de Sothoryos"></svg>
         <div class="map-pins" id="map-pins"></div>
       </div>
       <div class="map-zoom">
@@ -124,11 +130,9 @@
       </div>
     </div>
     <aside class="map-side" aria-live="polite">
-      <div class="journeys" role="group" aria-label="Jornadas">
-        <p class="mono">Jornadas</p>
-        <button type="button" data-route="ned" aria-pressed="false">Eddard: do Norte à capital</button>
-        <button type="button" data-route="jon" aria-pressed="false">Jon: rumo à Muralha</button>
-        <button type="button" data-route="dany" aria-pressed="false">Daenerys: do exílio a Pedra do Dragão</button>
+      <div class="journeys" role="group" aria-labelledby="j-title">
+        <p class="mono" id="j-title">Jornadas</p>
+        <div class="j-list" id="j-list"></div>
       </div>
       <div class="place" id="place">
         <p class="mono" id="place-region">Escolha um lugar</p>
@@ -141,22 +145,49 @@
 
 <section class="section" id="lacos" data-section="lacos" aria-labelledby="t-lacos">
   <div class="s-head">
-    <p class="eyebrow mono">IV · Laços de sangue</p>
-    <h2 id="t-lacos">Quem é quem, e quem deve a quem</h2>
-    <p class="lead">Passe o cursor ou navegue com o teclado por um nome para acender as ligações dele. Contém revelações da série.</p>
+    <p class="eyebrow mono">IV · Juramentos e laços</p>
+    <h2 id="t-lacos">Quem jura lealdade a quem</h2>
+    <p class="lead">Escolha uma grande casa para ver, no mapa, as casas juramentadas a ela. Na outra aba, os laços de sangue entre os personagens.</p>
+    <p class="hand-note" aria-hidden="true">escolha uma casa: o mapa vai até ela</p>
   </div>
-  <span class="tech" aria-hidden="true">Grafo em SVG · filtros e foco</span>
-  <div class="graph-filters" role="group" aria-label="Filtrar por casa" id="graph-filters"></div>
-  <div class="graph-ui">
-    <div class="graph-wrap"><svg class="graph" id="graph" viewBox="0 0 1000 640" aria-hidden="true"></svg><div class="graph-nodes" id="graph-nodes"></div></div>
-    <aside class="graph-side" aria-live="polite">
-      <p class="mono" id="g-house">Escolha um personagem</p>
-      <h3 id="g-name">Westeros</h3>
-      <ul id="g-links" class="g-links"><li>Cada linha liga duas pessoas: sangue, casamento, segredo ou conflito.</li></ul>
-      <ul class="legend mono" aria-label="Legenda">
-        <li><i class="l-sangue"></i>Sangue</li><li><i class="l-casamento"></i>Casamento ou noivado</li><li><i class="l-segredo"></i>Segredo</li><li><i class="l-conflito"></i>Conflito</li>
-      </ul>
-    </aside>
+  <span class="tech" aria-hidden="true">Mapa e grafo em SVG · dados reutilizados</span>
+  <div class="tabs" role="tablist" aria-label="Modo de visualização">
+    <button type="button" role="tab" id="tab-jur" aria-selected="true" aria-controls="panel-jur">Casas juramentadas</button>
+    <button type="button" role="tab" id="tab-sangue" aria-selected="false" aria-controls="panel-sangue" tabindex="-1">Laços de sangue</button>
+  </div>
+
+  <div role="tabpanel" id="panel-jur" aria-labelledby="tab-jur">
+    <div class="chips" role="group" aria-label="Escolha a grande casa" id="liege-list"></div>
+    <div class="map-ui">
+      <div class="map-frame static" id="oath-frame">
+        <div class="oath-inner" id="oath-inner">
+          <svg class="map-svg" id="oath-svg" viewBox="0 0 500 1000" role="img" aria-label="Mapa de Westeros com as casas juramentadas"></svg>
+          <div class="map-pins" id="oath-pins"></div>
+        </div>
+      </div>
+      <aside class="map-side oath-side" aria-live="polite">
+        <p class="mono" id="oath-region">Escolha uma casa</p>
+        <h3 id="oath-name">Os Sete Reinos</h3>
+        <p id="oath-text">Cada grande casa governa uma região, e as casas menores juram lealdade a ela. Quando a grande casa chama, as vassalas levam seus homens à guerra.</p>
+        <ul class="oath-list" id="oath-list"></ul>
+      </aside>
+    </div>
+  </div>
+
+  <div role="tabpanel" id="panel-sangue" aria-labelledby="tab-sangue" hidden>
+    <p class="lead graph-lead">Passe o cursor ou navegue com o teclado por um nome para acender as ligações dele. Contém revelações da série.</p>
+    <div class="chips" role="group" aria-label="Filtrar por casa" id="graph-filters"></div>
+    <div class="graph-ui">
+      <div class="graph-wrap"><svg class="graph" id="graph" viewBox="0 0 1000 640" aria-hidden="true"></svg><div class="graph-nodes" id="graph-nodes"></div></div>
+      <aside class="graph-side" aria-live="polite">
+        <p class="mono" id="g-house">Escolha um personagem</p>
+        <h3 id="g-name">Westeros</h3>
+        <ul id="g-links" class="g-links"><li>Cada linha liga duas pessoas: sangue, casamento, segredo ou conflito.</li></ul>
+        <ul class="legend mono" aria-label="Legenda">
+          <li><i class="l-sangue"></i>Sangue</li><li><i class="l-casamento"></i>Casamento ou noivado</li><li><i class="l-segredo"></i>Segredo</li><li><i class="l-conflito"></i>Conflito</li>
+        </ul>
+      </aside>
+    </div>
   </div>
 </section>
 
@@ -165,6 +196,7 @@
     <p class="eyebrow mono">V · Na tela</p>
     <h2 id="t-trailers">Trailers Oficiais</h2>
     <p class="lead">O vídeo só carrega quando você clica, para a página abrir rápido.</p>
+    <p class="hand-note" aria-hidden="true">clique, o vídeo só carrega se você quiser</p>
   </div>
   <span class="tech" aria-hidden="true">Vídeo sob demanda · zero peso inicial</span>
   <div class="trailers">
@@ -191,6 +223,7 @@
     <p class="eyebrow mono">VI · Atividades</p>
     <h2 id="t-quiz">QUIZ</h2>
     <p class="lead">Teste o que você sabe, ou descubra a qual casa você pertence.</p>
+    <p class="hand-note" aria-hidden="true">dez perguntas. sem colar!</p>
   </div>
   <span class="tech" aria-hidden="true">Estado em JS puro · acessível por teclado</span>
   <div class="quiz">
@@ -248,13 +281,16 @@
     </nav>
   </div>
   <p class="foot-legal">Projeto de fã, sem fins lucrativos e sem vínculo com a HBO ou com George R. R. Martin. Game of Thrones e As Crônicas de Gelo e Fogo pertencem aos seus donos. Todas as ilustrações deste site são originais.</p>
+  <p class="signature" aria-hidden="true">feito à mão por Pradoz<svg class="scrib scrib-under" viewBox="0 0 300 22" preserveAspectRatio="none"><path d="M4 12 C 60 5, 130 6, 190 9 S 260 14, 296 7"/></svg></p>
   <p class="foot-copy mono">© PRADOZ</p>
 </footer>
+<div class="cursor" aria-hidden="true"><span></span></div>
 
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="js/data.js" defer></script>
 <script src="js/emblems.js" defer></script>
+<script src="js/geo.js" defer></script>
 <script src="js/app.js" defer></script>
 </body>
 </html>

@@ -32,71 +32,191 @@ GOT.timeline = [
 ];
 
 GOT.houses = [
-  { id: 'stark', name: 'Stark', motto: 'O Inverno Está Chegando', seat: 'Winterfell', region: 'Norte',
+  { id: 'stark', great: true, r: 'norte', name: 'Stark', motto: 'O Inverno Está Chegando', seat: 'Winterfell', region: 'Norte',
     sigil: 'Um lobo gigante cinzento num campo branco.',
     story: 'A casa mais antiga do Norte, descendente dos Primeiros Homens. Rezam aos deuses antigos diante do represeiro de Winterfell e guardam o Norte há oito mil anos.',
     people: 'Eddard, Catelyn, Robb, Sansa, Arya, Bran, Rickon e Jon Snow' },
-  { id: 'lannister', name: 'Lannister', motto: 'Ouça-me Rugir!', seat: 'Rochedo Casterly', region: 'Oeste',
+  { id: 'lannister', great: true, r: 'oeste', name: 'Lannister', motto: 'Ouça-me Rugir!', seat: 'Rochedo Casterly', region: 'Oeste',
     sigil: 'Um leão dourado num campo vermelho.',
     story: 'A família mais rica dos Sete Reinos, dona das minas de ouro do Oeste. "Um Lannister sempre paga suas dívidas" não é o lema, mas é o ditado mais famoso deles.',
     people: 'Tywin, Cersei, Jaime e Tyrion' },
-  { id: 'targaryen', name: 'Targaryen', motto: 'Fogo e Sangue', seat: 'Pedra do Dragão', region: 'Mar Estreito',
+  { id: 'targaryen', great: true, r: 'mar', name: 'Targaryen', motto: 'Fogo e Sangue', seat: 'Pedra do Dragão', region: 'Mar Estreito',
     sigil: 'Um dragão vermelho de três cabeças num campo negro.',
     story: 'Os senhores dos dragões, últimos sobreviventes da Velha Valíria. Governaram Westeros por quase trezentos anos, do Trono de Ferro que eles mesmos forjaram.',
     people: 'Aegon, Rhaenyra, Aerys II, Rhaegar, Viserys e Daenerys' },
-  { id: 'greyjoy', name: 'Greyjoy', motto: 'Nós Não Semeamos', seat: 'Pyke', region: 'Ilhas de Ferro',
+  { id: 'greyjoy', great: true, r: 'mar', name: 'Greyjoy', motto: 'Nós Não Semeamos', seat: 'Pyke', region: 'Ilhas de Ferro',
     sigil: 'Uma lula gigante dourada num campo negro.',
     story: 'Saqueadores do mar que vivem pelo "preço de ferro": o que se toma pela força vale mais do que o que se compra. Seguem o Deus Afogado.',
     people: 'Balon, Theon, Yara (Asha nos livros) e Euron' },
-  { id: 'baratheon', name: 'Baratheon', motto: 'Nossa é a Fúria', seat: 'Ponta Tempestade', region: 'Terras da Tempestade',
+  { id: 'baratheon', great: true, r: 'tempestade', name: 'Baratheon', motto: 'Nossa é a Fúria', seat: 'Ponta Tempestade', region: 'Terras da Tempestade',
     sigil: 'Um veado coroado negro num campo dourado.',
     story: 'A casa mais jovem entre as grandes, fundada por Orys Baratheon, meio-irmão de Aegon, o Conquistador. Chegou ao trono com Robert depois da rebelião.',
     people: 'Robert, Stannis e Renly' },
-  { id: 'tyrell', name: 'Tyrell', motto: 'Crescendo Fortes', seat: 'Jardim de Cima', region: 'Campina',
+  { id: 'tyrell', great: true, r: 'campina', name: 'Tyrell', motto: 'Crescendo Fortes', seat: 'Jardim de Cima', region: 'Campina',
     sigil: 'Uma rosa dourada num campo verde.',
     story: 'Senhores da Campina, a terra mais fértil do reino. Alimentam exércitos e fazem política com casamentos, sob o olhar afiado de Olenna, a Rainha dos Espinhos.',
     people: 'Mace, Olenna, Margaery e Loras' },
-  { id: 'martell', name: 'Martell', motto: 'Insubmissos, Não Curvados, Não Quebrados', seat: 'Lançassolar', region: 'Dorne',
+  { id: 'martell', great: true, r: 'dorne', name: 'Martell', motto: 'Insubmissos, Não Curvados, Não Quebrados', seat: 'Lançassolar', region: 'Dorne',
     sigil: 'Um sol vermelho atravessado por uma lança dourada.',
     story: 'Dorne foi o único reino que Aegon não conseguiu conquistar com fogo. Os Martell só se juntaram ao Trono de Ferro por casamento, e guardam suas próprias leis.',
     people: 'Doran, Oberyn, Elia e Arianne' },
-  { id: 'arryn', name: 'Arryn', motto: 'Tão Alto Como a Honra', seat: 'Ninho da Águia', region: 'Vale de Arryn',
+  { id: 'arryn', great: true, r: 'vale', name: 'Arryn', motto: 'Tão Alto Como a Honra', seat: 'Ninho da Águia', region: 'Vale de Arryn',
     sigil: 'Uma lua e um falcão brancos num campo azul.',
     story: 'Reis da Montanha e do Vale antes da Conquista. O Ninho da Águia fica no alto de um pico e tem uma porta da lua que dá para o vazio.',
     people: 'Jon, Lysa e Robin' },
-  { id: 'tully', name: 'Tully', motto: 'Família, Dever, Honra', seat: 'Correrrio', region: 'Terras Fluviais',
+  { id: 'tully', great: true, r: 'fluviais', name: 'Tully', motto: 'Família, Dever, Honra', seat: 'Correrrio', region: 'Terras Fluviais',
     sigil: 'Uma truta prateada saltando sobre listras azuis e vermelhas.',
     story: 'Senhores das Terras Fluviais, cortadas pelo Tridente. Pelos casamentos de Catelyn com Eddard e de Lysa com Jon Arryn, ligam o Norte ao Vale.',
     people: 'Hoster, Catelyn, Lysa, Edmure e Brynden, o Peixe Negro' }
 ];
 
+GOT.houses = GOT.houses.concat([
+  { id: 'bolton', r: 'norte', name: 'Bolton', motto: 'Nossas Lâminas São Afiadas', seat: 'Forte do Pavor', region: 'Norte',
+    sigil: 'Um homem esfolado, vermelho, numa cruz em campo rosado.',
+    story: 'Rivais antigos dos Stark, famosos por esfolar os inimigos. Na Guerra dos Cinco Reis, Roose Bolton trai Robb no Casamento Vermelho.',
+    people: 'Roose e Ramsay' },
+  { id: 'mormont', r: 'norte', name: 'Mormont', motto: 'Aqui Estamos', seat: 'Ilha dos Ursos', region: 'Norte',
+    sigil: 'Um urso negro num campo verde.',
+    story: 'Uma casa pequena e orgulhosa, onde as mulheres também vão à guerra. Jeor Mormont foi Senhor Comandante da Patrulha da Noite.',
+    people: 'Jeor, Jorah, Maege e Lyanna' },
+  { id: 'karstark', r: 'norte', name: 'Karstark', motto: 'O Sol do Inverno', seat: 'Karhold', region: 'Norte',
+    sigil: 'Um sol branco de raios longos num campo negro.',
+    story: 'Ramo antigo dos próprios Stark. Lutaram por Robb até que Rickard Karstark matou prisioneiros e foi executado pelo rei.',
+    people: 'Rickard, Harrion e Alys' },
+  { id: 'umber', r: 'norte', name: 'Umber', motto: 'Lema desconhecido', seat: 'Última Lareira', region: 'Norte',
+    sigil: 'Um gigante rugindo, com as correntes partidas, num campo vermelho.',
+    story: 'Os vizinhos mais próximos da Muralha, enormes e barulhentos. O Grande Jon Umber foi um dos primeiros a chamar Robb de Rei do Norte.',
+    people: 'Grande Jon e Pequeno Jon' },
+  { id: 'reed', r: 'norte', name: 'Reed', motto: 'Lema desconhecido', seat: 'Atalaia da Água Cinzenta', region: 'Norte · Gargalo',
+    sigil: 'Um lagarto-leão negro num campo verde-acinzentado.',
+    story: 'O povo dos pântanos do Gargalo, cujo castelo flutua e nunca é encontrado. Howland Reed salvou a vida de Eddard na Torre da Alegria.',
+    people: 'Howland, Meera e Jojen' },
+  { id: 'manderly', r: 'norte', name: 'Manderly', motto: 'Lema desconhecido', seat: 'Porto Branco', region: 'Norte',
+    sigil: 'Um tritão branco com tridente, num campo verde-azulado.',
+    story: 'Vieram do sul há séculos e trouxeram a Fé dos Sete para o Norte. Senhores do único grande porto da região, e leais aos Stark.',
+    people: 'Wyman e Wylis' },
+  { id: 'frey', r: 'fluviais', name: 'Frey', motto: 'Lema desconhecido', seat: 'As Gêmeas', region: 'Terras Fluviais',
+    sigil: 'Duas torres cinzentas ligadas por uma ponte, num campo azul.',
+    story: 'Ficaram ricos cobrando pedágio na única ponte sobre o Ramo Verde. O velho Walder Frey organizou o Casamento Vermelho.',
+    people: 'Walder e os seus muitos filhos e netos' },
+  { id: 'royce', r: 'vale', name: 'Royce', motto: 'Nós Lembramos', seat: 'Pedra Runa', region: 'Vale de Arryn',
+    sigil: 'Tachas de ferro negro num campo bronze, com bordas de runas.',
+    story: 'Descendentes dos Primeiros Homens e uma das casas mais antigas do Vale. Usam armaduras de bronze gravadas com runas antigas.',
+    people: 'Yohn, Waymar e Rhea' },
+  { id: 'clegane', r: 'oeste', name: 'Clegane', motto: 'Lema desconhecido', seat: 'Fortaleza Clegane', region: 'Oeste',
+    sigil: 'Três cães negros num campo amarelo.',
+    story: 'Uma casa recente, fundada por um canil de Lannister que salvou o seu senhor de um leão. Os irmãos Gregor e Sandor se odeiam desde a infância.',
+    people: 'Gregor, a Montanha, e Sandor, o Cão de Caça' },
+  { id: 'tarly', r: 'campina', name: 'Tarly', motto: 'Primeiro em Batalha', seat: 'Monte Chifre', region: 'Campina',
+    sigil: 'Um caçador andando, num campo verde.',
+    story: 'A casa mais guerreira da Campina. Randyll Tarly foi o único a vencer Robert Baratheon em batalha durante a rebelião.',
+    people: 'Randyll, Samwell e Dickon' },
+  { id: 'hightower', r: 'campina', name: 'Hightower', motto: 'Iluminamos o Caminho', seat: 'Torre Alta', region: 'Vilavelha · Campina',
+    sigil: 'Uma torre branca de degraus, coroada de fogo, num campo cinza.',
+    story: 'Donos da torre mais alta de Westeros, cujo farol guia os navios até Vilavelha. Uma das famílias mais ricas e antigas do reino.',
+    people: 'Leyton, Otto e Alicent' },
+  { id: 'florent', r: 'campina', name: 'Florent', motto: 'Lema desconhecido', seat: 'Águas Claras', region: 'Campina',
+    sigil: 'Uma cabeça de raposa dentro de um anel de flores.',
+    story: 'Uma casa antiga e ambiciosa que sempre se achou maior que os Tyrell. Selyse Florent se casou com Stannis Baratheon.',
+    people: 'Selyse, Axell e Imry' },
+  { id: 'tarth', r: 'tempestade', name: 'Tarth', motto: 'Lema desconhecido', seat: 'Entardecer', region: 'Ilha de Tarth',
+    sigil: 'Sóis dourados e luas crescentes, em quartéis rosa e azul.',
+    story: 'Senhores da Ilha Safira, chamada assim pelo azul do mar. A casa de Brienne, a cavaleira que jurou trazer as filhas de Catelyn de volta.',
+    people: 'Selwyn e Brienne' },
+  { id: 'velaryon', r: 'mar', name: 'Velaryon', motto: 'O Velho, o Verdadeiro, o Bravo', seat: 'Derivamarca', region: 'Mar Estreito',
+    sigil: 'Um cavalo-marinho prateado num campo verde-mar.',
+    story: 'Uma família da antiga Valíria, senhores do mar e aliados próximos dos Targaryen. Corlys, a Serpente do Mar, foi o maior navegador da história de Westeros.',
+    people: 'Corlys, Rhaenys e Laenor' },
+  { id: 'dayne', r: 'dorne', name: 'Dayne', motto: 'Lema desconhecido', seat: 'Tombastela', region: 'Dorne',
+    sigil: 'Uma espada branca e uma estrela cadente num campo lilás.',
+    story: 'Guardiões de Alvorada, uma espada forjada do coração de uma estrela caída. Arthur Dayne, a Espada da Manhã, foi o cavaleiro mais temido da sua época.',
+    people: 'Arthur, Ashara e Edric' }
+]);
+GOT.regions = [
+  ['todas', 'Todas'], ['grandes', 'Grandes casas'], ['norte', 'Norte'], ['fluviais', 'Terras Fluviais'], ['vale', 'Vale'], ['oeste', 'Oeste'],
+  ['campina', 'Campina'], ['tempestade', 'Tempestade'], ['dorne', 'Dorne'], ['mar', 'Ilhas e mar']
+];
+
 /* Mapa: coordenadas no viewBox 1000 x 800 */
 GOT.places = [
   { id: 'alem', name: 'Além da Muralha', region: 'Terras do eterno inverno', x: 215, y: 62, text: 'Florestas, gelo e o povo livre, que os do sul chamam de selvagens. Mais ao norte ficam os Outros.' },
-  { id: 'castelo-negro', name: 'Castelo Negro', region: 'A Muralha', x: 232, y: 122, text: 'A sede da Patrulha da Noite, ao pé da Muralha. Foi aqui que Jon Snow fez o seu juramento.' },
-  { id: 'winterfell', name: 'Winterfell', region: 'Norte · Casa Stark', x: 196, y: 222, text: 'O castelo dos Stark, construído sobre fontes quentes que correm pelas paredes. No centro fica o bosque sagrado, com o seu represeiro.' },
-  { id: 'pyke', name: 'Pyke', region: 'Ilhas de Ferro · Casa Greyjoy', x: 44, y: 298, text: 'Um castelo partido em torres sobre rochas no mar, ligadas por pontes que balançam com o vento.' },
+  { id: 'castelo-negro', major: true, name: 'Castelo Negro', region: 'A Muralha', x: 232, y: 122, text: 'A sede da Patrulha da Noite, ao pé da Muralha. Foi aqui que Jon Snow fez o seu juramento.' },
+  { id: 'winterfell', major: true, name: 'Winterfell', region: 'Norte · Casa Stark', x: 196, y: 222, text: 'O castelo dos Stark, construído sobre fontes quentes que correm pelas paredes. No centro fica o bosque sagrado, com o seu represeiro.' },
+  { id: 'pyke', major: true, name: 'Pyke', region: 'Ilhas de Ferro · Casa Greyjoy', x: 44, y: 298, text: 'Um castelo partido em torres sobre rochas no mar, ligadas por pontes que balançam com o vento.' },
   { id: 'correrrio', name: 'Correrrio', region: 'Terras Fluviais · Casa Tully', x: 196, y: 362, text: 'Fica onde dois rios se encontram. Quando as comportas se abrem, o castelo vira uma ilha.' },
+  { id: 'gemeas', name: 'As Gêmeas', region: 'Terras Fluviais · Casa Frey', x: 200, y: 300, text: 'Dois castelos iguais, um em cada margem do Ramo Verde, ligados por uma ponte. Palco do Casamento Vermelho.' },
+  { id: 'harrenhal', name: 'Harrenhal', region: 'Terras Fluviais', x: 240, y: 404, text: 'O maior castelo de Westeros, derretido pelo fogo de Balerion na Conquista. Dizem que é amaldiçoado.' },
   { id: 'ninho', name: 'Ninho da Águia', region: 'Vale · Casa Arryn', x: 296, y: 330, text: 'O castelo mais alto do reino, no topo da Lança do Gigante. Nunca foi tomado à força.' },
-  { id: 'rochedo', name: 'Rochedo Casterly', region: 'Oeste · Casa Lannister', x: 92, y: 405, text: 'Um castelo escavado dentro de uma montanha sobre o mar, e a fonte do ouro Lannister.' },
-  { id: 'porto-real', name: 'Porto Real', region: 'Terras da Coroa', x: 302, y: 452, text: 'A capital, construída por Aegon na foz do Água Negra. Ali ficam a Fortaleza Vermelha e o Trono de Ferro.' },
+  { id: 'rochedo', major: true, name: 'Rochedo Casterly', region: 'Oeste · Casa Lannister', x: 92, y: 405, text: 'Um castelo escavado dentro de uma montanha sobre o mar, e a fonte do ouro Lannister.' },
+  { id: 'porto-real', major: true, name: 'Porto Real', region: 'Terras da Coroa', x: 302, y: 452, text: 'A capital, construída por Aegon na foz do Água Negra. Ali ficam a Fortaleza Vermelha e o Trono de Ferro.' },
   { id: 'pedra', name: 'Pedra do Dragão', region: 'Mar Estreito · Casa Targaryen', x: 384, y: 430, text: 'Uma ilha vulcânica, antiga fortaleza Targaryen. Foi daqui que Aegon partiu para a Conquista.' },
-  { id: 'jardim', name: 'Jardim de Cima', region: 'Campina · Casa Tyrell', x: 160, y: 522, text: 'Um castelo de muralhas brancas cercado de jardins, no coração da terra mais fértil do reino.' },
+  { id: 'jardim', major: true, name: 'Jardim de Cima', region: 'Campina · Casa Tyrell', x: 160, y: 522, text: 'Um castelo de muralhas brancas cercado de jardins, no coração da terra mais fértil do reino.' },
   { id: 'ponta', name: 'Ponta Tempestade', region: 'Terras da Tempestade · Casa Baratheon', x: 344, y: 548, text: 'Uma única torre de pedra que resiste às tempestades do Mar Estreito. Dizem que foi erguida com magia.' },
-  { id: 'vilavelha', name: 'Vilavelha', region: 'Campina', x: 118, y: 604, text: 'A cidade mais antiga de Westeros, onde fica a Cidadela, a escola dos meistres.' },
-  { id: 'lancassolar', name: 'Lançassolar', region: 'Dorne · Casa Martell', x: 318, y: 660, text: 'A sede dos Martell, na costa leste de Dorne, com a Torre da Lança e a cidade de muros de barro aos seus pés.' },
-  { id: 'braavos', name: 'Braavos', region: 'Essos · Cidades Livres', x: 668, y: 150, text: 'Cidade de canais, protegida por um Titã de bronze. Lar do Banco de Ferro e da Casa do Preto e Branco, onde Arya treinou.' },
-  { id: 'pentos', name: 'Pentos', region: 'Essos · Cidades Livres', x: 626, y: 326, text: 'Cidade de comerciantes. Foi aqui que Daenerys se casou com Khal Drogo.' },
-  { id: 'vaes', name: 'Vaes Dothrak', region: 'Essos · Mar Dothraki', x: 858, y: 330, text: 'A única cidade dos dothraki, cheia de estátuas roubadas de povos vencidos.' },
-  { id: 'volantis', name: 'Volantis', region: 'Essos · Cidades Livres', x: 666, y: 612, text: 'A mais antiga das Cidades Livres, dividida em duas pela foz do Roine.' },
-  { id: 'meereen', name: 'Meereen', region: 'Essos · Baía dos Escravos', x: 902, y: 642, text: 'Cidade de pirâmides. Daenerys a tomou e governou antes de seguir para Westeros.' }
+  { id: 'vilavelha', major: true, name: 'Vilavelha', region: 'Campina', x: 118, y: 604, text: 'A cidade mais antiga de Westeros, onde fica a Cidadela, a escola dos meistres.' },
+  { id: 'lancassolar', major: true, name: 'Lançassolar', region: 'Dorne · Casa Martell', x: 318, y: 660, text: 'A sede dos Martell, na costa leste de Dorne, com a Torre da Lança e a cidade de muros de barro aos seus pés.' },
+  { id: 'braavos', major: true, name: 'Braavos', region: 'Essos · Cidades Livres', x: 668, y: 150, text: 'Cidade de canais, protegida por um Titã de bronze. Lar do Banco de Ferro e da Casa do Preto e Branco, onde Arya treinou.' },
+  { id: 'pentos', major: true, name: 'Pentos', region: 'Essos · Cidades Livres', x: 626, y: 326, text: 'Cidade de comerciantes. Foi aqui que Daenerys se casou com Khal Drogo.' },
+  { id: 'vaes', major: true, name: 'Vaes Dothrak', region: 'Essos · Mar Dothraki', x: 858, y: 330, text: 'A única cidade dos dothraki, cheia de estátuas roubadas de povos vencidos.' },
+  { id: 'volantis', major: true, name: 'Volantis', region: 'Essos · Cidades Livres', x: 666, y: 612, text: 'A mais antiga das Cidades Livres, dividida em duas pela foz do Roine.' },
+  { id: 'meereen', major: true, name: 'Meereen', region: 'Essos · Baía dos Escravos', x: 902, y: 642, text: 'Cidade de pirâmides. Daenerys a tomou e governou antes de seguir para Westeros.' },
+  { id: 'astapor', name: 'Astapor', region: 'Essos · Baía dos Escravos', text: 'Cidade de tijolos vermelhos, famosa pelos Imaculados. Foi a primeira cidade da baía que Daenerys libertou.' },
+  { id: 'qarth', major: true, name: 'Qarth', region: 'Essos · Estreitos de Qarth', text: 'Cidade rica entre o Mar do Verão e o Mar de Jade. Daenerys chega a ela depois de atravessar o Deserto Vermelho.' },
+  { id: 'valiria', name: 'Valíria', region: 'Essos · Ruínas da Perdição', text: 'O antigo império dos senhores de dragões, destruído pela Perdição. Hoje é uma península de ruínas e fumaça.' },
+  { id: 'asshai', name: 'Asshai', region: 'Essos · Terras da Sombra', text: 'No extremo leste do mundo conhecido, à beira do Mar de Jade. Uma cidade de magos, sombras e segredos.' }
 ];
 
-GOT.routes = {
-  ned:  { label: 'Eddard: de Winterfell a Porto Real', stops: ['winterfell', 'correrrio', 'porto-real'], d: 'M196 222 C 220 290, 200 330, 196 362 S 270 420, 302 452' },
-  jon:  { label: 'Jon: de Winterfell à Muralha, e além', stops: ['winterfell', 'castelo-negro', 'alem'], d: 'M196 222 C 210 180, 226 150, 232 122 S 222 80, 215 62' },
-  dany: { label: 'Daenerys: de Pentos a Pedra do Dragão', stops: ['pentos', 'vaes', 'meereen', 'pedra'], d: 'M626 326 C 720 300, 800 300, 858 330 S 980 520, 902 642 S 520 560, 384 430' }
-};
+GOT.routes = [
+  { id: 'aegon', who: 'Aegon', label: 'Aegon: da Pedra do Dragão a Porto Real', stops: ['pedra', 'porto-real', 'harrenhal'],
+    note: 'A Conquista começa com o desembarque na colina onde Aegon ergueria Porto Real. Depois, Balerion derrete Harrenhal.' },
+  { id: 'ned', who: 'Eddard', label: 'Eddard: de Winterfell a Porto Real', stops: ['winterfell', [232, 351], [226, 397], [244, 485], 'porto-real'],
+    note: 'Eddard desce a Estrada do Rei com Robert para ser a Mão do Rei.' },
+  { id: 'jon', who: 'Jon', label: 'Jon: de Winterfell à Muralha, e além', stops: ['winterfell', 'castelo-negro', 'alem'],
+    note: 'Jon segue para a Patrulha da Noite e depois atravessa a Muralha com os patrulheiros.' },
+  { id: 'bran', who: 'Bran', label: 'Bran: de Winterfell para além da Muralha', stops: ['winterfell', [300, 168], [336, 96], 'alem'],
+    note: 'Bran, Hodor e os Reed cruzam a Muralha pelo Forte da Noite, em busca do Corvo de Três Olhos.' },
+  { id: 'arya', who: 'Arya', label: 'Arya: de Porto Real a Braavos', stops: ['porto-real', 'harrenhal', 'gemeas', [304, 396], [440, 330], 'braavos'],
+    note: 'Depois da morte do pai, Arya foge da capital, passa por Harrenhal e pelas Gêmeas e embarca para Braavos.' },
+  { id: 'brienne', who: 'Brienne e Jaime', label: 'Brienne e Jaime: de Correrrio a Porto Real', stops: ['correrrio', 'harrenhal', 'porto-real'],
+    note: 'Brienne leva Jaime de volta à capital, numa troca que deveria libertar as filhas de Catelyn.' },
+  { id: 'theon', who: 'Theon', label: 'Theon: de Correrrio a Pyke, e a Winterfell', stops: ['correrrio', 'pyke', [48, 380], [58, 300], [100, 280], 'winterfell'],
+    note: 'Enviado como emissário ao pai, Theon volta pelo mar para tomar Winterfell para os Greyjoy.' },
+  { id: 'sam', who: 'Samwell', label: 'Samwell: do Castelo Negro a Vilavelha', stops: ['castelo-negro', [356, 92], [430, 130], [540, 200], 'braavos', [530, 480], [470, 760], [380, 905], [150, 900], [56, 830], 'vilavelha'],
+    note: 'Sam viaja por mar, passando por Braavos, e contorna Dorne para estudar na Cidadela.' },
+  { id: 'tyrion', who: 'Tyrion', label: 'Tyrion: de Porto Real a Meereen', stops: ['porto-real', [400, 590], [500, 500], 'pentos', 'volantis', [770, 700], [810, 830], [880, 740], [960, 690], 'meereen'],
+    note: 'Depois de matar o pai, Tyrion foge escondido para Pentos, desce o Roine até Volantis e contorna Valíria até Daenerys.' },
+  { id: 'dany', who: 'Daenerys', label: 'Daenerys: de Pentos à Pedra do Dragão', stops: ['pentos', 'vaes', [1150, 620], 'qarth', [1150, 770], [980, 720], 'astapor', 'meereen', [960, 690], [860, 830], [600, 760], [480, 650], 'pedra'],
+    note: 'Do casamento em Pentos ao Mar Dothraki, ao Deserto Vermelho e a Qarth, às cidades da baía e, por fim, a Westeros.' }
+];
+
+/* Juramentos: casas suseranas e as casas juramentadas a elas (coordenadas no mapa 1000 x 800) */
+GOT.lieges = [
+  { id: 'stark', name: 'Stark', region: 'O Norte', seat: 'winterfell', halo: [210, 215, 175, 105], sworn: [
+    ['bolton', 'Bolton', 'Forte do Pavor', 300, 192], ['karstark', 'Karstark', 'Karhold', 352, 160], ['umber', 'Umber', 'Última Lareira', 252, 152],
+    ['mormont', 'Mormont', 'Ilha dos Ursos', 96, 160], ['manderly', 'Manderly', 'Porto Branco', 300, 268], ['reed', 'Reed', 'Atalaia da Água Cinzenta', 212, 290],
+    ['glover', 'Glover', 'Bosque Profundo', 122, 200], ['hornwood', 'Hornwood', 'Bosque Chifre', 276, 236], ['cerwyn', 'Cerwyn', 'Castelo Cerwyn', 226, 246], ['tallhart', 'Tallhart', 'Praça de Torrhen', 146, 250] ] },
+  { id: 'tully', name: 'Tully', region: 'Terras Fluviais', seat: 'correrrio', halo: [200, 370, 95, 60], sworn: [
+    ['frey', 'Frey', 'As Gêmeas', 200, 300], ['blackwood', 'Blackwood', 'Árvore dos Corvos', 160, 378], ['bracken', 'Bracken', 'Sebe de Pedra', 220, 392],
+    ['mallister', 'Mallister', 'Guardamar', 122, 326], ['whent', 'Whent', 'Harrenhal', 240, 404], ['darry', 'Darry', 'Darry', 268, 428] ] },
+  { id: 'arryn', name: 'Arryn', region: 'O Vale', seat: 'ninho', halo: [318, 345, 55, 45], sworn: [
+    ['royce', 'Royce', 'Pedra Runa', 346, 312], ['waynwood', 'Waynwood', 'Carvalhos de Ferro', 322, 356], ['corbray', 'Corbray', 'Lar do Coração', 298, 352], ['redfort', 'Redfort', 'Forte Vermelho', 336, 374] ] },
+  { id: 'lannister', name: 'Lannister', region: 'O Oeste', seat: 'rochedo', halo: [115, 420, 60, 60], sworn: [
+    ['clegane', 'Clegane', 'Fortaleza Clegane', 128, 444], ['marbrand', 'Marbrand', 'Cinzamarca', 140, 396], ['lefford', 'Lefford', 'Dente Dourado', 156, 370],
+    ['westerling', 'Westerling', 'O Penhasco', 82, 372], ['crakehall', 'Crakehall', 'Crakehall', 108, 470] ] },
+  { id: 'tyrell', name: 'Tyrell', region: 'A Campina', seat: 'jardim', halo: [160, 560, 95, 80], sworn: [
+    ['tarly', 'Tarly', 'Monte Chifre', 196, 572], ['hightower', 'Hightower', 'Vilavelha', 118, 604], ['florent', 'Florent', 'Águas Claras', 150, 586],
+    ['redwyne', 'Redwyne', 'A Árvore', 92, 646], ['fossoway', 'Fossoway', 'Salão da Sidra', 200, 506], ['rowan', 'Rowan', 'Bosque Dourado', 180, 482], ['oakheart', 'Oakheart', 'Velho Carvalho', 138, 500] ] },
+  { id: 'baratheon', name: 'Baratheon', region: 'Terras da Tempestade', seat: 'ponta', halo: [330, 565, 65, 45], sworn: [
+    ['dondarrion', 'Dondarrion', 'Refúgio Negro', 286, 578], ['selmy', 'Selmy', 'Salão da Colheita', 306, 556], ['swann', 'Swann', 'Pedra Elmo', 330, 586],
+    ['tarth', 'Tarth', 'Entardecer, na Ilha de Tarth', 392, 528], ['caron', 'Caron', 'Canção da Noite', 268, 596], ['estermont', 'Estermont', 'Pedraverde', 372, 606] ] },
+  { id: 'martell', name: 'Martell', region: 'Dorne', seat: 'lancassolar', halo: [255, 655, 90, 45], sworn: [
+    ['dayne', 'Dayne', 'Tombastela', 208, 664], ['yronwood', 'Yronwood', 'Pau-Ferro', 250, 634], ['fowler', 'Fowler', 'Alcance do Céu', 268, 614],
+    ['uller', 'Uller', 'Inferninho', 276, 666], ['allyrion', 'Allyrion', 'Graçadivina', 298, 648], ['jordayne', 'Jordayne', 'O Tor', 256, 688] ] },
+  { id: 'greyjoy', name: 'Greyjoy', region: 'Ilhas de Ferro', seat: 'pyke', halo: [48, 300, 38, 34], sworn: [
+    ['harlaw', 'Harlaw', 'Dez Torres', 30, 324], ['botley', 'Botley', 'Porto do Senhor', 58, 306], ['goodbrother', 'Goodbrother', 'Martelhorn', 62, 276], ['drumm', 'Drumm', 'Velha Wyk', 26, 280] ] },
+  { id: 'targaryen', name: 'Targaryen', region: 'Terras da Coroa', seat: 'pedra', halo: [340, 440, 60, 40], sworn: [
+    ['velaryon', 'Velaryon', 'Derivamarca', 402, 446], ['celtigar', 'Celtigar', 'Ilha da Garra', 376, 396], ['rosby', 'Rosby', 'Rosby', 288, 436],
+    ['stokeworth', 'Stokeworth', 'Stokeworth', 318, 472], ['massey', 'Massey', 'Dança da Pedra', 350, 476] ] }
+];
 
 /* Grafo de personagens: coordenadas no viewBox 1000 x 640 */
 GOT.people = [
