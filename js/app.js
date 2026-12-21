@@ -786,7 +786,6 @@
         .from('.hero-foot', { opacity: 0, duration: 0.6 }, 0.1);
       gsap.to('.throne', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
       gsap.to('.hero-content', { y: -60, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: '30% top', end: 'bottom top', scrub: true } });
-      ScrollTrigger.create({ trigger: '.signature', start: 'top 92%', once: true, onEnter: function () { draw('.signature path', 1.2); } });
       // linha do tempo (sem fixar a página)
       if (c.conditions.wide) {
         ScrollTrigger.batch('.tl-item', { start: 'top 90%', once: true, onEnter: function (b) { gsap.to(b, { opacity: 1, y: 0, duration: 0.8, stagger: 0.08, ease: 'power3.out' }); } });
