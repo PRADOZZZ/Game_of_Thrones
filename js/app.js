@@ -24,6 +24,7 @@
     themeBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.setTheme === t)); });
     try { localStorage.setItem('got-tema', t); } catch (e) {}
     if (fx) fx.mix(t);
+    if (window.TRONO) TRONO.redesenhar();
   }
   themeBtns.forEach(function (b) { b.addEventListener('click', function () { setTheme(b.dataset.setTheme); }); });
 
@@ -52,31 +53,6 @@
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
   $$('main > section[id]').forEach(function (s) { spy.observe(s); });
-
-  /* ---------- Trono em SVG ---------- */
-  (function throne() {
-    var svg = $('#throne'), r = rng(11), cx = 600, cy = 700, blades = [];
-    for (var i = 0; i < 120; i++) {
-      var t = r() * 2 - 1;
-      blades.push({ ang: t * Math.PI * 0.46 + (r() - 0.5) * 0.08, len: 180 + Math.pow(1 - Math.abs(t), 1.6) * 520 * (0.55 + r() * 0.45), w: 5 + r() * 7, ox: (r() - 0.5) * 260, oy: (r() - 0.5) * 60, op: 0.1 + r() * 0.26 });
-    }
-    blades.sort(function (a, b) { return b.len - a.len; });
-    var g = svgEl('g', { class: 'blades' }, svg);
-    blades.forEach(function (b) {
-      var bx = cx + b.ox * 0.6, by = cy + b.oy * 0.3, dx = Math.sin(b.ang), dy = -Math.cos(b.ang), px = -dy, py = dx;
-      var tip = [bx + dx * b.len, by + dy * b.len], base = [bx + dx * b.len * 0.18, by + dy * b.len * 0.18];
-      var pts = [[base[0] + px * b.w / 2, base[1] + py * b.w / 2], [tip[0] + px, tip[1] + py], [tip[0] + dx * 16, tip[1] + dy * 16], [tip[0] - px, tip[1] - py], [base[0] - px * b.w / 2, base[1] - py * b.w / 2]];
-      var d = 'M' + pts.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L') + 'Z';
-      var op = b.op.toFixed(2), q = b.w * 1.9;
-      var blade = svgEl('g', { class: 'blade' }, g);
-      svgEl('path', { d: d, 'stroke-opacity': op, fill: 'var(--bg)', 'fill-opacity': 0.85 }, blade);
-      svgEl('path', { d: 'M' + base[0].toFixed(1) + ' ' + base[1].toFixed(1) + ' L' + tip[0].toFixed(1) + ' ' + tip[1].toFixed(1), 'stroke-opacity': (b.op * 0.45).toFixed(2), 'stroke-width': 0.6 }, blade);
-      svgEl('path', { d: 'M' + (base[0] + px * q).toFixed(1) + ' ' + (base[1] + py * q).toFixed(1) + ' L' + (base[0] - px * q).toFixed(1) + ' ' + (base[1] - py * q).toFixed(1), 'stroke-opacity': op, 'stroke-width': 1.4 }, blade);
-      svgEl('path', { d: 'M' + base[0].toFixed(1) + ' ' + base[1].toFixed(1) + ' L' + (base[0] - dx * 24).toFixed(1) + ' ' + (base[1] - dy * 24).toFixed(1), 'stroke-opacity': op, 'stroke-width': 2.4 }, blade);
-    });
-    svgEl('path', { d: 'M470 640 L730 640 L760 700 L440 700Z', fill: 'var(--bg)', 'stroke-opacity': 0.4 }, svg);
-    svgEl('path', { d: 'M400 700 H800 M360 730 H840 M320 760 H880', 'stroke-opacity': 0.3 }, svg);
-  })();
 
   /* ---------- Neve (Gelo) e brasas (Fogo) no canvas: um quadro parado, redesenhado só ao trocar o tema ---------- */
   var fx = (function () {
@@ -801,11 +777,13 @@
       if (!c.conditions.ok) { gsap.set('.reveal', { opacity: 1, y: 0 }); return; }
       // abertura
       var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      tl.from('.blade', { opacity: 0, scale: 0.6, transformOrigin: '50% 100%', duration: 1.4, stagger: { each: 0.006, from: 'center' } })
-        .from('.h1-in', { yPercent: 110, duration: 1.2, stagger: 0.12, ease: 'power4.out' }, 0.2)
-        .add(draw('.hero .scrib path', 1.1), 1.1)
-        .from('.h1-sub, .hero .sub', { opacity: 0, y: 16, duration: 0.9, stagger: 0.12 }, 0.6)
-        .from('.hero .btn, .hero-foot', { opacity: 0, y: 12, duration: 0.8, stagger: 0.1 }, 0.85);
+      // o trono se forja no canvas (js/trono.js); o título sobe enquanto as últimas espadas chegam
+      tl.from('.fx', { opacity: 0, duration: 1.2 }, 0.6)
+        .from('.h1-in', { yPercent: 110, duration: 1.3, stagger: 0.14, ease: 'power4.out' }, 0.9)
+        .add(draw('.hero .scrib path', 1.0), 2.0)
+        .from('.h1-sub, .hero .sub', { opacity: 0, y: 14, duration: 0.9, stagger: 0.12 }, 1.5)
+        .from('.hero .btn', { opacity: 0, y: 12, duration: 0.8 }, 1.8)
+        .from('.hero-foot', { opacity: 0, duration: 0.6 }, 0.1);
       gsap.to('.throne', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
       gsap.to('.hero-content', { y: -60, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: '30% top', end: 'bottom top', scrub: true } });
       ScrollTrigger.create({ trigger: '.signature', start: 'top 92%', once: true, onEnter: function () { draw('.signature path', 1.2); } });

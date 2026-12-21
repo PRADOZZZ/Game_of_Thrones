@@ -52,7 +52,7 @@
 <main id="conteudo">
 
 <section class="hero" id="home" data-section="hero" aria-labelledby="hero-title">
-  <svg class="throne" id="throne" viewBox="0 0 1200 760" aria-hidden="true"></svg>
+  <canvas class="throne" id="throne" aria-hidden="true"></canvas>
   <canvas class="fx" id="fx" aria-hidden="true"></canvas>
   <div class="veil" aria-hidden="true"></div>
   <div class="hero-content">
@@ -61,6 +61,7 @@
     <a class="btn btn-red" href="#historia">Explorar <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"/></svg></a>
   </div>
   <div class="hero-foot mono">
+    <span class="mil"><b id="espadas">1.000</b> espadas fundidas pelo fogo de Balerion</span>
     <span class="tech-note">O trono é desenhado em código, espada por espada</span>
   </div>
   <span class="tech" aria-hidden="true">SVG gerado, desenhado uma vez</span>
@@ -290,6 +291,7 @@
 
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="js/trono.js" defer></script>
 <script src="js/data.js" defer></script>
 <script src="js/emblems.js" defer></script>
 <script src="js/geo.js" defer></script>
