@@ -78,7 +78,7 @@
     svgEl('path', { d: 'M400 700 H800 M360 730 H840 M320 760 H880', 'stroke-opacity': 0.3 }, svg);
   })();
 
-  /* ---------- Neve (Gelo) e faíscas (Fogo) no canvas ---------- */
+  /* ---------- Neve (Gelo) e brasas (Fogo) no canvas: um quadro parado, redesenhado só ao trocar o tema ---------- */
   var fx = (function () {
     var c = $('#fx'), ctx = c.getContext('2d'), W = 0, H = 0, dpr = 1, snow = [], sparks = [], running = false, visible = true, raf = 0;
     var fire = 1, target = 1, last = 0;
@@ -135,8 +135,6 @@
           a = fade * flick * fire * (p.hot ? 1 : 0.8);
           if (a <= 0.01) continue;
           var x = p.x * W, y = p.y * H, r = p.s * dpr * (p.hot ? 1.5 : 1);
-          ctx.globalAlpha = a * 0.22; ctx.fillStyle = '#e0582a';
-          ctx.beginPath(); ctx.arc(x, y, r * 3.2, 0, 6.283); ctx.fill();        // brilho
           ctx.globalAlpha = a; ctx.fillStyle = p.hot || f < 0.35 ? '#ffd08a' : '#f07a32';
           ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill();               // núcleo
         }
@@ -147,7 +145,7 @@
     }
     function play() {
       cancelAnimationFrame(raf); last = 0;
-      running = visible && !reduce.matches && !document.hidden;
+      running = false; // desenhado uma vez, parado: nada roda em loop
       raf = requestAnimationFrame(frame);
     }
     new IntersectionObserver(function (e) { visible = e[0].isIntersecting; play(); }).observe(c);
@@ -163,6 +161,39 @@
   fx.mix(doc.dataset.theme || 'fogo', true);
   setTheme(doc.dataset.theme || 'fogo');
 
+
+  /* ---------- O inverno chega: neve parada e geada desenhadas uma vez ---------- */
+  (function inverno() {
+    var neve = $('#inv-neve'), geada = $('#inv-geada'); if (!neve) return;
+    var r = rng(29);
+    neve.setAttribute('viewBox', '0 0 1600 900'); neve.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+    for (var i = 0; i < 230; i++) {
+      var y = Math.pow(r(), 0.8) * 900;
+      svgEl('circle', { cx: (r() * 1600).toFixed(1), cy: y.toFixed(1), r: (0.8 + r() * r() * 3.2).toFixed(2), 'fill-opacity': (0.35 + r() * 0.6).toFixed(2) }, neve);
+    }
+    geada.setAttribute('viewBox', '0 0 1600 900'); geada.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+    // cristais: galhos retos que saem das bordas e se dividem em ângulos de 60 graus, como a geada num vidro
+    function galho(x, y, ang, len, nivel) {
+      var x2 = x + Math.cos(ang) * len, y2 = y + Math.sin(ang) * len;
+      svgEl('path', { d: 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'L' + x2.toFixed(1) + ' ' + y2.toFixed(1), 'stroke-opacity': (1 - nivel * 0.22).toFixed(2) }, geada);
+      if (nivel > 3) return;
+      var n = 2 + Math.floor(r() * 3);
+      for (var k = 1; k <= n; k++) {
+        var t = k / (n + 1), px = x + (x2 - x) * t, py = y + (y2 - y) * t, l = len * (0.28 + r() * 0.3);
+        galho(px, py, ang - Math.PI / 3, l, nivel + 1);
+        if (r() < 0.8) galho(px, py, ang + Math.PI / 3, l, nivel + 1);
+      }
+    }
+    var bordas = [[0, 0, 1600, 0, Math.PI / 2], [0, 900, 1600, 900, -Math.PI / 2], [0, 0, 0, 900, 0], [1600, 0, 1600, 900, Math.PI]];
+    bordas.forEach(function (b, bi) {
+      var n = bi === 0 ? 9 : 5;
+      for (var i = 0; i < n; i++) {
+        var t = (i + 0.2 + r() * 0.6) / n;
+        galho(b[0] + (b[2] - b[0]) * t, b[1] + (b[3] - b[1]) * t, b[4] + (r() - 0.5) * 0.7, (bi < 2 ? 70 : 90) + r() * 90, 0);
+      }
+    });
+  })();
+
   /* ---------- Linha do tempo ---------- */
   var glyphs = {
     tree: '<path d="M28 50V22M28 30l-9-8M28 26l8-9M28 38l-12-4M28 36l11-5"/><circle cx="28" cy="18" r="12"/>',
@@ -173,12 +204,20 @@
     flames: '<path d="M20 48c-8-5-8-15-2-22 0 5 2 7 4 7-3-7 0-14 1-21 5 7 8 14 5 22 3 0 4-2 4-5 4 8 1 16-12 19z"/><path d="M38 48c-5-4-5-10-1-15 1 4 2 5 4 5"/>',
     hammer: '<path d="M14 16h20v12H14zM24 28v22M34 22h8"/>',
     pin: '<path d="M28 50s14-14 14-26a14 14 0 0 0-28 0c0 12 14 26 14 26z"/><circle cx="28" cy="24" r="5"/>',
-    swords: '<path d="M10 10l30 30M46 10L16 40M36 44l8-8M12 36l8 8M40 46l6-6M10 40l6 6"/>'
+    swords: '<path d="M10 10l30 30M46 10L16 40M36 44l8-8M12 36l8 8M40 46l6-6M10 40l6 6"/>',
+    ship: '<path d="M8 36h40l-6 10H14z"/><path d="M28 36V8M28 10l14 20H28M28 14L16 30h12"/>',
+    eye: '<path d="M6 28c8-11 36-11 44 0-8 11-36 11-44 0z"/><circle cx="28" cy="28" r="6"/><path d="M28 10V4M16 13l-3-5M40 13l3-5"/>',
+    volcano: '<path d="M6 48l16-26h12l16 26z"/><path d="M22 22c-2-6 2-10 6-12M34 22c2-6-2-10-6-12M28 20V6"/>',
+    sun: '<circle cx="28" cy="28" r="9"/><path d="M28 6v8M28 42v8M6 28h8M42 28h8M12 12l6 6M38 38l6 6M44 12l-6 6M18 38l-6 6"/>',
+    shield: '<path d="M14 10h28v16c0 12-8 19-14 22-6-3-14-10-14-22z"/><path d="M28 10v38M14 24h28"/>',
+    tower: '<path d="M18 48V20h20v28M14 20h28M18 14v6M28 14v6M38 14v6M24 48V38h8v10"/><path d="M8 48h40"/>',
+    wave: '<path d="M4 34c6-6 12-6 18 0s12 6 18 0 10-5 12-3M4 44c6-6 12-6 18 0s12 6 18 0 10-5 12-3"/><path d="M28 26c-4-6-2-14 6-18-2 6 0 10 4 12"/>'
   };
   var track = $('#tl-track');
   track.innerHTML = GOT.timeline.map(function (it, i) {
     return '<li class="tl-item reveal"><svg class="tl-glyph" viewBox="0 0 56 56" aria-hidden="true">' + glyphs[it.glyph] + '</svg>' +
-      '<p class="tl-date mono">' + esc(it.date) + '</p><h3>' + esc(it.title) + '</h3><p>' + esc(it.text) + '</p>' +
+      '<p class="tl-date mono">' + esc(it.date) + (it.disputa ? ' <span class="tl-disputa">os meistres discordam da data</span>' : '') + '</p><h3>' + esc(it.title) + '</h3><p>' + esc(it.text) + '</p>' +
+      (it.onde ? '<p class="tl-onde">Onde aparece: ' + esc(it.onde) + '</p>' : '') +
       '<button type="button" class="expand-btn" aria-expanded="false" aria-controls="tl-x' + i + '"><span>Saiba Mais</span><i aria-hidden="true"></i></button>' +
       '<div class="extra-info" id="tl-x' + i + '"><div><p>' + esc(it.more) + '</p></div></div></li>';
   }).join('');
@@ -652,12 +691,25 @@
   }
 
   // Você é um verdadeiro fã?
-  var qBox = $('#quiz-container'), cur = 0, score = 0;
-  function startQuiz() { cur = 0; score = 0; showQuestion(); }
+  var qBox = $('#quiz-container'), cur = 0, score = 0, elos = [];
+  // a corrente: elos alternam de frente e de perfil, como numa corrente de verdade
+  function corrente(grande) {
+    var n = GOT.quiz.length, out = '<svg class="corrente' + (grande ? ' grande' : '') + '" viewBox="0 0 ' + (n * 46 + 14) + ' 44" aria-hidden="true">';
+    for (var i = 0; i < n; i++) {
+      var x = 30 + i * 46, st = elos[i], cor = st ? GOT.metais[GOT.quiz[i].m].cor : '', cls = st === true ? 'elo forjado' : st === false ? 'elo perdido' : 'elo';
+      if (i === cur && st === undefined && !grande) cls += ' atual';
+      out += i % 2 === 0
+        ? '<ellipse class="' + cls + '" cx="' + x + '" cy="22" rx="27" ry="15"' + (cor ? ' style="--metal:' + cor + '"' : '') + '/>'
+        : '<rect class="' + cls + '" x="' + (x - 27) + '" y="18" width="54" height="8" rx="4"' + (cor ? ' style="--metal:' + cor + '"' : '') + '/>';
+    }
+    return out + '</svg>';
+  }
+  function startQuiz() { cur = 0; score = 0; elos = []; showQuestion(); }
   function showQuestion() {
     var q = GOT.quiz[cur], n = GOT.quiz.length;
-    swap(qBox, '<div class="q-top mono"><span>Pergunta ' + (cur + 1) + ' de ' + n + '</span><span>' + score + ' acerto' + (score === 1 ? '' : 's') + '</span></div>' +
-      '<div class="q-bar" aria-hidden="true"><i style="transform:scaleX(' + (cur / n) + ')"></i></div>' +
+    var mt = GOT.metais[q.m];
+    swap(qBox, '<div class="q-top mono"><span>Pergunta ' + (cur + 1) + ' de ' + n + '</span><span>Elo de ' + mt.nome.toLowerCase() + ', ' + mt.saber + '</span></div>' +
+      corrente(false) +
       '<h3 id="q-text" tabindex="-1">' + esc(q.q) + '</h3>' +
       '<div class="options" role="group" aria-labelledby="q-text">' + q.o.map(function (o, i) { return '<button type="button" class="option" data-i="' + i + '"><kbd>' + (i + 1) + '</kbd>' + esc(o) + '</button>'; }).join('') + '</div>' +
       '<div class="explain-slot" aria-live="polite"></div>');
@@ -669,18 +721,19 @@
     if (opts[0].disabled) return;
     opts.forEach(function (b, k) { b.disabled = true; if (k === q.a) b.classList.add('right'); else if (k === i) b.classList.add('wrong'); });
     var ok = i === q.a; if (ok) score++;
+    elos[cur] = ok;
+    var velho = $('.corrente', qBox); velho.outerHTML = corrente(false);
     var last = cur === GOT.quiz.length - 1;
     var slot = $('.explain-slot', qBox);
-    slot.innerHTML = '<div class="explain"><strong>' + (ok ? 'Correto!' : 'Errado. A resposta é ' + esc(q.o[q.a]) + '.') + '</strong>' + esc(q.e) + '</div>' +
+    slot.innerHTML = '<div class="explain"><strong>' + (ok ? 'Correto! Elo de ' + GOT.metais[q.m].nome.toLowerCase() + ' forjado.' : 'Errado. A resposta é ' + esc(q.o[q.a]) + '.') + '</strong>' + esc(q.e) + '</div>' +
       '<button type="button" class="btn btn-red next" style="margin-top:18px">' + (last ? 'Ver resultado' : 'Próxima pergunta') + '</button>';
-    $('.q-bar i', qBox).style.transform = 'scaleX(' + ((cur + 1) / GOT.quiz.length) + ')';
     var nx = $('.next', slot);
     nx.addEventListener('click', function () { cur++; if (cur < GOT.quiz.length) showQuestion(); else finish(); });
     nx.focus({ preventScroll: true });
   }
   function finish() {
     var msg = score >= 9 ? 'Incrível! Você é um verdadeiro fã de Game of Thrones.' : score >= 7 ? 'Muito bom! Você conhece bem Westeros.' : score >= 4 ? 'Bom trabalho, mas o Meistre ainda tem lições para você.' : 'Hora de reler os livros. Westeros tem muitas reviravoltas.';
-    swap(qBox, '<p class="mono">Quiz terminado</p><p class="score" tabindex="-1" id="q-score">' + score + '<small>/' + GOT.quiz.length + '</small></p><h3>' + msg + '</h3>' +
+    swap(qBox, '<p class="mono">Sua corrente de meistre</p>' + corrente(true) + '<p class="score" tabindex="-1" id="q-score">' + score + '<small> de ' + GOT.quiz.length + ' elos</small></p><h3>' + msg + '</h3>' +
       '<div class="result-actions"><button type="button" class="btn btn-red" id="restart-quiz">Reiniciar Quiz</button><button type="button" class="btn btn-line" id="go-house">Descobrir minha casa</button></div>');
     $('#q-score').focus({ preventScroll: true });
     $('#restart-quiz').addEventListener('click', startQuiz);
@@ -735,58 +788,9 @@
 
   /* ---------- Movimento (GSAP) ---------- */
 
-  /* ---------- Toques à mão: números circulados, grifos, faixa de lemas, cursor ---------- */
-  var RING = 'M52 5 C 26 2, 5 14, 7 29 C 9 46, 36 55, 60 50 C 84 46, 96 30, 89 16 C 82 4, 58 -1, 36 7';
-  function scrib(d, vb) { return '<svg class="scrib" viewBox="' + vb + '" preserveAspectRatio="none" aria-hidden="true"><path d="' + d + '"/></svg>'; }
-  $$('.s-head .eyebrow').forEach(function (e) {
-    var m = e.textContent.match(/^\s*([IVX]+)\s*·\s*(.*)$/);
-    if (m) e.innerHTML = '<span class="num">' + m[1] + scrib(RING, '0 0 96 56') + '</span>' + esc(m[2]);
-  });
-  $$('.s-head h2').forEach(function (h) {
-    var words = h.textContent.trim().split(' '), last = words.pop();
-    h.innerHTML = '<span class="line"><span>' + (words.length ? esc(words.join(' ')) + ' ' : '') + '<span class="mark">' + esc(last) +
-      scrib('M3 12 C 40 5, 100 4, 150 8 S 250 15, 297 6', '0 0 300 20') + '</span></span></span>';
-  });
-  (function marquee() {
-    var tr = $('#mq-track'); if (!tr) return;
-    var mottos = GOT.houses.filter(function (h) { return h.great; }).map(function (h) { return h.motto; });
-    var one = mottos.map(function (m) { return '<span>' + esc(m) + '</span><i>✦</i>'; }).join('');
-    tr.innerHTML = one + one;
-    if (reduce.matches || !window.gsap) return;
-    var x = 0, vel = 0, dir = -1, lastY = scrollY, w = 0, vis = true;
-    function measure() { w = tr.scrollWidth / 2; }
-    measure(); addEventListener('resize', measure);
-    new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }).observe(tr);
-    gsap.ticker.add(function (t, dt) {
-      var dy = scrollY - lastY; lastY = scrollY;
-      if (dy) { dir = dy > 0 ? -1 : 1; vel = Math.min(14, Math.abs(dy) * 0.5); }
-      vel *= 0.92;
-      if (!vis || !w) return;
-      x += dir * (0.6 + vel) * (dt / 16.7);
-      if (x < -w) x += w; if (x > 0) x -= w;
-      tr.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)';
-    });
-  })();
-  (function cursor() {
-    var c = $('.cursor'); if (!c || !matchMedia('(hover:hover) and (pointer:fine)').matches || reduce.matches) return;
-    var tx = 0, ty = 0, x = 0, y = 0, on = false;
-    addEventListener('pointermove', function (e) {
-      tx = e.clientX; ty = e.clientY;
-      if (!on) { on = true; x = tx; y = ty; c.classList.add('on'); }
-      c.classList.toggle('big', !!e.target.closest('a,button,[role=tab],.house'));
-    }, { passive: true });
-    document.addEventListener('pointerleave', function () { on = false; c.classList.remove('on'); });
-    (function loop() {
-      x += (tx - x) * 0.2; y += (ty - y) * 0.2;
-      c.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
-      requestAnimationFrame(loop);
-    })();
-  })();
-
-  function motion() {
+    function motion() {
     if (!window.gsap || !window.ScrollTrigger) { $$('.reveal').forEach(function (e) { e.classList.remove('reveal'); }); return; }
     gsap.registerPlugin(ScrollTrigger);
-    $$('.s-head').forEach(function (h) { h.classList.add('reveal-head'); });
     function draw(paths, dur) {
       var ps = typeof paths === 'string' ? $$(paths) : paths;
       ps.forEach(function (p) { var L = p.getTotalLength() || 300; p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
@@ -804,14 +808,6 @@
         .from('.hero .btn, .hero-foot', { opacity: 0, y: 12, duration: 0.8, stagger: 0.1 }, 0.85);
       gsap.to('.throne', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
       gsap.to('.hero-content', { y: -60, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: '30% top', end: 'bottom top', scrub: true } });
-      // títulos de seção: a linha sobe da máscara, depois a caneta grifa e circula
-      $$('.s-head').forEach(function (h) {
-        var t = gsap.timeline({ scrollTrigger: { trigger: h, start: 'top 82%', once: true } });
-        t.from($$('.eyebrow, .lead', h), { opacity: 0, y: 20, duration: 0.9, stagger: 0.1, ease: 'power3.out' }, 0)
-         .from($$('h2 .line>span', h), { yPercent: 105, duration: 1.1, ease: 'power4.out' }, 0.05)
-         .add(draw($$('.scrib path', h), 0.9), 0.6)
-         .from($$('.hand-note', h), { opacity: 0, x: -10, duration: 0.8 }, 0.9);
-      });
       ScrollTrigger.create({ trigger: '.signature', start: 'top 92%', once: true, onEnter: function () { draw('.signature path', 1.2); } });
       // linha do tempo (sem fixar a página)
       if (c.conditions.wide) {
@@ -827,10 +823,27 @@
         ps.forEach(function (p) { var L = p.getTotalLength ? p.getTotalLength() : 200; p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
         ScrollTrigger.create({ trigger: g.closest('.house'), start: 'top 85%', once: true, onEnter: function () { gsap.to(ps, { strokeDashoffset: 0, duration: 1.4, stagger: 0.05, ease: 'power2.inOut', onComplete: function () { ps.forEach(function (p) { p.style.strokeDasharray = ''; }); } }); } });
       });
-      ['.trailer', '.quiz', '.bast-list li', '#mapa .map-ui'].forEach(function (sel) {
-        ScrollTrigger.batch(sel, { start: 'top 88%', once: true, onEnter: function (b) { gsap.from(b, { opacity: 0, y: 24, duration: 0.8, stagger: 0.08, ease: 'power3.out' }); } });
-      });
+      ScrollTrigger.batch('.trailer', { start: 'top 88%', once: true, onEnter: function (b) { gsap.from(b, { opacity: 0, y: 14, duration: 0.8, stagger: function (i) { return [0, 0.09, 0.15][i] || 0.2; }, ease: 'power3.out' }); } });
       return function () { $$('.house .e-art path, .house .e-art circle').forEach(function (p) { p.style.strokeDasharray = ''; p.style.strokeDashoffset = ''; }); };
+    });
+
+    // o inverno chega: palco preso no topo da seção, guiado pelo scroll nativo, uma única cena de Fogo para Gelo
+    mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', function () {
+      var sec = $('#inverno'); sec.classList.add('palco-on');
+      ScrollTrigger.refresh();
+      var tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: sec, start: 'top top', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true } });
+      tl.to('.inv-b1', { opacity: 0, y: -24, duration: 0.8 }, 2.2)
+        .fromTo('.inv-corvo', { x: function () { return -innerWidth * 0.3; }, y: 40, rotate: 4 }, { x: function () { return innerWidth * 1.15; }, y: -30, rotate: -6, duration: 3.8 }, 2.4)
+        .fromTo('.inv-b2', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6 }, 3.0)
+        .to('.inv-b2', { opacity: 0, y: -16, duration: 0.6 }, 5.4)
+        .to('.inv-sol', { opacity: 0, y: 60, duration: 2.4 }, 4.4)
+        .to('.inv-gelo', { opacity: 1, duration: 2.4 }, 4.2)
+        .fromTo('.inv-neve', { opacity: 0, clipPath: 'inset(0% 0% 100% 0%)' }, { opacity: 1, clipPath: 'inset(0% 0% 0% 0%)', duration: 2.6 }, 4.8)
+        .fromTo('.inv-geada', { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 2.2 }, 5.2)
+        .to('.inv-geada-chao', { opacity: 1, duration: 1.5 }, 5.6)
+        .fromTo('.inv-b3', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.8 }, 6.1)
+        .to({}, { duration: 2.6 }, 7.4);
+      return function () { sec.classList.remove('palco-on'); gsap.set('.inv-b1,.inv-b2,.inv-b3,.inv-corvo,.inv-sol,.inv-gelo,.inv-neve,.inv-geada,.inv-geada-chao', { clearProps: 'all' }); };
     });
     addEventListener('load', function () { ScrollTrigger.refresh(); });
   }
