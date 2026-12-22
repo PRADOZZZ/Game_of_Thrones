@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game of Thrones · prévia, cenas</title><meta name="theme-color" content="#000"><link rel="preload" as="image" href="img/castelo.webp">
+<link rel="stylesheet" href="../css/fonts.css"><link rel="stylesheet" href="base.css"><style>
+html{background:#000}
+.capa{position:relative;height:100svh;min-height:640px;overflow:hidden;isolation:isolate}
+.foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 50%;filter:saturate(.7) contrast(1.05) brightness(.92);z-index:-2;animation:aproxima 6s cubic-bezier(.16,1,.3,1) both}
+@keyframes aproxima{from{transform:scale(1.18)}}
+.tom{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(6,10,14,.82),rgba(6,10,14,.25) 45%,transparent 70%),linear-gradient(0deg,rgba(0,0,0,.85),transparent 40%)}
+.faixa{position:absolute;left:0;right:0;height:9vh;background:#000;z-index:3;animation:faixa 1.4s cubic-bezier(.76,0,.24,1) .2s both}
+.faixa.t{top:0;--d:-50svh}.faixa.b{bottom:0;--d:50svh}
+@keyframes faixa{from{height:50svh}}
+.nav{top:2vh}
+.txt{position:absolute;left:var(--m);top:24vh;max-width:40vw;color:#f1ede6}
+.cap{font:13px/1 var(--b);color:#aeb7bd;display:block;margin-bottom:22px}
+h1{font:500 clamp(70px,8vw,136px)/.84 var(--d);letter-spacing:-.025em}h1 i{font-style:italic}
+.txt p{margin:24px 0 28px;font-size:17px;color:#d5d8d9;max-width:32ch}
+.txt>*{animation:sobe .9s var(--ease-chega) both}.txt>*:nth-child(1){animation-delay:1.3s}.txt>*:nth-child(2){animation-delay:1.45s}.txt>*:nth-child(3){animation-delay:1.6s}.txt>*:nth-child(4){animation-delay:1.75s}
+.rolo{position:absolute;left:var(--m);right:var(--m);bottom:calc(9vh + 22px);display:grid;grid-template-columns:repeat(5,1fr);gap:12px;z-index:2}
+.rolo a{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:2px;animation:sobe .8s var(--ease-chega) both;animation-delay:calc(1.9s + var(--i)*.08s)}
+.rolo img{width:100%;height:100%;object-fit:cover;filter:saturate(.6) brightness(.8);transition:transform .6s var(--ease-chega),filter .3s ease}
+.rolo span{position:absolute;left:12px;bottom:10px;font:italic 500 20px/1 var(--d);color:#fff;text-shadow:0 1px 10px #000}
+.rolo small{position:absolute;left:12px;top:10px;font:12px/1 var(--b);color:#dfe3e5}
+@media (hover:hover){.rolo a:hover img{transform:scale(1.05);filter:saturate(.9) brightness(1)}}
+@media (max-width:760px){.txt{max-width:none;right:var(--m);top:16vh}h1{font-size:18vw}.rolo{grid-template-columns:repeat(5,62vw);overflow-x:auto;right:0;padding-right:var(--m)}.faixa{height:6vh}}
+</style></head><body>
+<header class="nav"><a class="marca" href="../index.html">GOT</a><div class="dir"><span class="tema">Cenas</span></div></header>
+<section class="capa"><img class="foto" src="img/castelo.webp" alt="Castelo no alto de um morro, cercado de neblina e neve" width="2400" height="1350" fetchpriority="high"><div class="tom"></div>
+<div class="faixa t"></div><div class="faixa b"></div>
+<div class="txt"><span class="cap">Cena I · O Norte</span><h1>Game of<br><i>Thrones</i></h1><p>Westeros em cinco cenas. Escolha uma, e a história começa ali.</p><a class="btn" href="../historia.html">Começar pela primeira</a></div>
+<nav class="rolo" aria-label="Cenas">
+ <a href="../historia.html" style="--i:0"><img src="img/salao.webp" alt="" loading="lazy"><small>II</small><span>Linha do Tempo</span></a>
+ <a href="../casas.html" style="--i:1"><img src="img/muralhas.webp" alt="" loading="lazy"><small>III</small><span>As casas</span></a>
+ <a href="../mapa.html" style="--i:2"><img src="img/geleira.webp" alt="" loading="lazy"><small>IV</small><span>O mapa</span></a>
+ <a href="../lacos.html" style="--i:3"><img src="img/floresta.webp" alt="" loading="lazy"><small>V</small><span>Laços</span></a>
+ <a href="../quiz.html" style="--i:4"><img src="img/brasa.webp" alt="" loading="lazy"><small>VI</small><span>Quiz</span></a>
+</nav></section>
+<footer class="fim"><span>Prévia de abertura. Fotos livres (Unsplash), nada da série. Nada daqui está no ar.</span><a href="../index.html">Ver o site atual</a></footer>
+</body></html>

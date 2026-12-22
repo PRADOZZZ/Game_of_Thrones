@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game of Thrones · prévia, o corvo</title><meta name="theme-color" content="#eef1f3"><link rel="preload" as="image" href="img/corvo.webp">
+<link rel="stylesheet" href="../css/fonts.css"><link rel="stylesheet" href="base.css"><style>
+html{background:#eef1f3;color:#101214}
+.nav{color:#101214}.nav .lk{color:#101214}
+.capa{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);background:linear-gradient(180deg,#f4f6f7,#e3e8eb)}
+.lado{padding:22vh var(--m) 6vh;display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+h1{font:500 clamp(72px,8.6vw,148px)/.82 var(--d);letter-spacing:-.03em;color:#0d0f11}h1 i{display:block;font-style:italic;margin-left:.5em}
+.sub{font:italic 500 22px/1.35 var(--d);color:#3b4248;max-width:26ch;margin-top:26px}
+.indice{list-style:none;padding:0;border-top:1px solid #c9d0d5;counter-reset:n}
+.indice li{border-bottom:1px solid #c9d0d5}
+.indice a{display:grid;grid-template-columns:2.4em 1fr auto;align-items:baseline;padding:11px 0;font:500 22px/1.2 var(--d);transition:color .25s ease,padding .35s var(--ease-chega)}
+.indice a::before{counter-increment:n;content:counter(n,upper-roman);font:13px/1 var(--b);color:#7b848b}
+.indice small{font:13px/1 var(--b);color:#5d666d}
+@media (hover:hover){.indice a:hover{color:#a1161a;padding-left:8px}}
+.foto{position:relative;overflow:hidden}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation:abre 1.6s cubic-bezier(.76,0,.24,1) .2s both}
+@keyframes abre{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+.legenda{position:absolute;left:24px;bottom:24px;font:18px/1.4 var(--h);color:#1c2226;transform:rotate(-3deg);background:rgba(255,255,255,.7);padding:6px 12px}
+.selo{position:absolute;right:24px;top:96px;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 35% 30%,oklch(50% .18 27),oklch(32% .14 25));color:#f1d8c8;display:grid;place-items:center;font:italic 500 30px/1 var(--d);transform:rotate(-10deg);box-shadow:0 2px 0 oklch(25% .1 25),0 10px 24px rgba(80,10,0,.35);animation:carimba .5s cubic-bezier(.2,1.6,.4,1) 1.7s both}
+@keyframes carimba{from{transform:rotate(-10deg) scale(1.6);opacity:0}}
+.lado>div:first-child{animation:sobe .9s var(--ease-chega) .9s both}
+@media (max-width:760px){.capa{grid-template-columns:1fr}.foto{height:62svh;order:-1}.lado{padding:28px var(--m) 40px}h1{font-size:19vw}.selo{top:84px;width:70px;height:70px;font-size:22px}}
+</style></head><body>
+<header class="nav"><a class="marca" href="../index.html">GOT</a><div class="dir"><span class="tema" style="color:#4d555b">O corvo</span></div></header>
+<section class="capa">
+ <div class="lado"><div><h1>Game of <i>Thrones</i></h1><p class="sub">Um corvo branco deixou a Cidadela. Leia as notícias que ele traz de cada canto de Westeros.</p></div>
+ <ol class="indice">
+  <li><a href="../historia.html">Linha do Tempo <small>16 marcos</small></a></li>
+  <li><a href="../casas.html">As casas <small>24 estandartes</small></a></li>
+  <li><a href="../mapa.html">O mapa <small>10 jornadas</small></a></li>
+  <li><a href="../lacos.html">Laços e juramentos <small>quem jura a quem</small></a></li>
+  <li><a href="../quiz.html">A corrente do meistre <small>10 perguntas</small></a></li>
+  <li><a href="../na-tela.html">Na tela <small>a ordem para assistir</small></a></li>
+ </ol></div>
+ <div class="foto"><img src="img/corvo.webp" alt="Corvo negro parado na neve enquanto neva" width="1600" height="2400" fetchpriority="high"><span class="selo" aria-hidden="true">C</span><span class="legenda">O inverno chegou</span></div>
+</section>
+<footer class="fim" style="color:#5d666d;border-color:#c9d0d5"><span>Prévia de abertura. Foto livre (Unsplash), nada da série. Nada daqui está no ar.</span><a href="../index.html" style="color:#101214">Ver o site atual</a></footer>
+</body></html>

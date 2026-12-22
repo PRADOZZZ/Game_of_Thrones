@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game of Thrones</title><meta name="theme-color" content="#000">
+<link rel="stylesheet" href="../css/fonts.css"><link rel="stylesheet" href="base.css"><style>
+html{background:#000}
+.nav{padding:26px clamp(20px,6vw,120px)}.nav .dir a{color:#a7a29a;transition:color .25s ease}.nav .dir a:hover{color:#fff}
+.capa{position:relative;height:100svh;min-height:640px;overflow:hidden;display:grid;place-items:center;text-align:center;isolation:isolate;background:#000}
+#cena{position:absolute;inset:0;width:100%;height:100%;z-index:-2;opacity:0;transition:opacity 1.6s ease}
+#cena.pronta{opacity:1}
+.veu{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 50% 34% at 50% 50%,rgba(0,0,0,.62),transparent 75%),linear-gradient(180deg,rgba(0,0,0,.7),transparent 22%,transparent 62%,#000 94%)}
+.txt{padding:0 20px;margin-top:-4vh}
+h1{font:500 clamp(54px,7.4vw,120px)/.95 var(--d);letter-spacing:.005em;color:#f3eee6;text-shadow:0 4px 40px rgba(0,0,0,.8)}
+h1 span{display:inline-block;animation:sobe 1.2s var(--ease-chega) both}h1 span:nth-child(2){animation-delay:.12s}h1 span:nth-child(3){animation-delay:.24s}
+.txt p{font:italic 500 clamp(20px,2vw,28px)/1.3 var(--d);color:#d8d2c8;margin:18px 0 30px;animation:sobe 1s var(--ease-chega) .5s both}
+.txt .btn{animation:sobe 1s var(--ease-chega) .7s both;padding:15px 34px;font-size:15px;letter-spacing:.02em}
+.btn:hover{background:#a50f12}
+.brasa{position:absolute;left:50%;bottom:-18vh;width:80vw;height:40vh;transform:translateX(-50%);z-index:-1;background:radial-gradient(ellipse at 50% 60%,oklch(55% .2 35 / .45),transparent 65%);opacity:0;animation:aparece 3s ease 1s forwards}
+@keyframes aparece{to{opacity:1}}
+@media (max-width:760px){.nav .dir a{font-size:13px}}
+</style></head><body>
+<header class="nav"><a class="marca" href="../index.html">GOT</a><div class="dir"><a href="https://github.com/PRADOZZZ">GitHub</a><a href="https://www.instagram.com/nbk_pradoz/">Instagram</a><a href="https://www.linkedin.com/in/pradoz/">LinkedIn</a></div></header>
+<section class="capa"><canvas id="cena" aria-hidden="true"></canvas><div class="brasa" aria-hidden="true"></div><div class="veu"></div>
+<div class="txt"><h1><span>Game</span> <span>of</span> <span>Thrones</span></h1><p>O inverno está chegando</p><a class="btn" href="../historia.html">Explorar</a></div></section>
+<footer class="fim"><span>Prévia da abertura: o trono é um modelo 3D feito em código, sem imagem da série.</span><a href="../index.html">Ver o site atual</a></footer>
+<script type="module">
+import * as THREE from './vendor/three.module.min.js';
+import {RoomEnvironment} from './vendor/RoomEnvironment.js';
+const cv=document.getElementById('cena');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
+R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.outputColorSpace=THREE.SRGBColorSpace;
+const S=new THREE.Scene();S.background=new THREE.Color(0x000000);S.fog=new THREE.Fog(0x000000,9,22);
+const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;S.environmentIntensity=.35;
+// textura de ferro batido
+function ruido(n,a,b){const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');const im=x.createImageData(n,n);let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;
+ for(let i=0;i<n*n;i++){const v=a+(b-a)*(r()*.6+.4*Math.sin(i*.013)*.5+.2);im.data[i*4]=im.data[i*4+1]=im.data[i*4+2]=v;im.data[i*4+3]=255}x.putImageData(im,0,0);
+ for(let k=0;k<900;k++){x.fillStyle=`rgba(${r()<.5?0:255},${0},${0},0)`;const g=r()*40+20;x.fillStyle=`rgb(${g},${g},${g})`;x.globalAlpha=.25;x.beginPath();x.arc(r()*n,r()*n,r()*6+1,0,7);x.fill()}
+ for(let k=0;k<260;k++){x.globalAlpha=.18;x.strokeStyle=r()<.5?'#fff':'#000';x.lineWidth=r()*1.5+.3;x.beginPath();const y=r()*n;x.moveTo(0,y);x.lineTo(n,y+(r()-.5)*30);x.stroke()}
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t}
+const rough=ruido(512,90,230),bump=ruido(512,60,200);
+const ferro=new THREE.MeshStandardMaterial({color:0x5b5e63,metalness:.92,roughness:.55,roughnessMap:rough,bumpMap:bump,bumpScale:.6});
+const ferroEsc=ferro.clone();ferroEsc.color=new THREE.Color(0x3a3c40);
+// uma espada: lâmina com nervura, guarda, cabo e pomo
+function lamina(L,W){const g=new THREE.BufferGeometry();const T=.035*W/.12,segs=10,p=[],idx=[];
+ for(let i=0;i<=segs;i++){const t=i/segs,y=t*L,w=(t<.86?W*(1-t*.25):W*(1-t*.25)*(1-(t-.86)/.14)),th=T*(1-t*.6);
+  p.push(-w,y,0, 0,y,th, w,y,0, 0,y,-th)}
+ p.push(0,L*1.02,0);const tip=(segs+1)*4;
+ for(let i=0;i<segs;i++){const a=i*4,b=(i+1)*4;for(let k=0;k<4;k++){const k2=(k+1)%4;idx.push(a+k,b+k,b+k2, a+k,b+k2,a+k2)}}
+ const a=segs*4;for(let k=0;k<4;k++)idx.push(a+k,tip,a+(k+1)%4);
+ g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setIndex(idx);g.computeVertexNormals();
+ const uv=[];for(let i=0;i<p.length/3;i++)uv.push(p[i*3]*3+.5,p[i*3+1]*.4);g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));return g}
+const guardaG=new THREE.BoxGeometry(.62,.09,.11),caboG=new THREE.CylinderGeometry(.045,.05,.42,8),pomoG=new THREE.SphereGeometry(.085,12,8);
+function espada(L,W,mat,so){if(so)return new THREE.Mesh(lamina(L,W),mat);const s=new THREE.Group();const b=new THREE.Mesh(lamina(L,W),mat);s.add(b);const gd=new THREE.Mesh(guardaG,mat);gd.scale.x=W/.13;s.add(gd);
+ const cb=new THREE.Mesh(caboG,ferroEsc);cb.position.y=-.24;s.add(cb);const pm=new THREE.Mesh(pomoG,mat);pm.position.y=-.48;s.add(pm);return s}
+const trono=new THREE.Group();S.add(trono);let sd=21;const r=()=>(sd=sd*16807%2147483647)/2147483647;
+// encosto: leque de espadas em camadas, irradiando de um ponto baixo
+const camadas=[{n:46,z:-1.6,L:[4.2,6.4],sp:1.5,m:ferroEsc},{n:40,z:-.9,L:[3.4,5.4],sp:1.35,m:ferro},{n:34,z:-.25,L:[2.4,4],sp:1.25,m:ferro}];
+for(const c of camadas){for(let i=0;i<c.n;i++){const t=(i/(c.n-1))*2-1,ang=t*c.sp+(r()-.5)*.08,L=c.L[0]+(c.L[1]-c.L[0])*Math.pow(1-Math.abs(t),.8)*(.8+r()*.35),W=.11+r()*.05;
+ const e=espada(L,W,c.m);e.position.set(Math.sin(ang)*.6+(r()-.5)*.3,-1.6+Math.cos(ang)*.4,c.z+(r()-.5)*.2);e.rotation.z=-ang;e.rotation.y=(r()-.5)*.6;e.rotation.x=(r()-.5)*.15;trono.add(e)}}
+// braços e degraus: espadas quase deitadas
+for(let i=0;i<44;i++){const lado=r()<.5?-1:1,L=1.6+r()*1.8,e=espada(L,.1+r()*.04,ferro,1);e.position.set(lado*(1+r()*1.4),-2.2+r()*.7,.2+r()*.8);e.rotation.z=lado*(1.2+r()*.5);e.rotation.y=(r()-.5)*.8;trono.add(e)}
+for(let i=0;i<48;i++){const L=1.2+r()*2.2,e=espada(L,.1+r()*.04,ferroEsc,1);e.position.set((r()-.5)*4.6,-2.9-r()*.6,.6+r()*1.2);e.rotation.z=(r()<.5?-1:1)*(1.35+r()*.25);e.rotation.y=(r()-.5)*1.2;trono.add(e)}
+// assento
+const assento=new THREE.Mesh(new THREE.BoxGeometry(2.1,.35,1.3),ferroEsc);assento.position.set(0,-2.05,.55);trono.add(assento);
+// luz: fria e fraca de cima, quente de brasa por baixo, contorno por trás
+const k=new THREE.DirectionalLight(0xbcc8d8,1.6);k.position.set(-3,6,6);S.add(k);
+const brasa=new THREE.PointLight(0xff5a1e,0,14,1.6);brasa.position.set(0,-4.2,3);S.add(brasa);
+const rim=new THREE.DirectionalLight(0xffb070,1.2);rim.position.set(2,3,-6);S.add(rim);
+S.add(new THREE.AmbientLight(0x202428,.4));
+const cam=new THREE.PerspectiveCamera(36,1,.1,60);
+function tam(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;const mob=w<760;cam.fov=mob?50:36;cam.updateProjectionMatrix()}
+tam();addEventListener('resize',()=>{tam();quadro(1)});
+const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;let mx=0,my=0;
+function quadro(p){const e=1-Math.pow(1-p,3);cam.position.set(mx*.4,.2+my*.2-(1-e)*.6,11.5-e*1.8);cam.lookAt(0,cam.aspect<1?1.1:.6,0);brasa.intensity=e*38;R.render(S,cam)}
+let t0=null;const D=reduz?1:3200;
+function anima(t){if(t0===null)t0=t;const p=Math.min(1,(t-t0)/D);quadro(reduz?1:p);if(p<1)requestAnimationFrame(anima)}
+requestAnimationFrame(t=>{cv.classList.add('pronta');anima(t)});
+if(!reduz&&matchMedia('(pointer:fine)').matches){let pend=false;addEventListener('pointermove',ev=>{mx=ev.clientX/innerWidth-.5;my=ev.clientY/innerHeight-.5;if(!pend){pend=true;requestAnimationFrame(()=>{pend=false;quadro(1)})}})}
+</script></body></html>
