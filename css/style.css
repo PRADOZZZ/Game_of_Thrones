@@ -574,3 +574,19 @@ p{text-wrap:pretty}
 #trailers h2{font-size:clamp(40px,5vw,72px);line-height:1;margin-bottom:14px}
 #trailers .lead{margin-bottom:32px}
 .mur-castelos li:last-child b{left:auto;right:0;transform-origin:right bottom;transform:rotate(32deg) translateY(-4px)}
+
+/* sala do trono: colunas, janelas e crânios de dragão desenhados, uma vez ao abrir */
+.sala{position:absolute;inset:0;width:100%;height:100%;z-index:-3;pointer-events:none}
+.sala .linhas path{fill:none;stroke:color-mix(in srgb,var(--fg) 20%,transparent);stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:sala-traco 2.6s cubic-bezier(.65,0,.35,1) .1s forwards}
+.sala .cranios path{fill:none;stroke:color-mix(in srgb,var(--fg) 34%,transparent);stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:sala-traco 2.2s cubic-bezier(.65,0,.35,1) forwards}
+.sala .cranios path:nth-child(1),.sala .cranios path:nth-child(4){animation-delay:1s}
+.sala .cranios path:nth-child(2),.sala .cranios path:nth-child(5){animation-delay:1.3s}
+.sala .cranios path:nth-child(3),.sala .cranios path:nth-child(6){animation-delay:1.6s}
+.sala .janelas,.sala .feixes{opacity:0;animation:sala-luz 2.4s ease 1.4s forwards}
+.sala .luz-a{stop-color:oklch(82% .12 70)}.sala .luz-b{stop-color:oklch(52% .16 35)}
+.sala .fx-a{stop-color:oklch(70% .14 60);stop-opacity:.22}.sala .fx-b{stop-color:oklch(50% .14 40);stop-opacity:0}
+[data-theme="gelo"] .sala .luz-a{stop-color:oklch(90% .04 230)}[data-theme="gelo"] .sala .luz-b{stop-color:oklch(55% .07 240)}
+[data-theme="gelo"] .sala .fx-a{stop-color:oklch(85% .05 230)}[data-theme="gelo"] .sala .fx-b{stop-color:oklch(50% .06 240)}
+@keyframes sala-traco{to{stroke-dashoffset:0}}
+@keyframes sala-luz{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.sala path{animation:none;stroke-dashoffset:0}.sala .janelas,.sala .feixes{animation:none;opacity:1}}
