@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Game of Thrones · prévia ovos</title>
+<link rel="stylesheet" href="../css/fonts.css"><link rel="stylesheet" href="base.css"><style>
+.capa{position:relative;height:100svh;min-height:640px;overflow:hidden;background:radial-gradient(ellipse 60% 50% at 50% 78%,oklch(30% .09 40),oklch(12% .03 30) 60%,#07080a)}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.txt{position:absolute;left:0;right:0;top:12vh;text-align:center;z-index:2}
+h1{font:500 clamp(64px,8.4vw,140px)/.86 var(--d);letter-spacing:-.02em}h1 i{font-style:italic}
+.pe{position:absolute;left:var(--m);right:var(--m);top:30vh;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;z-index:2}
+.pe p{max-width:26ch;color:#d8cfc2}.pe .r{text-align:right;font:20px/1.4 var(--h);color:oklch(78% .12 60);transform:rotate(-3deg)}
+.nomes{position:absolute;left:0;right:0;top:calc(var(--ovo-y) + 4px);display:flex;justify-content:center;gap:var(--gap);z-index:2}
+@media (max-width:760px){.pe{display:block;top:auto;bottom:4vh}.pe .r{text-align:left;margin-top:10px;font-size:16px}h1{font-size:17vw}.txt{top:96px}}
+
+.trilho{height:240svh;position:relative}.capa{position:sticky!important;top:0}
+@media (max-width:760px),(prefers-reduced-motion:reduce){.trilho{height:auto}.capa{position:relative!important}}
+.entra{animation:sobe .9s var(--ease-chega) both}@keyframes sobe{from{opacity:0;transform:translateY(16px)}}
+canvas{animation:acende 2.4s ease .1s both}@keyframes acende{from{filter:brightness(.15) saturate(.4)}to{filter:none}}
+.rachas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.rachas path{fill:none;stroke:oklch(84% .17 65);stroke-width:2.2;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p,0));filter:drop-shadow(0 0 3px oklch(70% .2 45))}
+.chocou{position:absolute;left:0;right:0;bottom:6vh;text-align:center;font:italic 500 clamp(28px,3vw,46px)/1.1 var(--d);color:oklch(90% .08 70);opacity:calc(var(--p,0)*3 - 2);z-index:2}
+@media (prefers-reduced-motion:reduce){canvas{animation:none}}
+</style></head><body>
+<header class="nav"><span class="marca">GOT</span><div class="dir"><a class="lk">Linha do Tempo</a><a class="lk">As casas</a><a class="lk">O mapa</a><a class="lk">Laços</a><a class="lk">Quiz</a><a class="lk">Na tela</a></div></header>
+<div class="trilho" id="trilho"><section class="capa" id="capa"><canvas id="c"></canvas><svg class="rachas" id="rachas" aria-hidden="true"></svg><p class="chocou">Pela primeira vez em 150 anos, dragões.</p>
+<div class="txt"><h1 class="entra" style="animation-delay:1s">Game of <i>Thrones</i></h1></div>
+<div class="pe"><div><p>Três ovos de pedra, presente de casamento. Role a página, e o fogo da pira vai rachando as cascas.</p><a class="btn" style="margin-top:20px">Explorar ↓</a></div><span class="r">Drogon, Rhaegal e Viserion</span></div></section></div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');let seed=5;const r=()=>(seed=seed*16807%2147483647)/2147483647;
+function ovo(cx,cy,R,cor,hl){const h=R*1.32;x.save();x.translate(cx,cy);
+ const forma=()=>{x.beginPath();x.moveTo(0,-h);x.bezierCurveTo(R*.78,-h,R,-h*.1,R,h*.18);x.bezierCurveTo(R,h*.72,R*.55,h*.82,0,h*.82);x.bezierCurveTo(-R*.55,h*.82,-R,h*.72,-R,h*.18);x.bezierCurveTo(-R,-h*.1,-R*.78,-h,0,-h);x.closePath()};
+ forma();x.fillStyle=`oklch(${cor[0]}% ${cor[2]*.6} ${cor[3]})`;x.fill();x.save();forma();x.clip();
+ const Lx=-.35,Ly=.55,Lz=.76,sz=R*.13;
+ for(let row=14;row>=-16;row--){for(let col=-12;col<13;col++){const sx=col*sz*1.02+(row%2?sz*.51:0),sy=row*sz*.58;
+  const ex=sx/R,ey=(sy-h*.05)/(h*.95);const q=1-ex*ex-ey*ey;if(q<-.05)continue;const nz=Math.sqrt(Math.max(.02,q));
+  const lam=Math.max(0,(ex*Lx+ey*Ly+nz*Lz)),top=Math.max(0,-ey*.5+nz*.5)*.35,br=Math.min(1,.12+lam*.85+top*.4);
+  const k=.55+.45*nz,w=sz*.55*k,hh=sz*1.05*k;
+  x.beginPath();x.moveTo(sx-w,sy);x.quadraticCurveTo(sx-w*1.02,sy+hh*.85,sx,sy+hh);x.quadraticCurveTo(sx+w*1.02,sy+hh*.85,sx+w,sy);x.closePath();
+  const L=cor[0]+(cor[1]-cor[0])*br+(r()-.5)*4;x.fillStyle=`oklch(${L}% ${cor[2]} ${cor[3]+(r()-.5)*8})`;x.fill();
+  x.strokeStyle=`oklch(${Math.max(4,L-22)}% ${cor[2]*.8} ${cor[3]})`;x.lineWidth=1;x.stroke();
+  x.beginPath();x.moveTo(sx-w*.7,sy+hh*.55);x.quadraticCurveTo(sx,sy+hh*1.02,sx+w*.7,sy+hh*.55);x.strokeStyle=hl;x.globalAlpha=.25+br*.55;x.lineWidth=1.2;x.stroke();x.globalAlpha=1}}
+ const bl=x.createRadialGradient(-R*.2,h*1.1,0,0,h*.9,R*1.5);bl.addColorStop(0,'oklch(72% .19 45 / .5)');bl.addColorStop(1,'oklch(72% .19 45 / 0)');x.fillStyle=bl;x.fillRect(-R,-h,R*2,h*2);
+ const rim=x.createLinearGradient(-R,0,R,0);rim.addColorStop(0,'rgba(0,0,0,.25)');rim.addColorStop(.3,'rgba(0,0,0,0)');rim.addColorStop(.85,'rgba(0,0,0,.2)');rim.addColorStop(1,'rgba(0,0,0,.6)');x.fillStyle=rim;x.fillRect(-R,-h,R*2,h*2);
+ x.restore();forma();x.strokeStyle='rgba(0,0,0,.6)';x.lineWidth=1.5;x.stroke();x.restore()}
+function lenha(W,gy,R,gap,frente){for(let i=0;i<(frente?16:34);i++){x.save();x.translate(W/2+(r()-.5)*gap*3.8,gy+R*(frente?1.02:1.0)+r()*R*(frente?.4:.6));x.rotate((r()-.5)*.45);const l=R*(1.2+r()*1.8),t=R*(.1+r()*.06);
+  const lg=x.createLinearGradient(0,-t,0,t);lg.addColorStop(0,`oklch(${26+r()*12}% .05 50)`);lg.addColorStop(.45,'oklch(14% .015 45)');lg.addColorStop(1,'oklch(7% .01 40)');x.fillStyle=lg;
+  x.beginPath();x.moveTo(-l/2,-t*.8);for(let k=0;k<=8;k++)x.lineTo(-l/2+l*k/8,-t+(r()-.5)*t*.3);x.lineTo(l/2,t*.8);for(let k=8;k>=0;k--)x.lineTo(-l/2+l*k/8,t+(r()-.5)*t*.3);x.closePath();x.fill();
+  for(let k=0;k<5;k++){x.beginPath();const yy=(r()-.5)*t*1.4;x.moveTo(-l/2+r()*l*.3,yy);x.lineTo(l/2-r()*l*.3,yy+(r()-.5)*2);x.strokeStyle='rgba(0,0,0,.5)';x.lineWidth=.8;x.stroke()}
+  for(let k=0;k<5;k++){const ex=-l/2+r()*l,ew=3+r()*R*.18;x.beginPath();x.moveTo(ex,-t*.1);x.lineTo(ex+ew*.4,t*.15);x.lineTo(ex+ew,-t*.05);x.strokeStyle=`oklch(${62+r()*20}% .19 ${38+r()*18} / ${.55+r()*.4})`;x.lineWidth=1.4;x.stroke()}
+  x.beginPath();x.ellipse(l/2,0,t*.45,t*.95,0,0,7);x.fillStyle='oklch(22% .04 45)';x.fill();x.strokeStyle='oklch(50% .14 45 / .6)';x.lineWidth=1;x.stroke();x.restore()}}
+function draw(){const W=c.clientWidth,H=c.clientHeight,d=Math.min(devicePixelRatio,2);c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);seed=5;
+ const mob=W<760,R=mob?W*.15:Math.min(W*.082,H*.135),gy=mob?H*.47:H*.6,gap=mob?W*.31:R*2.55;
+ const fg=x.createRadialGradient(W/2,gy+R*1.4,0,W/2,gy+R*1.4,gap*2.4);fg.addColorStop(0,'oklch(55% .17 45 / .55)');fg.addColorStop(1,'oklch(55% .17 45 / 0)');x.fillStyle=fg;x.fillRect(0,0,W,H);
+ lenha(W,gy,R,gap,false);
+ for(let i=0;i<160;i++){const ex=W/2+(r()-.5)*gap*3.9,ey=gy+R*1.05+r()*R*.9;x.fillStyle=`oklch(${62+r()*25}% .19 ${38+r()*30} / ${.4+r()*.5})`;x.beginPath();x.arc(ex,ey,.8+r()*2.4,0,7);x.fill()}
+ for(let i=0;i<40;i++){x.fillStyle=`oklch(82% .15 62 / ${.25+r()*.5})`;x.beginPath();x.arc(W/2+(r()-.5)*gap*3.2,gy+R-r()*H*.5,.7+r()*1.6,0,7);x.fill()}
+ window.OV=[[W/2-gap,gy,R],[W/2,gy-R*.14,R*1.12],[W/2+gap,gy,R]];ovo(W/2-gap,gy,R,[16,86,.07,80],'oklch(97% .04 85)');
+ ovo(W/2+gap,gy,R,[12,62,.11,150],'oklch(80% .12 85)');
+ ovo(W/2,gy-R*.14,R*1.12,[6,40,.14,26],'oklch(62% .2 30)');
+ lenha(W,gy+R*.12,R,gap,true);
+}
+function rachas(){const sv=document.getElementById('rachas'),W=sv.clientWidth,H=sv.clientHeight;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);let q=9,h='';const rr=()=>(q=q*16807%2147483647)/2147483647;
+ for(const [cx,cy,R] of window.OV){for(let k=0;k<3;k++){let px=cx+(rr()-.5)*R*.8,py=cy-R*1.1+rr()*R*.4,d=`M${px.toFixed(1)} ${py.toFixed(1)}`;for(let i=0;i<9;i++){px+=(rr()-.5)*R*.3;py+=R*.16+rr()*R*.08;d+=` L${px.toFixed(1)} ${py.toFixed(1)}`}h+=`<path pathLength="1" d="${d}"/>`}}sv.innerHTML=h}
+function tudo(){draw();rachas()}document.fonts.ready.then(tudo);addEventListener('resize',tudo);
+const tr=document.getElementById('trilho'),cp=document.getElementById('capa');function rola(){const b=tr.getBoundingClientRect(),p=Math.min(1,Math.max(0,-b.top/(b.height-innerHeight)));cp.style.setProperty('--p',p.toFixed(3))}
+addEventListener('scroll',()=>requestAnimationFrame(rola),{passive:true});rola();
+</script></body></html>
