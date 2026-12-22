@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="fogo">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O mapa · Game of Thrones, tributo de fã</title>
+<meta name="description" content="Clique num lugar para ler sobre ele, ou escolha uma jornada para ver o caminho de um personagem. Arraste para mover e use os botões para aproximar.">
+<meta name="theme-color" content="#07080a">
+<meta property="og:title" content="O mapa · Game of Thrones, tributo de fã">
+<meta property="og:description" content="Clique num lugar para ler sobre ele, ou escolha uma jornada para ver o caminho de um personagem. Arraste para mover e use os botões para aproximar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://my-got-project.vercel.app/og.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/CormorantGaramond-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<script>try{var t=localStorage.getItem('got-tema');if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem('got-bastidores')==='1')document.documentElement.classList.add('tech-on')}catch(e){}</script>
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="nav" id="topo">
+  <a class="brand" href="/" aria-label="GOT, voltar ao início">GOT</a>
+  <nav class="nav-links" aria-label="Páginas">
+    <a href="/historia">Linha do Tempo</a>
+    <a href="/casas">As casas</a>
+    <a href="/mapa" aria-current="page">O mapa</a>
+    <a href="/lacos">Laços</a>
+    <a href="/quiz">Quiz</a>
+    <a href="/na-tela">Na tela</a>
+  </nav>
+  <div class="nav-tools">
+    <div class="theme" role="group" aria-label="Tema do site">
+      <button type="button" data-set-theme="gelo" aria-pressed="false">Gelo</button>
+      <button type="button" data-set-theme="fogo" aria-pressed="true">Fogo</button>
+    </div>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu"><span class="sr">Abrir menu</span><i></i><i></i></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Menu" id="menu-nav"></nav>
+</div>
+
+<main id="conteudo" class="pagina">
+
+<header class="pg-topo" data-section="abertura-da-pagina">
+  <h1 class="pg-titulo" style="view-transition-name:t-mapa">O mapa</h1>
+  <p class="pg-lead">Clique num lugar para ler sobre ele, ou escolha uma jornada para ver o caminho de um personagem. Arraste para mover e use os botões para aproximar.</p>
+</header>
+
+<section class="section section-wide" id="mapa" data-section="mapa" aria-labelledby="t-mapa">
+  <h2 class="sr">Mapa interativo</h2>
+  <span class="tech" aria-hidden="true">SVG interativo, zoom e arrasto</span>
+  <div class="map-ui">
+    <div class="map-frame" id="map-frame">
+      <div class="map-inner" id="map-inner">
+        <svg class="map-svg" id="map-svg" viewBox="0 0 1600 1000" role="img" aria-label="Mapa ilustrado do mundo conhecido: Westeros, Essos e o norte de Sothoryos"></svg>
+        <div class="map-pins" id="map-pins"></div>
+      </div>
+      <div class="map-zoom">
+        <button type="button" data-zoom="1" aria-label="Aproximar">+</button>
+        <button type="button" data-zoom="-1" aria-label="Afastar">−</button>
+        <button type="button" data-zoom="0" aria-label="Ver o mapa inteiro">⤢</button>
+      </div>
+    </div>
+    <aside class="map-side" aria-live="polite">
+      <div class="journeys" role="group" aria-labelledby="j-title">
+        <p class="mono" id="j-title">Jornadas</p>
+        <div class="j-list" id="j-list"></div>
+      </div>
+      <div class="place" id="place">
+        <h3 id="place-name">Westeros</h3>
+        <p class="regiao" id="place-region">Escolha um lugar</p>
+        <p id="place-text">O continente dos Sete Reinos, governado do Trono de Ferro em Porto Real. A leste, do outro lado do Mar Estreito, fica Essos.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+<nav class="proxima" aria-label="Próxima página"><a href="/lacos"><span>Próxima porta</span><strong style="view-transition-name:t-lacos">Laços e juramentos</strong></a></nav>
+
+</main>
+
+<footer class="footer">
+  <div class="foot-top">
+    <p class="foot-brand">GOT</p>
+    <p class="foot-cred">Desenvolvido por <a href="https://www.instagram.com/nbk_pradoz/" target="_blank" rel="noopener">NBK's Web</a>, de Eduardo Prado</p>
+    <nav class="foot-social mono" aria-label="Redes sociais">
+      <a href="https://github.com/PRADOZZZ" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.instagram.com/nbk_pradoz/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.linkedin.com/in/pradoz/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <p class="foot-legal">Projeto de fã, sem fins lucrativos e sem vínculo com a HBO ou com George R. R. Martin. Game of Thrones e As Crônicas de Gelo e Fogo pertencem aos seus donos. Todas as ilustrações deste site são originais.</p>
+  <p class="foot-copy mono">© PRADOZ</p>
+</footer>
+
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="js/data.js" defer></script>
+<script src="js/emblems.js" defer></script>
+<script src="js/geo.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

@@ -33,6 +33,12 @@
   function onScroll() { nav.classList.toggle('solid', scrollY > 40); }
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
+  // o menu do celular repete os links da barra, montado aqui para a página não ter a lista duas vezes
+  var menuNav = $('#menu-nav');
+  if (menuNav) menuNav.innerHTML = '<a href="/">Início</a>' + $$('.nav-links a').map(function (a) {
+    var full = { '/lacos': 'Laços e juramentos' }[a.getAttribute('href')] || a.textContent;
+    return '<a href="' + a.getAttribute('href') + '"' + (a.hasAttribute('aria-current') ? ' aria-current="page"' : '') + '>' + full + '</a>';
+  }).join('');
   var menuBtn = $('.menu-btn'), menu = $('#menu');
   function setMenu(open) {
     menuBtn.setAttribute('aria-expanded', String(open));
@@ -54,8 +60,65 @@
   }, { rootMargin: '-45% 0px -50% 0px' });
   $$('main > section[id]').forEach(function (s) { spy.observe(s); });
 
+
+  /* ---------- Salão dos estandartes ---------- */
+  var CORES = {
+    stark: ['oklch(92% .006 250)', 'oklch(42% .01 250)'], lannister: ['oklch(42% .15 27)', 'oklch(82% .13 85)'],
+    targaryen: ['oklch(17% .01 30)', 'oklch(58% .19 27)'], greyjoy: ['oklch(17% .01 250)', 'oklch(80% .12 85)'],
+    baratheon: ['oklch(80% .13 85)', 'oklch(20% .01 60)'], tyrell: ['oklch(44% .09 150)', 'oklch(84% .12 88)'],
+    martell: ['oklch(68% .15 55)', 'oklch(44% .17 27)'], arryn: ['oklch(48% .09 250)', 'oklch(96% .005 250)'],
+    tully: ['oklch(48% .1 250)', 'oklch(90% .01 250)'], bolton: ['oklch(80% .05 15)', 'oklch(42% .15 25)'],
+    mormont: ['oklch(42% .08 150)', 'oklch(17% .01 60)'], karstark: ['oklch(17% .01 250)', 'oklch(94% .005 250)'],
+    umber: ['oklch(42% .15 27)', 'oklch(92% .01 80)'], reed: ['oklch(54% .04 140)', 'oklch(17% .01 140)'],
+    manderly: ['oklch(52% .07 190)', 'oklch(96% .005 190)'], frey: ['oklch(50% .09 250)', 'oklch(78% .01 250)'],
+    royce: ['oklch(60% .08 65)', 'oklch(18% .01 60)'], clegane: ['oklch(84% .14 92)', 'oklch(17% .01 60)'],
+    tarly: ['oklch(44% .09 150)', 'oklch(90% .02 90)'], hightower: ['oklch(62% .01 250)', 'oklch(97% .005 90)'],
+    florent: ['oklch(88% .04 90)', 'oklch(55% .15 45)'], tarth: ['oklch(70% .08 0)', 'oklch(82% .13 85)'],
+    velaryon: ['oklch(48% .07 175)', 'oklch(90% .01 250)'], dayne: ['oklch(68% .07 310)', 'oklch(97% .005 310)']
+  };
+  function salao() {
+    var lista = $('#salao-lista'), ban = $('#ban'), cap = $('#ban-cap'), info = $('#salao-info'), atual = null;
+    lista.innerHTML = GOT.regions.filter(function (r) { return r[0] !== 'todas' && r[0] !== 'grandes'; }).map(function (r) {
+      return '<div class="reg"><p>' + esc(r[1]) + '</p>' + GOT.houses.filter(function (h) { return h.r === r[0]; }).map(function (h) {
+        return '<button type="button" data-casa="' + h.id + '" aria-pressed="false">' + esc(h.name) + '</button>';
+      }).join('') + '</div>';
+    }).join('');
+    function mostrar(id, primeira) {
+      var h = GOT.houses.filter(function (x) { return x.id === id; })[0]; if (!h || id === atual) return; atual = id;
+      $$('button', lista).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.casa === id)); });
+      var c = CORES[id] || CORES.stark;
+      ban.style.setProperty('--campo', c[0]); ban.style.setProperty('--fig', c[1]);
+      ban.innerHTML = GOT_EMBLEM(id);
+      cap.textContent = h.sigil;
+      var sem = h.motto === 'Lema desconhecido';
+      info.innerHTML = '<h2>' + esc(h.name) + '</h2><p class="lema' + (sem ? ' sem' : '') + '">' + (sem ? 'Lema não registrado nos livros' : esc(h.motto)) + '</p>' +
+        '<p>' + esc(h.story) + '</p><dl><dt>Sede</dt><dd>' + esc(h.seat) + '</dd><dt>Região</dt><dd>' + esc(h.region) + '</dd><dt>Gente</dt><dd>' + esc(h.people) + '</dd></dl>';
+      if (!primeira && !reduce.matches) {
+        [ban, info].forEach(function (el, i) { el.classList.remove(i ? 'troca' : 'desce'); void el.offsetWidth; el.classList.add(i ? 'troca' : 'desce'); });
+      }
+      if (!primeira) history.replaceState(null, '', '#' + id);
+    }
+    lista.addEventListener('click', function (e) { var b = e.target.closest('button[data-casa]'); if (b) mostrar(b.dataset.casa); });
+    var ini = location.hash.slice(1);
+    mostrar(CORES[ini] ? ini : 'stark', true);
+  }
+
+  /* ---------- A Muralha: 19 castelos, três acendem uma vez ---------- */
+  (function muralha() {
+    var ol = $('#mur-castelos'); if (!ol) return;
+    var vivos = { 2: 'Torre Sombria', 9: 'Castelo Negro', 18: 'Atalaialeste do Mar' }, h = '';
+    for (var i = 0; i < 19; i++) h += '<li' + (vivos[i] ? ' class="vivo"' : '') + '>' + (vivos[i] ? '<b>' + vivos[i] + '</b>' : '') + '</li>';
+    ol.innerHTML = h;
+    var luzes = $$('.vivo', ol);
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return; io.disconnect();
+      luzes.forEach(function (l, k) { setTimeout(function () { l.classList.add('aceso'); }, reduce.matches ? 0 : [150, 650, 1000][k]); });
+    }, { threshold: 0.6 });
+    io.observe(ol);
+  })();
+
   /* ---------- Neve (Gelo) e brasas (Fogo) no canvas: um quadro parado, redesenhado só ao trocar o tema ---------- */
-  var fx = (function () {
+  var fx = !$('#fx') ? null : (function () {
     var c = $('#fx'), ctx = c.getContext('2d'), W = 0, H = 0, dpr = 1, snow = [], sparks = [], running = false, visible = true, raf = 0;
     var fire = 1, target = 1, last = 0;
     function size() {
@@ -134,7 +197,7 @@
       mix: function (theme, instant) { target = theme === 'gelo' ? 0 : 1; if (instant) fire = target; if (!running) play(); }
     };
   })();
-  fx.mix(doc.dataset.theme || 'fogo', true);
+  if (fx) fx.mix(doc.dataset.theme || 'fogo', true);
   setTheme(doc.dataset.theme || 'fogo');
 
 
@@ -170,6 +233,7 @@
     });
   })();
 
+  if ($('#tl-track')) {
   /* ---------- Linha do tempo ---------- */
   var glyphs = {
     tree: '<path d="M28 50V22M28 30l-9-8M28 26l8-9M28 38l-12-4M28 36l11-5"/><circle cx="28" cy="18" r="12"/>',
@@ -190,8 +254,23 @@
     wave: '<path d="M4 34c6-6 12-6 18 0s12 6 18 0 10-5 12-3M4 44c6-6 12-6 18 0s12 6 18 0 10-5 12-3"/><path d="M28 26c-4-6-2-14 6-18-2 6 0 10 4 12"/>'
   };
   var track = $('#tl-track');
-  track.innerHTML = GOT.timeline.map(function (it, i) {
-    return '<li class="tl-item reveal"><svg class="tl-glyph" viewBox="0 0 56 56" aria-hidden="true">' + glyphs[it.glyph] + '</svg>' +
+  // quanto tempo passou desde o marco anterior (ano negativo = antes da Conquista)
+  function ano(d, fim) {
+    var m = d.replace(/(\d)\.(\d)/g, '$1$2').match(/(\d+)(?: a (\d+))? (a|d)\.C\./); if (!m) return null;
+    var n = +((fim && m[2]) || m[1]); return m[3] === 'a' ? -n : n;
+  }
+  var fmtAno = new Intl.NumberFormat('pt-BR');
+  function distancia(i) {
+    if (!i) return '';
+    var it = GOT.timeline[i], a = ano(it.date), k = i - 1, b = null;
+    while (k >= 0 && (b = ano(GOT.timeline[k].date, true)) === null) k--;
+    if (a === null || b === null) return 'logo depois';
+    var d = a - b, cerca = /~/.test(it.date) || /~/.test(GOT.timeline[k].date);
+    if (d <= 0) return 'no mesmo ano';
+    return (cerca ? 'cerca de ' : '') + fmtAno.format(d) + (d === 1 ? ' ano depois' : ' anos depois');
+  }
+  if (!track.children.length) track.innerHTML = GOT.timeline.map(function (it, i) {
+    return '<li class="tl-item reveal">' + (i ? '<p class="tl-gap">' + distancia(i) + '</p>' : '') + '<svg class="tl-glyph" viewBox="0 0 56 56" aria-hidden="true">' + glyphs[it.glyph] + '</svg>' +
       '<p class="tl-date mono">' + esc(it.date) + (it.disputa ? ' <span class="tl-disputa">os meistres discordam da data</span>' : '') + '</p><h3>' + esc(it.title) + '</h3><p>' + esc(it.text) + '</p>' +
       (it.onde ? '<p class="tl-onde">Onde aparece: ' + esc(it.onde) + '</p>' : '') +
       '<button type="button" class="expand-btn" aria-expanded="false" aria-controls="tl-x' + i + '"><span>Saiba Mais</span><i aria-hidden="true"></i></button>' +
@@ -245,50 +324,10 @@
     update();
   })();
 
-  /* ---------- Casas ---------- */
-  $('#houses').innerHTML = GOT.houses.map(function (h) {
-    var noMotto = h.motto === 'Lema desconhecido';
-    return '<li class="house reveal" data-r="' + h.r + '"' + (h.great ? ' data-great' : '') + '><div class="card" id="card-' + h.id + '">' +
-      '<button type="button" class="flip" aria-pressed="false" aria-label="Virar o cartão da Casa ' + esc(h.name) + '"></button>' +
-      '<div class="face front">' + GOT_EMBLEM(h.id) +
-        '<div><h3>' + esc(h.name) + '</h3><p class="motto' + (noMotto ? ' no-motto' : '') + '">' + (noMotto ? 'Lema não registrado nos livros' : esc(h.motto)) + '</p><p class="seat mono"><span>' + esc(h.seat) + '</span><span>' + esc(h.region) + '</span></p></div>' +
-        '<span class="flip-hint mono" aria-hidden="true">Virar ↻</span></div>' +
-      '<div class="face back" aria-hidden="true"><p class="mono">Casa ' + esc(h.name) + '</p><p>' + esc(h.story) + '</p>' +
-        '<p><span class="mono">Brasão</span><br>' + esc(h.sigil) + '</p><p><span class="mono">Nomes</span><br>' + esc(h.people) + '</p></div>' +
-    '</div></li>';
-  }).join('');
-  $$('.house').forEach(function (li) {
-    var card = $('.card', li), btn = $('.flip', li), front = $('.front', li), back = $('.back', li);
-    btn.addEventListener('click', function () {
-      var on = !card.classList.contains('flipped');
-      card.classList.toggle('flipped', on);
-      btn.setAttribute('aria-pressed', String(on));
-      front.setAttribute('aria-hidden', String(on));
-      back.setAttribute('aria-hidden', String(!on));
-    });
-  });
-  (function houseFilters() {
-    var box = $('#house-filters'), items = $$('.house');
-    box.innerHTML = GOT.regions.map(function (r) {
-      var n = items.filter(function (li) { return r[0] === 'todas' || (r[0] === 'grandes' ? li.hasAttribute('data-great') : li.dataset.r === r[0]); }).length;
-      return '<button type="button" data-f="' + r[0] + '" aria-pressed="' + (r[0] === 'todas') + '">' + esc(r[1]) + '<small>' + n + '</small></button>';
-    }).join('');
-    $$('button', box).forEach(function (b) {
-      b.addEventListener('click', function () {
-        var f = b.dataset.f;
-        $$('button', box).forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
-        var shown = [];
-        items.forEach(function (li) {
-          var ok = f === 'todas' || (f === 'grandes' ? li.hasAttribute('data-great') : li.dataset.r === f);
-          li.hidden = !ok; if (ok) shown.push(li);
-        });
-        $$('.house .e-art path, .house .e-art circle, .house .e-art rect').forEach(function (p) { p.style.strokeDasharray = ''; p.style.strokeDashoffset = ''; });
-        if (window.gsap && !reduce.matches) gsap.fromTo(shown, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.03, ease: 'power3.out', overwrite: true });
-        else shown.forEach(function (li) { li.style.opacity = 1; li.style.transform = 'none'; });
-        if (window.ScrollTrigger) ScrollTrigger.refresh();
-      });
-    });
-  })();
+  }
+
+  /* ---------- Casas: salão dos estandartes ---------- */
+  if ($('#salao')) salao();
 
   /* ---------- Mapa ---------- */
   function smooth(pts) { // Catmull-Rom fechado -> Bézier
@@ -309,7 +348,7 @@
     }
     return d;
   }
-  var GW = GEO.world;
+  var GW = window.GEO ? GEO.world : null;
   function toWorld(p) { return [+(p[0] * GW.k + GW.dx).toFixed(1), +(p[1] * GW.k + GW.dy).toFixed(1)]; }
   function label(svg, cls, txt, x, y, rot) {
     var t = svgEl('text', { class: cls, x: x, y: y }, svg);
@@ -349,6 +388,7 @@
   }
 
   (function map() {
+    if (!$('#map-svg')) return;
     var svg = $('#map-svg');
     drawWorld(svg);
     // rotas
@@ -465,6 +505,7 @@
 
   /* ---------- Juramentos ---------- */
   (function oaths() {
+    if (!$('#oath-svg')) return;
     var svg = $('#oath-svg'), box = $('#oath-pins');
     drawWesteros(svg);
     var houseById = {}; GOT.houses.forEach(function (h) { houseById[h.id] = h; });
@@ -541,6 +582,7 @@
 
   /* abas genéricas (laços) */
   (function tabsLacos() {
+    if (!$('#tab-jur')) return;
     var ts = $$('#lacos [role="tab"]');
     function sel(t) {
       ts.forEach(function (o) { var on = o === t; o.setAttribute('aria-selected', String(on)); o.tabIndex = on ? 0 : -1; document.getElementById(o.getAttribute('aria-controls')).hidden = !on; });
@@ -554,6 +596,7 @@
 
   /* ---------- Laços de sangue ---------- */
   (function graph() {
+    if (!$('#graph')) return;
     var svg = $('#graph'), box = $('#graph-nodes'), wrap = $('.graph-wrap');
     var people = {}, nodes = {}, paths = [], selected = null, filter = 'todas', portrait = null;
     GOT.people.forEach(function (p) { people[p.id] = p; });
@@ -645,6 +688,7 @@
     });
   });
 
+  if ($('#quiz-container')) {
   /* ---------- Quiz ---------- */
   var tabs = $$('.quiz-tabs [role="tab"]');
   function selectTab(t) {
@@ -753,14 +797,18 @@
     var b = $$('.option', hBox)[k - 1]; if (b) b.click();
   });
 
+  }
+
   /* ---------- Modo bastidores ---------- */
   var techBtn = $('#tech-toggle');
-  techBtn.addEventListener('click', function () {
-    var on = !document.body.classList.contains('tech-on');
-    document.body.classList.toggle('tech-on', on);
-    techBtn.setAttribute('aria-pressed', String(on));
-    techBtn.textContent = on ? 'Desligar modo bastidores' : 'Ligar modo bastidores';
+  if (techBtn) techBtn.addEventListener('click', function () {
+    var on = !doc.classList.contains('tech-on');
+    doc.classList.toggle('tech-on', on);
+    try { localStorage.setItem('got-bastidores', on ? '1' : '0'); } catch (e) {}
+    marcaTech(on);
   });
+  function marcaTech(on) { techBtn.setAttribute('aria-pressed', String(on)); techBtn.textContent = on ? 'Esconder os bastidores' : 'Ver os bastidores'; }
+  if (techBtn) marcaTech(doc.classList.contains('tech-on'));
 
   /* ---------- Movimento (GSAP) ---------- */
 
@@ -806,7 +854,7 @@
 
     // o inverno chega: palco preso no topo da seção, guiado pelo scroll nativo, uma única cena de Fogo para Gelo
     mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', function () {
-      var sec = $('#inverno'); sec.classList.add('palco-on');
+      var sec = $('#inverno'); if (!sec) return; sec.classList.add('palco-on');
       ScrollTrigger.refresh();
       var tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: sec, start: 'top top', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true } });
       tl.to('.inv-b1', { opacity: 0, y: -24, duration: 0.8 }, 2.2)

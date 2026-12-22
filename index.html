@@ -6,28 +6,30 @@
 <title>Game of Thrones · tributo de fã por NBK's Web</title>
 <meta name="description" content="Um tributo de fã ao mundo de As Crônicas de Gelo e Fogo: linha do tempo de Westeros, casas, mapa interativo, laços de sangue e quiz. Desenvolvido por NBK's Web.">
 <meta name="theme-color" content="#07080a">
-<meta property="og:title" content="Game of Thrones · tributo de fã">
-<meta property="og:description" content="Linha do tempo, casas, mapa interativo e quiz. Ilustrado inteiramente em código.">
+<meta property="og:title" content="Game of Thrones · tributo de fã por NBK's Web">
+<meta property="og:description" content="Um tributo de fã ao mundo de As Crônicas de Gelo e Fogo: linha do tempo de Westeros, casas, mapa interativo, laços de sangue e quiz. Desenvolvido por NBK's Web.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://my-got-project.vercel.app/og.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/CormorantGaramond-500i.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/CormorantGaramond-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/style.css">
-<script>try{var t=localStorage.getItem('got-tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var t=localStorage.getItem('got-tema');if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem('got-bastidores')==='1')document.documentElement.classList.add('tech-on')}catch(e){}</script>
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="nav" id="topo">
-  <a class="brand" href="#home" aria-label="GOT, voltar ao início">GOT</a>
-  <nav class="nav-links" aria-label="Seções">
-    <a href="#historia">Linha do Tempo</a>
-    <a href="#casas">Casas</a>
-    <a href="#mapa">Mapa</a>
-    <a href="#lacos">Laços</a>
-    <a href="#trailers">Trailers</a>
-    <a href="#atividades">Quiz</a>
+  <a class="brand" href="/" aria-label="GOT, voltar ao início">GOT</a>
+  <nav class="nav-links" aria-label="Páginas">
+    <a href="/historia">Linha do Tempo</a>
+    <a href="/casas">As casas</a>
+    <a href="/mapa">O mapa</a>
+    <a href="/lacos">Laços</a>
+    <a href="/quiz">Quiz</a>
+    <a href="/na-tela">Na tela</a>
   </nav>
   <div class="nav-tools">
     <div class="theme" role="group" aria-label="Tema do site">
@@ -39,14 +41,7 @@
 </header>
 
 <div class="menu" id="menu" hidden>
-  <nav aria-label="Menu">
-    <a href="#historia">Linha do Tempo</a>
-    <a href="#casas">Casas</a>
-    <a href="#mapa">Mapa</a>
-    <a href="#lacos">Laços de sangue</a>
-    <a href="#trailers">Trailers</a>
-    <a href="#atividades">Quiz</a>
-  </nav>
+  <nav aria-label="Menu" id="menu-nav"></nav>
 </div>
 
 <main id="conteudo">
@@ -58,7 +53,7 @@
   <div class="hero-content">
     <h1 id="hero-title"><span class="h1-line"><span class="h1-in">Game of</span></span><span class="h1-line h1-big"><span class="h1-in">Thrones</span><svg class="scrib scrib-under" viewBox="0 0 300 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13 C 46 6, 98 4, 150 8 S 240 15, 296 6"/><path d="M22 18 C 92 12, 176 13, 284 12"/></svg></span><span class="h1-sub">As Crônicas de Gelo e Fogo</span></h1>
     <p class="sub hand">O inverno está chegando<svg class="scrib scrib-arrow" viewBox="0 0 70 60" aria-hidden="true"><path d="M6 4 C 30 8, 54 24, 60 52"/><path d="M47 43 L60 54 L67 39"/></svg></p>
-    <a class="btn btn-red" href="#historia">Explorar <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"/></svg></a>
+    <a class="btn btn-red" href="#inverno">Explorar <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"/></svg></a>
   </div>
   <div class="hero-foot mono">
     <span class="mil"><b id="espadas">1.000</b> espadas fundidas pelo fogo de Balerion</span>
@@ -91,185 +86,36 @@
   </div>
 </section>
 
-<section class="section" id="historia" data-section="linha-do-tempo" aria-labelledby="t-historia">
-  <div class="s-head">
-    <h2 id="t-historia">Linha do Tempo de Westeros</h2>
-    <p class="lead">Explore os eventos que moldaram o mundo de Game of Thrones, da chegada dos Primeiros Homens à Guerra dos Cinco Reis. Abra cada marco para ler o que a série não contou.</p>
-  </div>
-  <span class="tech" aria-hidden="true">Rolagem nativa, scroll-snap, arrastar com o mouse</span>
-  <div class="tl" id="tl">
-    <div class="tl-rail" aria-hidden="true"><i class="tl-progress"></i></div>
-    <ol class="tl-track" id="tl-track" tabindex="0" aria-label="Eventos da linha do tempo. Use as setas do teclado para percorrer."></ol>
-    <div class="tl-controls">
-      <p class="tl-hint mono" aria-hidden="true">Arraste para o lado</p>
-      <div class="tl-bar" aria-hidden="true"><i id="tl-bar"></i></div>
-      <div class="tl-arrows">
-        <button type="button" id="tl-prev" aria-label="Evento anterior">←</button>
-        <button type="button" id="tl-next" aria-label="Próximo evento">→</button>
-      </div>
-    </div>
-  </div>
+<section class="section portas" id="portas" data-section="portas" aria-labelledby="t-portas">
+  <div class="portas-intro"><h2 id="t-portas">Seis portas para Westeros</h2><p>Escolha por onde entrar. Cada porta abre uma página.</p></div>
+  <ul class="portas-lista">
+    <li><a class="porta" href="/historia"><svg class="porta-ic" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="16"/><path d="M34 13a16 16 0 0 1 0 30 12 12 0 0 0 0-30z"/></svg><span class="porta-nome" style="view-transition-name:t-historia">Linha do Tempo</span><span class="porta-txt">Doze mil anos em 16 marcos, com o tempo que passou entre um e outro.</span><span class="porta-seta" aria-hidden="true">→</span></a></li>
+    <li><a class="porta" href="/casas"><svg class="porta-ic" viewBox="0 0 56 56" aria-hidden="true"><path d="M14 10h28v16c0 12-8 19-14 22-6-3-14-10-14-22z"/></svg><span class="porta-nome" style="view-transition-name:t-casas">As casas</span><span class="porta-txt">Vinte e quatro estandartes, com lema, sede e gente de cada casa.</span><span class="porta-seta" aria-hidden="true">→</span></a></li>
+    <li><a class="porta" href="/mapa"><svg class="porta-ic" viewBox="0 0 56 56" aria-hidden="true"><path d="M28 50s14-14 14-26a14 14 0 0 0-28 0c0 12 14 26 14 26z"/><circle cx="28" cy="24" r="5"/></svg><span class="porta-nome" style="view-transition-name:t-mapa">O mapa</span><span class="porta-txt">O mundo conhecido e dez jornadas desenhadas sobre ele.</span><span class="porta-seta" aria-hidden="true">→</span></a></li>
+    <li><a class="porta" href="/lacos"><svg class="porta-ic" viewBox="0 0 56 56" aria-hidden="true"><circle cx="16" cy="20" r="6"/><circle cx="40" cy="16" r="6"/><circle cx="30" cy="42" r="6"/><path d="M21 22l15-4M19 25l8 12M38 22l-6 14"/></svg><span class="porta-nome" style="view-transition-name:t-lacos">Laços e juramentos</span><span class="porta-txt">Quem jura lealdade a quem, e quem é filho de quem.</span><span class="porta-seta" aria-hidden="true">→</span></a></li>
+    <li><a class="porta" href="/quiz"><svg class="porta-ic" viewBox="0 0 56 56" aria-hidden="true"><ellipse cx="18" cy="28" rx="12" ry="7"/><ellipse cx="38" cy="28" rx="12" ry="7"/></svg><span class="porta-nome" style="view-transition-name:t-quiz">Quiz</span><span class="porta-txt">Dez perguntas para forjar a sua corrente de meistre, ou descobrir a sua casa.</span><span class="porta-seta" aria-hidden="true">→</span></a></li>
+    <li><a class="porta" href="/na-tela"><svg class="porta-ic" viewBox="0 0 56 56" aria-hidden="true"><rect x="8" y="14" width="40" height="28"/><path d="M24 22l10 6-10 6z"/></svg><span class="porta-nome" style="view-transition-name:t-na-tela">Na tela</span><span class="porta-txt">Livros, séries e filme na ordem da história, e os trailers.</span><span class="porta-seta" aria-hidden="true">→</span></a></li>
+  </ul>
 </section>
 
-<section class="section" id="casas" data-section="casas" aria-labelledby="t-casas">
-  <div class="s-head">
-    <h2 id="t-casas">Vinte e quatro casas, um só trono</h2>
-    <p class="lead">As nove grandes casas e as famílias que fazem a história andar. Cada emblema foi desenhado do zero, linha por linha. Vire o cartão para ler a história da casa.</p>
+<section class="muralha" id="muralha" data-section="muralha" aria-labelledby="t-muralha">
+  <div class="mur-txt">
+    <h2 id="t-muralha">A Muralha</h2>
+    <p>480 km de gelo e 19 castelos. No tempo do rei Robert, só três ainda tinham gente.</p>
   </div>
-  <span class="tech" aria-hidden="true">SVG à mão, cartão 3D com teclado</span>
-  <div class="chips" role="group" aria-label="Filtrar casas por região" id="house-filters"></div>
-  <ul class="houses" id="houses" aria-live="polite"></ul>
-  <p class="fine mono">Emblemas originais, interpretados a partir das descrições dos livros.</p>
-</section>
-
-<section class="section section-wide" id="mapa" data-section="mapa" aria-labelledby="t-mapa">
-  <div class="s-head">
-    <h2 id="t-mapa">Mapa do mundo conhecido</h2>
-    <p class="lead">Clique num lugar para ler sobre ele, ou escolha uma jornada para ver o caminho de um personagem. Arraste para mover e use os botões para aproximar.</p>
+  <div class="mur-desenho" aria-hidden="true">
+    <div class="mur-gelo"></div>
+    <ol class="mur-castelos" id="mur-castelos"></ol>
+    <div class="mur-escala"><span>Baía do Gelo, a oeste</span><span>Baía das Focas, a leste</span></div>
   </div>
-  <span class="tech" aria-hidden="true">SVG interativo, zoom e arrasto</span>
-  <div class="map-ui">
-    <div class="map-frame" id="map-frame">
-      <div class="map-inner" id="map-inner">
-        <svg class="map-svg" id="map-svg" viewBox="0 0 1600 1000" role="img" aria-label="Mapa ilustrado do mundo conhecido: Westeros, Essos e o norte de Sothoryos"></svg>
-        <div class="map-pins" id="map-pins"></div>
-      </div>
-      <div class="map-zoom">
-        <button type="button" data-zoom="1" aria-label="Aproximar">+</button>
-        <button type="button" data-zoom="-1" aria-label="Afastar">−</button>
-        <button type="button" data-zoom="0" aria-label="Ver o mapa inteiro">⤢</button>
-      </div>
-    </div>
-    <aside class="map-side" aria-live="polite">
-      <div class="journeys" role="group" aria-labelledby="j-title">
-        <p class="mono" id="j-title">Jornadas</p>
-        <div class="j-list" id="j-list"></div>
-      </div>
-      <div class="place" id="place">
-        <h3 id="place-name">Westeros</h3>
-        <p class="regiao" id="place-region">Escolha um lugar</p>
-        <p id="place-text">O continente dos Sete Reinos, governado do Trono de Ferro em Porto Real. A leste, do outro lado do Mar Estreito, fica Essos.</p>
-      </div>
-    </aside>
-  </div>
-</section>
-
-<section class="section" id="lacos" data-section="lacos" aria-labelledby="t-lacos">
-  <div class="s-head">
-    <h2 id="t-lacos">Quem jura lealdade a quem</h2>
-    <p class="lead">Escolha uma grande casa para ver, no mapa, as casas juramentadas a ela. Na outra aba, os laços de sangue entre os personagens.</p>
-  </div>
-  <span class="tech" aria-hidden="true">Mapa e grafo em SVG, dados reutilizados</span>
-  <div class="tabs" role="tablist" aria-label="Modo de visualização">
-    <button type="button" role="tab" id="tab-jur" aria-selected="true" aria-controls="panel-jur">Casas juramentadas</button>
-    <button type="button" role="tab" id="tab-sangue" aria-selected="false" aria-controls="panel-sangue" tabindex="-1">Laços de sangue</button>
-  </div>
-
-  <div role="tabpanel" id="panel-jur" aria-labelledby="tab-jur">
-    <div class="chips" role="group" aria-label="Escolha a grande casa" id="liege-list"></div>
-    <div class="map-ui">
-      <div class="map-frame static" id="oath-frame">
-        <div class="oath-inner" id="oath-inner">
-          <svg class="map-svg" id="oath-svg" viewBox="0 0 500 1000" role="img" aria-label="Mapa de Westeros com as casas juramentadas"></svg>
-          <div class="map-pins" id="oath-pins"></div>
-        </div>
-      </div>
-      <aside class="map-side oath-side" aria-live="polite">
-        <h3 id="oath-name">Os Sete Reinos</h3>
-        <p class="regiao" id="oath-region">Escolha uma casa</p>
-        <p id="oath-text">Cada grande casa governa uma região, e as casas menores juram lealdade a ela. Quando a grande casa chama, as vassalas levam seus homens à guerra.</p>
-        <ul class="oath-list" id="oath-list"></ul>
-      </aside>
+  <div class="mur-fim">
+    <p>Tudo neste site é desenhado em código, do trono ao último castelo. Nenhuma foto, nenhuma imagem da série.</p>
+    <div class="mur-acoes">
+      <a class="btn btn-red" href="https://wa.me/5511941055353?text=Ol%C3%A1%2C%20vi%20o%20site%20de%20Game%20of%20Thrones%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">Quero um site assim</a>
+      <button type="button" class="btn btn-line" id="tech-toggle" aria-pressed="false">Ver os bastidores</button>
     </div>
   </div>
-
-  <div role="tabpanel" id="panel-sangue" aria-labelledby="tab-sangue" hidden>
-    <p class="lead graph-lead">Passe o cursor ou navegue com o teclado por um nome para acender as ligações dele. Contém revelações da série.</p>
-    <div class="chips" role="group" aria-label="Filtrar por casa" id="graph-filters"></div>
-    <div class="graph-ui">
-      <div class="graph-wrap"><svg class="graph" id="graph" viewBox="0 0 1000 640" aria-hidden="true"></svg><div class="graph-nodes" id="graph-nodes"></div></div>
-      <aside class="graph-side" aria-live="polite">
-        <h3 id="g-name">Westeros</h3>
-        <p class="regiao" id="g-house">Escolha um personagem</p>
-        <ul id="g-links" class="g-links"><li>Cada linha liga duas pessoas: sangue, casamento, segredo ou conflito.</li></ul>
-        <ul class="legend mono" aria-label="Legenda">
-          <li><i class="l-sangue"></i>Sangue</li><li><i class="l-casamento"></i>Casamento ou noivado</li><li><i class="l-segredo"></i>Segredo</li><li><i class="l-conflito"></i>Conflito</li>
-        </ul>
-      </aside>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="trailers" data-section="trailers" aria-labelledby="t-trailers">
-  <div class="s-head">
-    <h2 id="t-trailers">Trailers Oficiais</h2>
-    <p class="lead">O vídeo só carrega quando você clica, para a página abrir rápido.</p>
-  </div>
-  <span class="tech" aria-hidden="true">Vídeo sob demanda, zero peso inicial</span>
-  <div class="trailers">
-    <article class="trailer">
-      <button type="button" class="facade" data-yt="bjqEWgDVPe0" aria-label="Assistir ao trailer de Game of Thrones, temporada 1">
-        <span class="mono">HBO, 2011</span><strong>Game of Thrones</strong><em>Temporada 1</em><i class="play" aria-hidden="true"></i>
-      </button>
-    </article>
-    <article class="trailer">
-      <button type="button" class="facade" data-yt="DotnJ7tTA34" aria-label="Assistir ao trailer de House of the Dragon, temporada 1">
-        <span class="mono">HBO, 2022</span><strong>House of the Dragon</strong><em>Temporada 1</em><i class="play" aria-hidden="true"></i>
-      </button>
-    </article>
-    <article class="trailer">
-      <button type="button" class="facade" data-yt="UPFRItMOgPo" aria-label="Assistir ao trailer de Tales of the Seven Kingdoms">
-        <span class="mono">HBO</span><strong>Tales of the Seven Kingdoms</strong><em>Trailer</em><i class="play" aria-hidden="true"></i>
-      </button>
-    </article>
-  </div>
-</section>
-
-<section class="section" id="atividades" data-section="quiz" aria-labelledby="t-quiz">
-  <div class="s-head">
-    <h2 id="t-quiz">QUIZ</h2>
-    <p class="lead">Teste o que você sabe, ou descubra a qual casa você pertence.</p>
-  </div>
-  <span class="tech" aria-hidden="true">Estado em JS puro, acessível por teclado</span>
-  <div class="quiz">
-    <div class="quiz-tabs" role="tablist" aria-label="Modo do quiz">
-      <button type="button" role="tab" id="tab-fa" aria-selected="true" aria-controls="quiz-fa">Você é um verdadeiro fã?</button>
-      <button type="button" role="tab" id="tab-casa" aria-selected="false" aria-controls="quiz-casa" tabindex="-1">Qual casa é a sua?</button>
-    </div>
-    <div class="quiz-panel" role="tabpanel" id="quiz-fa" aria-labelledby="tab-fa">
-      <div id="quiz-container" class="quiz-body">
-        <h3>Quiz: Você é um verdadeiro fã?</h3>
-        <p>Dez perguntas sobre Westeros. Cada acerto forja um elo da sua corrente de meistre, no metal do assunto: cobre para história, ferro para guerra, prata para venenos, aço valiriano para os mistérios.</p>
-        <button type="button" class="btn btn-red" id="start-quiz">Iniciar Quiz</button>
-      </div>
-    </div>
-    <div class="quiz-panel" role="tabpanel" id="quiz-casa" aria-labelledby="tab-casa" hidden>
-      <div id="house-quiz" class="quiz-body">
-        <h3>Qual casa é a sua?</h3>
-        <p>Seis escolhas, sem resposta certa. No fim, a casa que mais combina com você.</p>
-        <button type="button" class="btn btn-red" id="start-house">Descobrir minha casa</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section bastidores" id="bastidores" data-section="bastidores" aria-labelledby="t-bast">
-  <div class="bast-grid">
-    <div>
-      <h2 id="t-bast">Feito à mão, do trono ao último emblema</h2>
-      <p class="lead">Este site não usa nenhuma foto: o trono, os emblemas, o mapa e o grafo são desenhados em código. Ligue o modo bastidores para ver a técnica por trás de cada seção.</p>
-      <div class="bast-actions">
-        <button type="button" class="btn btn-line" id="tech-toggle" aria-pressed="false">Ligar modo bastidores</button>
-        <a class="btn btn-red" href="https://wa.me/5511941055353?text=Ol%C3%A1%2C%20vi%20o%20site%20de%20Game%20of%20Thrones%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">Quero um site assim</a>
-      </div>
-    </div>
-    <ul class="bast-list">
-      <li><strong>Ilustração em código</strong><span>Trono, emblemas, mapa e grafo em SVG gerado. Nenhum arquivo de imagem.</span></li>
-      <li><strong>Movimento com motivo</strong><span>Nada roda em loop. O inverno chega uma vez, guiado pela sua rolagem, e volta se você subir.</span></li>
-      <li><strong>Acessível</strong><span>Tudo funciona pelo teclado e com leitor de tela, e respeita quem prefere menos movimento.</span></li>
-      <li><strong>Leve</strong><span>Fontes no próprio servidor e vídeos que só carregam no clique.</span></li>
-    </ul>
-  </div>
+  <span class="tech" aria-hidden="true">Castelos gerados em JS, luzes acendem uma vez</span>
 </section>
 
 </main>
@@ -293,7 +139,6 @@
 <script src="js/trono.js" defer></script>
 <script src="js/data.js" defer></script>
 <script src="js/emblems.js" defer></script>
-<script src="js/geo.js" defer></script>
 <script src="js/app.js" defer></script>
 </body>
 </html>

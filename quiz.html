@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="fogo">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz · Game of Thrones, tributo de fã</title>
+<meta name="description" content="Teste o que você sabe, ou descubra a qual casa você pertence.">
+<meta name="theme-color" content="#07080a">
+<meta property="og:title" content="Quiz · Game of Thrones, tributo de fã">
+<meta property="og:description" content="Teste o que você sabe, ou descubra a qual casa você pertence.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://my-got-project.vercel.app/og.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/CormorantGaramond-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<script>try{var t=localStorage.getItem('got-tema');if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem('got-bastidores')==='1')document.documentElement.classList.add('tech-on')}catch(e){}</script>
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="nav" id="topo">
+  <a class="brand" href="/" aria-label="GOT, voltar ao início">GOT</a>
+  <nav class="nav-links" aria-label="Páginas">
+    <a href="/historia">Linha do Tempo</a>
+    <a href="/casas">As casas</a>
+    <a href="/mapa">O mapa</a>
+    <a href="/lacos">Laços</a>
+    <a href="/quiz" aria-current="page">Quiz</a>
+    <a href="/na-tela">Na tela</a>
+  </nav>
+  <div class="nav-tools">
+    <div class="theme" role="group" aria-label="Tema do site">
+      <button type="button" data-set-theme="gelo" aria-pressed="false">Gelo</button>
+      <button type="button" data-set-theme="fogo" aria-pressed="true">Fogo</button>
+    </div>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu"><span class="sr">Abrir menu</span><i></i><i></i></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Menu" id="menu-nav"></nav>
+</div>
+
+<main id="conteudo" class="pagina">
+
+<header class="pg-topo" data-section="abertura-da-pagina">
+  <h1 class="pg-titulo" style="view-transition-name:t-quiz">Quiz</h1>
+  <p class="pg-lead">Teste o que você sabe, ou descubra a qual casa você pertence.</p>
+</header>
+
+<section class="section" id="atividades" data-section="quiz" aria-labelledby="t-quiz">
+  <h2 class="sr">Escolha um dos quizzes</h2>
+  <span class="tech" aria-hidden="true">Estado em JS puro, acessível por teclado</span>
+  <div class="quiz">
+    <div class="quiz-tabs" role="tablist" aria-label="Modo do quiz">
+      <button type="button" role="tab" id="tab-fa" aria-selected="true" aria-controls="quiz-fa">Você é um verdadeiro fã?</button>
+      <button type="button" role="tab" id="tab-casa" aria-selected="false" aria-controls="quiz-casa" tabindex="-1">Qual casa é a sua?</button>
+    </div>
+    <div class="quiz-panel" role="tabpanel" id="quiz-fa" aria-labelledby="tab-fa">
+      <div id="quiz-container" class="quiz-body">
+        <h3>Quiz: Você é um verdadeiro fã?</h3>
+        <p>Dez perguntas sobre Westeros. Cada acerto forja um elo da sua corrente de meistre, no metal do assunto: cobre para história, ferro para guerra, prata para venenos, aço valiriano para os mistérios.</p>
+        <button type="button" class="btn btn-red" id="start-quiz">Iniciar Quiz</button>
+      </div>
+    </div>
+    <div class="quiz-panel" role="tabpanel" id="quiz-casa" aria-labelledby="tab-casa" hidden>
+      <div id="house-quiz" class="quiz-body">
+        <h3>Qual casa é a sua?</h3>
+        <p>Seis escolhas, sem resposta certa. No fim, a casa que mais combina com você.</p>
+        <button type="button" class="btn btn-red" id="start-house">Descobrir minha casa</button>
+      </div>
+    </div>
+  </div>
+</section>
+<nav class="proxima" aria-label="Próxima página"><a href="/na-tela"><span>Próxima porta</span><strong style="view-transition-name:t-na-tela">Na tela</strong></a></nav>
+
+</main>
+
+<footer class="footer">
+  <div class="foot-top">
+    <p class="foot-brand">GOT</p>
+    <p class="foot-cred">Desenvolvido por <a href="https://www.instagram.com/nbk_pradoz/" target="_blank" rel="noopener">NBK's Web</a>, de Eduardo Prado</p>
+    <nav class="foot-social mono" aria-label="Redes sociais">
+      <a href="https://github.com/PRADOZZZ" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.instagram.com/nbk_pradoz/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.linkedin.com/in/pradoz/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <p class="foot-legal">Projeto de fã, sem fins lucrativos e sem vínculo com a HBO ou com George R. R. Martin. Game of Thrones e As Crônicas de Gelo e Fogo pertencem aos seus donos. Todas as ilustrações deste site são originais.</p>
+  <p class="foot-copy mono">© PRADOZ</p>
+</footer>
+
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="js/data.js" defer></script>
+<script src="js/emblems.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

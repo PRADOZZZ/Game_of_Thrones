@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="fogo">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>As casas · Game of Thrones, tributo de fã</title>
+<meta name="description" content="As nove grandes casas e as famílias que fazem a história andar. Cada emblema foi desenhado do zero, linha por linha.">
+<meta name="theme-color" content="#07080a">
+<meta property="og:title" content="As casas · Game of Thrones, tributo de fã">
+<meta property="og:description" content="As nove grandes casas e as famílias que fazem a história andar. Cada emblema foi desenhado do zero, linha por linha.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://my-got-project.vercel.app/og.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/CormorantGaramond-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<script>try{var t=localStorage.getItem('got-tema');if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem('got-bastidores')==='1')document.documentElement.classList.add('tech-on')}catch(e){}</script>
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="nav" id="topo">
+  <a class="brand" href="/" aria-label="GOT, voltar ao início">GOT</a>
+  <nav class="nav-links" aria-label="Páginas">
+    <a href="/historia">Linha do Tempo</a>
+    <a href="/casas" aria-current="page">As casas</a>
+    <a href="/mapa">O mapa</a>
+    <a href="/lacos">Laços</a>
+    <a href="/quiz">Quiz</a>
+    <a href="/na-tela">Na tela</a>
+  </nav>
+  <div class="nav-tools">
+    <div class="theme" role="group" aria-label="Tema do site">
+      <button type="button" data-set-theme="gelo" aria-pressed="false">Gelo</button>
+      <button type="button" data-set-theme="fogo" aria-pressed="true">Fogo</button>
+    </div>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu"><span class="sr">Abrir menu</span><i></i><i></i></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Menu" id="menu-nav"></nav>
+</div>
+
+<main id="conteudo" class="pagina">
+
+<header class="pg-topo" data-section="abertura-da-pagina">
+  <h1 class="pg-titulo" style="view-transition-name:t-casas">As casas</h1>
+  <p class="pg-lead">As nove grandes casas e as famílias que fazem a história andar. Cada emblema foi desenhado do zero, linha por linha.</p>
+</header>
+
+<section class="section salao" id="salao" data-section="salao" aria-label="Salão dos estandartes">
+  <span class="tech" aria-hidden="true">Estandarte em CSS, brasão em SVG, troca com clip-path</span>
+  <div class="salao-palco" aria-live="polite">
+    <figure class="bandeira-wrap"><div class="bandeira" id="ban"></div><figcaption id="ban-cap"></figcaption></figure>
+    <div class="salao-info" id="salao-info"></div>
+  </div>
+  <nav class="salao-lista" id="salao-lista" aria-label="Escolha uma casa"></nav>
+</section>
+
+<nav class="proxima" aria-label="Próxima página"><a href="/mapa"><span>Próxima porta</span><strong style="view-transition-name:t-mapa">O mapa</strong></a></nav>
+
+</main>
+
+<footer class="footer">
+  <div class="foot-top">
+    <p class="foot-brand">GOT</p>
+    <p class="foot-cred">Desenvolvido por <a href="https://www.instagram.com/nbk_pradoz/" target="_blank" rel="noopener">NBK's Web</a>, de Eduardo Prado</p>
+    <nav class="foot-social mono" aria-label="Redes sociais">
+      <a href="https://github.com/PRADOZZZ" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.instagram.com/nbk_pradoz/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.linkedin.com/in/pradoz/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <p class="foot-legal">Projeto de fã, sem fins lucrativos e sem vínculo com a HBO ou com George R. R. Martin. Game of Thrones e As Crônicas de Gelo e Fogo pertencem aos seus donos. Todas as ilustrações deste site são originais.</p>
+  <p class="foot-copy mono">© PRADOZ</p>
+</footer>
+
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="js/data.js" defer></script>
+<script src="js/emblems.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>
