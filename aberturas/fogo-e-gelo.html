@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="pt-BR" data-theme="fogo"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game of Thrones · prévia C, fogo e gelo</title><meta name="theme-color" content="#07080a">
+<link rel="stylesheet" href="../css/fonts.css"><link rel="stylesheet" href="base.css"><style>
+.trilho{height:300svh;position:relative}
+.capa{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden;background:var(--noite);--x:0%}
+.lado,.tint{position:absolute;inset:0}
+.fogo,.tint.f{clip-path:polygon(0 0,calc(58% + var(--x)) 0,calc(49% + var(--x)) 30%,calc(55% + var(--x)) 52%,calc(44% + var(--x)) 78%,calc(50% + var(--x)) 100%,0 100%)}
+.gelo,.tint.g{clip-path:polygon(calc(58% + var(--x)) 0,100% 0,100% 100%,calc(50% + var(--x)) 100%,calc(44% + var(--x)) 78%,calc(55% + var(--x)) 52%,calc(49% + var(--x)) 30%)}
+.fogo{background:radial-gradient(ellipse 60% 70% at 20% 85%,oklch(42% .17 35),oklch(20% .08 30) 55%,var(--noite))}
+.gelo{background:radial-gradient(ellipse 60% 70% at 85% 15%,oklch(55% .06 235),oklch(22% .04 245) 55%,var(--noite))}
+canvas{position:absolute;left:0;right:0;top:6vh;width:100%;height:94vh}
+.tint{pointer-events:none;mix-blend-mode:color}.tint.f{background:oklch(62% .19 40);opacity:.75}.tint.g{background:oklch(80% .06 235);opacity:.8}
+.fronteira{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+h1{font-weight:500}.h1a,.h1b{position:absolute;top:15vh;font:500 clamp(72px,9vw,150px)/.85 var(--d);letter-spacing:-.02em}
+.h1a{left:var(--m);color:oklch(86% .09 60);transition:color .6s ease}.h1b{right:var(--m);text-align:right;font-style:italic;color:oklch(92% .03 230)}
+.capa.inverno .h1a{color:oklch(92% .03 230)}
+.pe{position:absolute;bottom:6vh;max-width:28ch;font-size:16px;transition:opacity .5s ease}
+.pe.e{left:var(--m);color:oklch(85% .05 50)}.pe.d{right:var(--m);text-align:right;color:oklch(88% .03 230)}
+.pe p{margin-bottom:18px}.hand{font:18px/1.4 var(--h);color:var(--frost)}
+.chegou{position:absolute;left:var(--m);bottom:7vh;text-shadow:0 2px 24px #000;font:500 clamp(48px,6vw,96px)/.9 var(--d);color:#eef4f7;opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease-chega),transform .8s var(--ease-chega)}
+.chegou small{display:block;font:16px/1.5 var(--b);color:oklch(85% .03 230);margin-top:18px;max-width:40ch}
+.chegou small a{text-decoration:underline;text-underline-offset:4px}
+.capa.inverno .pe{opacity:0;pointer-events:none}.capa.inverno .chegou{opacity:1;transform:none}
+@media (max-width:760px){.pe p,.pe .hand{display:none}h1{font-size:18vw}.h1a{top:90px}.h1b{top:auto;bottom:30vh}.chegou{bottom:6vh}}
+@media (prefers-reduced-motion:reduce){.trilho{height:auto}.capa{position:relative}}
+</style></head><body>
+<header class="nav"><a class="marca" href="../index.html">GOT</a><div class="dir"><span class="tema">Prévia C</span></div></header>
+<div class="trilho" id="trilho"><section class="capa" id="capa"><div class="lado fogo"></div><div class="lado gelo"></div><canvas id="throne"></canvas><div class="tint f"></div><div class="tint g"></div>
+<svg class="fronteira" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline id="fr" points="58,0 49,30 55,52 44,78 50,100" fill="none" stroke="#ece6da" vector-effect="non-scaling-stroke" stroke-width="1.2"/></svg>
+<h1><span class="h1a entra" style="animation-delay:.3s">Game of</span> <span class="h1b entra" style="animation-delay:.5s">Thrones</span></h1>
+<div class="pe e"><p>Do lado do fogo, os dragões e o Trono de Ferro, <span id="espadas">1.000</span> espadas.</p><a class="btn" href="#fim">Explorar ↓</a></div>
+<div class="pe d"><p>Do lado do gelo, a Muralha e o que vem do norte.</p><span class="hand">Role, e o inverno avança</span></div>
+<p class="chegou">O inverno chegou.<small>As estações de Westeros não têm duração certa. Escolha por onde entrar: <a href="../historia.html">a Linha do Tempo</a>, <a href="../casas.html">as casas</a> ou <a href="../mapa.html">o mapa</a>.</small></p>
+</section></div>
+<footer class="fim" id="fim"><span>Prévia C de três aberturas para o site. Nada daqui está no ar.</span><a href="../index.html">Ver o site atual</a></footer>
+<script src="../js/trono.js"></script>
+<script>
+(function(){
+var tr=document.getElementById('trilho'),capa=document.getElementById('capa'),fr=document.getElementById('fr');
+var base=[[58,0],[49,30],[55,52],[44,78],[50,100]];
+var rm=matchMedia('(prefers-reduced-motion:reduce)');
+function g(){var p=0;if(!rm.matches){var r=tr.getBoundingClientRect();p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))}
+ var e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2,x=-e*62;capa.style.setProperty('--x',x+'%');
+ fr.setAttribute('points',base.map(function(b){return (b[0]+x)+','+b[1]}).join(' '));capa.classList.toggle('inverno',p>.82)}
+addEventListener('scroll',function(){requestAnimationFrame(g)},{passive:true});g();
+})();
+</script></body></html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game of Thrones · prévia A, o mapa que se ergue</title><meta name="theme-color" content="#07080a">
+<link rel="stylesheet" href="../css/fonts.css"><link rel="stylesheet" href="base.css"><style>
+.trilho{height:260svh;position:relative}
+.capa{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden;background:radial-gradient(ellipse 80% 70% at 62% 80%,oklch(22% .04 60),var(--noite) 72%)}
+.palco{position:absolute;left:30%;top:-8%;width:62vw;height:124vh;perspective:1600px}
+.chao{position:absolute;inset:0;transform:rotateX(calc(56deg - var(--p,0)*6deg)) rotateZ(calc(-6deg + var(--p,0)*10deg)) translateY(calc(10% - var(--p,0)*34%)) scale(calc(1 + var(--p,0)*.8));transform-style:preserve-3d;transform-origin:50% 40%}
+.chao svg.m{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.costa{stroke-dasharray:4200;stroke-dashoffset:4200;animation:desenha 2.2s var(--ease-troca) .2s forwards}
+@keyframes desenha{to{stroke-dashoffset:0}}
+.terra{opacity:0;animation:aparece 1s ease 1.4s forwards}@keyframes aparece{to{opacity:1}}
+.torre{position:absolute;width:0;height:0;transform-style:preserve-3d}
+.torre a{position:absolute;left:-60px;bottom:0;width:120px;transform:rotateZ(calc(6deg - var(--p,0)*10deg)) rotateX(calc(-90deg + var(--p,0)*6deg));transform-origin:50% 100%;text-align:center;display:block}
+.torre .corpo{transform-origin:50% 100%;animation:ergue .9s var(--ease-chega) both;animation-delay:var(--d)}
+@keyframes ergue{from{transform:scaleY(0);opacity:0}40%{opacity:1}}
+.torre svg{width:66px;height:auto;display:block;margin:auto;transition:filter .3s ease}
+.torre svg g{fill:oklch(24% .03 60);stroke:oklch(78% .1 70);transition:fill .3s ease,stroke .3s ease}
+.torre .rot{display:block;transition:color .3s ease}
+.torre b{display:block;font:italic 500 26px/1 var(--d);white-space:nowrap}
+.torre small{display:block;font:13px/1.2 var(--b);color:var(--muted);margin:4px 0 8px}
+.torre a:hover svg g,.torre a:focus-visible svg g{fill:oklch(42% .16 28);stroke:oklch(88% .1 70)}
+.torre a:hover b{color:oklch(84% .12 70)}
+.txt{position:absolute;left:var(--m);top:22vh;max-width:30vw;z-index:2;opacity:calc(1 - var(--p,0)*2.4)}
+h1{font:500 clamp(64px,8vw,132px)/.86 var(--d);letter-spacing:-.02em}h1 i{font-style:italic}
+.txt p{margin:28px 0 32px;color:#cfc9bd;max-width:32ch;font-size:17px}
+.hand{font:18px/1.4 var(--h);color:var(--frost);display:block;margin-top:22px;transform:rotate(-3deg)}
+.convite{position:absolute;left:var(--m);top:22vh;font:italic 500 clamp(28px,3vw,44px)/1.1 var(--d);opacity:calc(var(--p,0)*2.2 - 1.2);max-width:16ch}
+@media (max-width:760px){.trilho{height:auto}.capa{position:relative;height:auto;min-height:0;padding-top:96px}
+ .palco{position:relative;left:-4vw;top:0;width:112vw;height:150vw;margin-top:4vw}.txt{position:relative;top:0;left:0;padding:0 var(--m);max-width:none;opacity:1}
+ h1{font-size:19vw}.txt p{margin:16px 0 18px}.hand{display:none}.convite{display:none}.torre b{font-size:18px}.torre small{font-size:11px}.torre svg{width:44px}}
+@media (prefers-reduced-motion:reduce){.trilho{height:auto}.capa{position:relative}}
+</style></head><body>
+<header class="nav"><a class="marca" href="../index.html">GOT</a><div class="dir"><span class="tema">Prévia A</span></div></header>
+<div class="trilho" id="trilho"><section class="capa">
+ <div class="txt"><h1 class="entra">Game of<br><i>Thrones</i></h1><p class="entra" style="animation-delay:.15s">Seis lugares de Westeros sobem do mapa. Cada um guarda uma parte da história.</p><a class="btn entra" style="animation-delay:.3s" href="#fim">Explorar ↓</a><span class="hand">O inverno está chegando</span></div>
+ <div class="palco"><div class="chao" id="chao"><svg class="m" id="m" viewBox="0 -40 500 1060" aria-hidden="true"></svg></div></div>
+ <p class="convite">Escolha um lugar, e a história começa ali.</p>
+</section></div>
+<footer class="fim" id="fim"><span>Prévia A de três aberturas para o site. Nada daqui está no ar.</span><a href="../index.html">Ver o site atual</a></footer>
+<script src="../js/geo.js"></script>
+<script>
+(function(){
+var G=window.GEO,m=document.getElementById('m');
+var pts=G.coast.map(function(p){return p.join(',')}).join(' ');
+var h='<defs><pattern id="g" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="oklch(72% .09 70 / .13)" stroke-width=".6"/></pattern></defs><rect x="-300" y="-300" width="1100" height="1600" fill="url(#g)"/>'+
+'<polygon class="terra" points="'+pts+'" fill="oklch(19% .03 60)"/><polygon class="costa" points="'+pts+'" fill="none" stroke="oklch(72% .09 70)" stroke-width="1.6"/><g class="terra">';
+Object.keys(G.roads).forEach(function(k){h+='<polyline points="'+G.roads[k].map(function(p){return p.join(',')}).join(' ')+'" fill="none" stroke="oklch(72% .09 70 / .5)" stroke-width="1" stroke-dasharray="4 4"/>'});
+G.mountains.forEach(function(a){var x=a[0],y=a[1],s=a[2];h+='<path d="M'+(x-s*1.6)+' '+(y+s)+' L'+x+' '+(y-s)+' L'+(x+s*1.6)+' '+(y+s)+'" fill="none" stroke="oklch(72% .09 70 / .6)"/>'});
+h+='<line x1="'+G.wall[0][0]+'" y1="'+G.wall[0][1]+'" x2="'+G.wall[1][0]+'" y2="'+G.wall[1][1]+'" stroke="#dbe9f0" stroke-width="7"/></g>';
+m.innerHTML=h;
+var T=[['castelo-negro','Laços','Castelo Negro','lacos',.9],['winterfell','As casas','Winterfell','casas',1.1],['gemeas','O mapa','As Gêmeas','mapa',.8],['porto-real','Na tela','Porto Real','na-tela',1.3],['rochedo','Quiz','Rochedo Casterly','quiz',.9],['vilavelha','Linha do Tempo','A Cidadela','historia',1.2]];
+var chao=document.getElementById('chao');
+T.forEach(function(t,i){var x=G.places[t[0]][0],y=G.places[t[0]][1],e=t[4],hh=Math.round(90*e),d=document.createElement('div');d.className='torre';d.style.left=(x/500*100)+'%';d.style.top=((y+40)/1060*100)+'%';
+d.innerHTML='<a href="../'+t[3]+'.html"><span class="corpo" style="--d:'+(1.5+i*.14)+'s;display:block"><span class="rot"><b>'+t[1]+'</b><small>'+t[2]+'</small></span><svg viewBox="0 0 80 '+(hh+20)+'" aria-hidden="true"><g stroke-width="1.4"><path d="M22 '+(hh+20)+' V30 l6 -10 6 10 6 -18 6 18 6 -10 6 10 V'+(hh+20)+' Z"/><path d="M30 '+(hh+20)+' V'+(hh-6)+' a10 10 0 0 1 20 0 V'+(hh+20)+'"/><circle cx="40" cy="'+(hh/2+10)+'" r="9"/><path d="M40 '+(hh/2+1)+' v18 M31 '+(hh/2+10)+' h18"/></g></svg></span></a>';chao.appendChild(d)});
+var tr=document.getElementById('trilho'),root=document.documentElement;
+var mq=matchMedia('(min-width:761px) and (prefers-reduced-motion:no-preference)');
+function f(){if(!mq.matches){root.style.setProperty('--p',0);return}var r=tr.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));root.style.setProperty('--p',p.toFixed(4))}
+addEventListener('scroll',function(){requestAnimationFrame(f)},{passive:true});f();
+})();
+</script></body></html>

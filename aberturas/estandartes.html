@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game of Thrones · prévia B, o salão dos estandartes</title><meta name="theme-color" content="#07080a">
+<link rel="stylesheet" href="../css/fonts.css"><link rel="stylesheet" href="base.css"><style>
+.trilho{height:300svh;position:relative}
+.capa{position:sticky;top:0;height:100svh;min-height:640px;overflow:hidden;background:linear-gradient(180deg,oklch(15% .02 40),var(--noite) 60%)}
+.vara{position:absolute;left:4vw;right:4vw;top:84px;height:6px;background:linear-gradient(180deg,oklch(55% .05 60),oklch(30% .03 60));border-radius:3px;z-index:2}
+.fila{position:absolute;left:6vw;right:6vw;top:88px;display:flex;justify-content:space-between;align-items:flex-start}
+.ban{position:relative;width:11.5vw;color:var(--c2);text-align:center;display:block}
+.rolo{animation:desenrola 1.1s var(--ease-troca) both;animation-delay:var(--d)}
+@keyframes desenrola{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 -2% 0)}}
+.pano{height:var(--hh);background:var(--c1);clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 4.5vw),0 100%);
+ background-image:linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.06) 18%,rgba(0,0,0,.2) 34%,rgba(255,255,255,.05) 52%,rgba(0,0,0,.22) 70%,rgba(255,255,255,.06) 86%,rgba(0,0,0,.3));
+ display:flex;flex-direction:column;align-items:center;padding-top:30px;transition:height .7s var(--ease-troca)}
+.pano svg{width:72%;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pano b{font:500 22px/1.05 var(--d);margin-top:18px;padding:0 8px}
+.pano small{font:italic 500 15px/1.2 var(--d);opacity:.8;margin-top:6px;padding:0 10px}
+.pano p{font-size:14px;line-height:1.5;padding:0 14px;margin-top:22px;opacity:0;transition:opacity .4s ease}
+.ban.on .pano{height:calc(100svh - 200px)}.ban.on .pano p{opacity:1;transition-delay:.35s}
+@media (hover:hover) and (pointer:fine){.ban:hover .pano{filter:brightness(1.12)}}
+.txt{position:absolute;left:var(--m);right:var(--m);bottom:6vh;display:flex;justify-content:space-between;align-items:flex-end;gap:40px;pointer-events:none}
+.txt a{pointer-events:auto}
+h1{font:500 clamp(72px,10.5vw,170px)/.84 var(--d);letter-spacing:-.02em;text-shadow:0 2px 30px rgba(0,0,0,.6);transition:opacity .5s ease}h1 i{font-style:italic}
+.txt .lado{max-width:30ch;text-align:right;color:#cfc9bd}.txt .lado p{margin-bottom:20px}
+.capa.lendo h1{opacity:.12}
+@media (max-width:760px){.trilho{height:auto}.capa{position:relative;height:auto;min-height:0;padding:96px 0 40px}
+ .vara{top:92px}.fila{position:relative;left:0;right:0;top:0;overflow-x:auto;gap:12px;justify-content:flex-start;padding:0 20px 8px;scroll-snap-type:x mandatory}
+ .ban{width:62vw;flex:none;scroll-snap-align:start}.pano{height:auto;min-height:62vh;padding-bottom:20vw;clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 14vw),0 100%)}.pano p{opacity:1}
+ .txt{position:relative;display:block;margin-top:28px;left:0;right:0;padding:0 var(--m)}.txt .lado{text-align:left;margin-top:16px}h1{font-size:20vw}}
+@media (prefers-reduced-motion:reduce){.trilho{height:auto}.capa{position:relative}}
+</style></head><body>
+<header class="nav"><a class="marca" href="../index.html">GOT</a><div class="dir"><span class="tema">Prévia B</span></div></header>
+<div class="trilho" id="trilho"><section class="capa" id="capa"><div class="vara"></div><div class="fila" id="fila"></div>
+<div class="txt"><h1 class="entra" style="animation-delay:.9s">Game of <i>Thrones</i></h1><div class="lado entra" style="animation-delay:1.1s"><p>Seis estandartes no salão. Role, e cada um desce até o chão.</p><a class="btn" href="#fim">Explorar ↓</a></div></div></section></div>
+<footer class="fim" id="fim"><span>Prévia B de três aberturas para o site. Nada daqui está no ar.</span><a href="../index.html">Ver o site atual</a></footer>
+<script src="../js/emblems.js"></script>
+<script>
+(function(){
+var B=[['stark','Linha do Tempo','O inverno está chegando','Doze mil anos em 16 marcos, com o tempo que passou entre um e outro.','historia','oklch(70% .01 250)','oklch(25% .02 250)','52vh'],
+['lannister','As casas','Ouça-me rugir','Vinte e quatro estandartes, com lema, sede e gente de cada casa.','casas','oklch(42% .16 28)','oklch(86% .12 85)','62vh'],
+['targaryen','O mapa','Fogo e sangue','O mundo conhecido e dez jornadas desenhadas sobre ele.','mapa','oklch(16% .01 30)','oklch(62% .19 28)','56vh'],
+['baratheon','Laços','Nossa é a fúria','Quem jura lealdade a quem, e quem é filho de quem.','lacos','oklch(80% .14 90)','oklch(18% .01 80)','48vh'],
+['tyrell','Quiz','Crescendo fortes','Dez perguntas para forjar a sua corrente de meistre.','quiz','oklch(45% .1 150)','oklch(88% .1 92)','58vh'],
+['greyjoy','Na tela','Nós não semeamos','A ordem para assistir e os trailers oficiais.','na-tela','oklch(22% .02 250)','oklch(84% .1 90)','50vh']];
+var f=document.getElementById('fila'),bans=[];
+B.forEach(function(b,i){var a=document.createElement('a');a.className='ban';a.href='../'+b[4]+'.html';
+a.style.setProperty('--c1',b[5]);a.style.setProperty('--c2',b[6]);a.style.setProperty('--hh',b[7]);
+a.innerHTML='<div class="rolo" style="--d:'+(.15+i*.11)+'s"><div class="pano">'+GOT_EMBLEM(b[0],false)+'<b>'+b[1]+'</b><small>'+b[2]+'</small><p>'+b[3]+'</p></div></div>';f.appendChild(a);bans.push(a)});
+var tr=document.getElementById('trilho'),capa=document.getElementById('capa'),atual=-2;
+var mq=matchMedia('(min-width:761px) and (prefers-reduced-motion:no-preference)');
+function g(){if(!mq.matches)return;var r=tr.getBoundingClientRect(),p=-r.top/(r.height-innerHeight),i=p<.08?-1:Math.min(5,Math.floor((p-.08)/.92*6));
+ if(i===atual)return;atual=i;bans.forEach(function(b,k){b.classList.toggle('on',k===i)});capa.classList.toggle('lendo',i>=0)}
+addEventListener('scroll',function(){requestAnimationFrame(g)},{passive:true});g();
+})();
+</script></body></html>
