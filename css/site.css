@@ -22,7 +22,7 @@ p{margin:0;text-wrap:pretty}
 
 /* topo */
 .nav{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;gap:40px;padding:22px var(--pad);transition:background-color .4s ease,padding .4s ease}
-.nav.solida{background:rgba(0,0,0,.88);padding-block:14px}
+.nav.solida{background:#000;box-shadow:0 1px 0 var(--linha);padding-block:14px}
 .marca{font:500 24px/1 var(--d);letter-spacing:.16em;text-decoration:none}
 .nav nav{display:flex;gap:26px}
 .nav nav a{font-size:14px;color:var(--suave);text-decoration:none;transition:color .2s ease}
@@ -98,14 +98,13 @@ details p{margin-top:8px;color:var(--suave)}
 .tr{text-align:left}
 .tr,.lista-tr iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
 .tr{position:relative;background:linear-gradient(160deg,oklch(22% .02 40),oklch(10% .01 40));color:var(--texto);text-align:left;padding:22px;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;font:inherit;transition:background-color .2s ease}
-.tr-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;transition:opacity .3s ease}
-.tr:hover .tr-img{opacity:.8}
+.tr-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8;transition:opacity .3s ease}
+.tr:hover .tr-img{opacity:1}
 .tr::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.85))}
 .tr-t,.tr-s,.tr-play{position:relative;z-index:1}
 .tr-play{position:absolute!important;left:22px;top:22px;width:48px;height:48px;border:1px solid rgba(255,255,255,.5);border-radius:50%;transition:background-color .2s ease,border-color .2s ease}
 .tr-play::after{content:"";position:absolute;left:19px;top:15px;border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}
-.tr:hover .tr-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;transition:opacity .3s ease}
-.tr:hover .tr-img{opacity:.8}
+.tr:hover .tr-img{opacity:1}
 .tr::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.85))}
 .tr-t,.tr-s,.tr-play{position:relative;z-index:1}
 .tr-play{background:var(--vermelho);border-color:var(--vermelho)}

@@ -38,7 +38,7 @@ async function pinta(ctx, d) {
   ctx.globalCompositeOperation = 'source-over';
   ctx.clearRect(0, 0, W, H);
   ctx.fillStyle = campo; ctx.fillRect(0, 0, W, H);
-  ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = .42;
+  ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = .8;
   cobre(ctx);
   ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
   const sv = ban.querySelector('svg').cloneNode(true);
@@ -48,7 +48,7 @@ async function pinta(ctx, d) {
   const im = await carrega('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(sv)));
   const lado = W * .84;
   ctx.drawImage(im, (W - lado) / 2, H * .39 - lado / 2, lado, lado);
-  ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = .2;
+  ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = .4;
   cobre(ctx);
   ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
   const g = ctx.createLinearGradient(0, 0, 0, H * .05);
@@ -85,8 +85,8 @@ const mat = new THREE.MeshStandardMaterial({ map: mapa, bumpMap: relevo, bumpSca
 const pano = new THREE.Mesh(geo, mat);
 cena.add(pano);
 
-cena.add(new THREE.HemisphereLight(0x8d99a6, 0x1a120c, .9));
-const fogo = new THREE.DirectionalLight(0xffc28a, 2.6); fogo.position.set(-2.2, .9, 1.6); cena.add(fogo);
+cena.add(new THREE.HemisphereLight(0xa4afba, 0x1a120c, 1.05));
+const fogo = new THREE.DirectionalLight(0xffd9b4, 2.3); fogo.position.set(-2.2, .9, 1.6); cena.add(fogo);
 const janela = new THREE.DirectionalLight(0xa9bfd6, .8); janela.position.set(1.8, 1.2, 1.4); cena.add(janela);
 
 let k = 1;

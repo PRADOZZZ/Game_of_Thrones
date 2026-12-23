@@ -17,15 +17,15 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   /* ---------- Salão dos estandartes ---------- */
   var CORES = {
-    stark: ['oklch(92% .006 250)', 'oklch(42% .01 250)'], lannister: ['oklch(42% .15 27)', 'oklch(82% .13 85)'],
+    stark: ['oklch(97% .004 250)', 'oklch(50% .012 250)'], lannister: ['oklch(42% .15 27)', 'oklch(82% .13 85)'],
     targaryen: ['oklch(17% .01 30)', 'oklch(58% .19 27)'], greyjoy: ['oklch(17% .01 250)', 'oklch(80% .12 85)'],
     baratheon: ['oklch(80% .13 85)', 'oklch(20% .01 60)'], tyrell: ['oklch(44% .09 150)', 'oklch(84% .12 88)'],
     martell: ['oklch(68% .15 55)', 'oklch(44% .17 27)'], arryn: ['oklch(48% .09 250)', 'oklch(96% .005 250)'],
-    tully: ['oklch(48% .1 250)', 'oklch(90% .01 250)'], bolton: ['oklch(80% .05 15)', 'oklch(42% .15 25)'],
-    mormont: ['oklch(42% .08 150)', 'oklch(17% .01 60)'], karstark: ['oklch(17% .01 250)', 'oklch(94% .005 250)'],
-    umber: ['oklch(42% .15 27)', 'oklch(92% .01 80)'], reed: ['oklch(54% .04 140)', 'oklch(17% .01 140)'],
+    tully: ['oklch(48% .1 250)', 'oklch(90% .01 250)'], bolton: ['oklch(85% .055 15)', 'oklch(40% .17 25)'],
+    mormont: ['oklch(56% .1 150)', 'oklch(13% .01 60)'], karstark: ['oklch(17% .01 250)', 'oklch(94% .005 250)'],
+    umber: ['oklch(42% .15 27)', 'oklch(92% .01 80)'], reed: ['oklch(64% .06 140)', 'oklch(14% .01 140)'],
     manderly: ['oklch(52% .07 190)', 'oklch(96% .005 190)'], frey: ['oklch(50% .09 250)', 'oklch(78% .01 250)'],
-    royce: ['oklch(60% .08 65)', 'oklch(18% .01 60)'], clegane: ['oklch(84% .14 92)', 'oklch(17% .01 60)'],
+    royce: ['oklch(70% .09 70)', 'oklch(14% .01 60)'], clegane: ['oklch(84% .14 92)', 'oklch(17% .01 60)'],
     tarly: ['oklch(44% .09 150)', 'oklch(90% .02 90)'], hightower: ['oklch(62% .01 250)', 'oklch(97% .005 90)'],
     florent: ['oklch(88% .04 90)', 'oklch(55% .15 45)'], tarth: ['oklch(70% .08 0)', 'oklch(82% .13 85)'],
     velaryon: ['oklch(48% .07 175)', 'oklch(90% .01 250)'], dayne: ['oklch(68% .07 310)', 'oklch(97% .005 310)'],
@@ -76,8 +76,8 @@
     elenco.addEventListener('click', function (e) {
       var b = e.target.closest('.tile'); if (!b) return;
       mostrar(b.dataset.casa);
-      var palco = $('#salao'), r = palco.getBoundingClientRect();
-      if (r.top < -r.height * .4 || r.top > innerHeight * .5) palco.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'center' });
+      var r = $('#ban').getBoundingClientRect();
+      if (r.top < 40 || r.bottom > innerHeight) $('#ban-wrap').scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' });
     });
     elenco.addEventListener('keydown', function (e) {
       var passo = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!passo) return;
@@ -172,9 +172,10 @@
     // rotas
     var placeById = {};
     GOT.places.forEach(function (p) { placeById[p.id] = p; var w = worldPos(p.id); p.x = w[0]; p.y = w[1]; });
-    var routes = {};
+    var routes = {}, routePts = {};
     GOT.routes.forEach(function (rt) {
       var pts = rt.stops.map(function (s) { return typeof s === 'string' ? [placeById[s].x, placeById[s].y] : s; });
+      routePts[rt.id] = pts;
       routes[rt.id] = svgEl('path', { class: 'route', d: openCurve(pts) }, svg);
     });
     // alfinetes
@@ -196,6 +197,10 @@
     }
     var CASA_DE = { aegon: 'targaryen', ned: 'stark', jon: 'stark', bran: 'stark', arya: 'stark', brienne: 'tarth', theon: 'greyjoy', sam: 'tarly', samwell: 'tarly', tyrion: 'lannister', dany: 'targaryen', daenerys: 'targaryen' };
     $('#j-list').innerHTML = GOT.routes.map(function (rt) { var c = CASA_DE[rt.id]; return '<button type="button" data-route="' + rt.id + '" aria-pressed="false">' + (c ? GOT_EMBLEM(c) : '<i></i>') + '<span>' + esc(rt.label) + '</span></button>'; }).join('');
+    function paradas(k) {
+      var rt = GOT.routes.filter(function (r) { return r.id === k; })[0];
+      return rt.stops.filter(function (s) { return typeof s === 'string'; }).map(function (id) { return [placeById[id].x, placeById[id].y, placeById[id].name]; });
+    }
     var jBtns = $$('[data-route]');
     jBtns.forEach(function (b) {
       b.addEventListener('click', function () {
@@ -203,6 +208,8 @@
         jBtns.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b && on)); });
         Object.keys(routes).forEach(function (rk) { routes[rk].classList.toggle('on', rk === k && on); });
         GOT.places.forEach(function (q) { q.el.classList.remove('stop', 'on'); });
+        window.GOT_JORNADA = on ? { pts: routePts[k], stops: paradas(k) } : null;
+        document.dispatchEvent(new CustomEvent('jornada', { detail: window.GOT_JORNADA }));
         if (!on) return;
         var rt = GOT.routes.filter(function (r) { return r.id === k; })[0];
         var named = rt.stops.filter(function (s) { return typeof s === 'string'; });
@@ -210,12 +217,31 @@
         pRegion.textContent = 'Jornada';
         pName.textContent = rt.label;
         pText.textContent = named.map(function (id) { return placeById[id].name; }).join(' → ') + '. ' + rt.note;
-        if (window.gsap && !reduce.matches) {
+        if (!reduce.matches && routes[k].animate) {
           var len = routes[k].getTotalLength();
-          gsap.fromTo(routes[k], { strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut' });
+          routes[k].style.strokeDasharray = len;
+          routes[k].animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 1600, easing: 'cubic-bezier(.65,0,.35,1)' });
         }
       });
     });
+
+    // relevo: 3D de verdade onde o aparelho aguenta, inclinação leve no resto
+    var rel = $('#relevo');
+    if (rel) {
+      var con = navigator.connection || {}, leve = reduce.matches || con.saveData || (navigator.hardwareConcurrency || 4) < 4 ||
+        innerWidth < 760 || (navigator.deviceMemory || 8) < 4, m3 = null;
+      rel.addEventListener('click', function () {
+        var on = rel.getAttribute('aria-pressed') !== 'true';
+        rel.setAttribute('aria-pressed', String(on));
+        rel.textContent = on ? 'Ver o mapa plano' : 'Ver em relevo';
+        if (leve) { $('#map-frame').classList.toggle('inclinado', on); return; }
+        if (m3) { m3.liga(on); return; }
+        rel.disabled = true;
+        import(new URL('js/mapa3d.js', document.baseURI).href).then(function (m) { m3 = m; m.liga(true); })
+          .catch(function () { leve = true; $('#map-frame').classList.add('inclinado'); })
+          .then(function () { rel.disabled = false; });
+      });
+    }
 
     // zoom e arrasto (só transform)
     var frame = $('#map-frame'), inner = $('#map-inner'), st = { s: 1, x: 0, y: 0 }, dragged = false;

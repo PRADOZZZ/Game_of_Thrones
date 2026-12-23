@@ -4,10 +4,8 @@
   var shield = '<path class="e-shield" d="M50 5 L88 15 V47 C88 71 71 87 50 95 C29 87 12 71 12 47 V15 Z"/>';
   var E = {
     stark:
-      '<path d="M37 37 L31 19 L45 31"/><path d="M63 37 L69 19 L55 31"/>' +
-      '<path d="M45 31 L50 30 L55 31 L63 37 L68 50 L61 58 L57 71 L50 77 L43 71 L39 58 L32 50 L37 37 Z"/>' +
-      '<path d="M41 48 L46 50 M59 48 L54 50"/><path d="M50 52 V68 M46 68 H54 L50 73 Z"/>' +
-      '<path d="M32 50 L26 57 L36 57 M68 50 L74 57 L64 57"/><path d="M39 58 L44 63 M61 58 L56 63"/>',
+      '<path d="M7 44 L9 41 L20 38 L31 34 L37 31 L41 25 L47 20 L50 5 L57 13 L61 16 L64 5 L70 18 L76 23 L81 29 L78 32 L86 37 L81 40 L90 47 L82 49 L90 58 L82 59 L88 69 L79 68 L83 80 L74 75 L74 88 L66 80 L61 92 L57 81 L52 71 L46 64 L39 59 L31 57 L22 57 L15 56 L12 53 L18 51 L33 49 L20 47 L9 47 Z"/>' +
+      '<path class="e-det" d="M41 33 L48 30 L45 34 Z"/><path class="e-det" d="M54 15 L57 22 M65 14 L67 21"/><path class="e-det" d="M60 40 L68 55 M66 44 L76 58 M57 50 L63 65"/>',
     lannister:
       '<circle cx="50" cy="50" r="12"/>' +
       (function () { var s = ''; for (var i = 0; i < 14; i++) { var a = i / 14 * Math.PI * 2, b = a + Math.PI / 14;

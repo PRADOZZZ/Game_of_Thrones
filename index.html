@@ -75,15 +75,15 @@
       <h2>As Grandes Casas</h2>
       <p class="intro">Escolha um estandarte. São 30 casas dos livros e da série, das nove grandes às famílias que juraram lealdade a elas.</p>
     </div>
-    <div class="palco" id="salao" aria-live="polite">
-      <div class="palco-nome" id="casa-nome"></div>
+    <div class="palco" id="salao">
+      <div class="palco-nome" id="casa-nome" aria-live="polite"></div>
       <figure class="bandeira-wrap" id="ban-wrap"><div class="bandeira" id="ban"></div><figcaption id="ban-cap"></figcaption></figure>
       <div class="palco-ficha" id="casa-ficha"></div>
     </div>
-  </div>
-  <div class="escolha">
-    <div class="filtro" id="filtro" role="group" aria-label="Mostrar casas de uma região"></div>
-    <ul class="elenco" id="elenco" aria-label="Casas"></ul>
+    <div class="escolha">
+      <div class="filtro" id="filtro" role="group" aria-label="Mostrar casas de uma região"></div>
+      <ul class="elenco" id="elenco" aria-label="Casas"></ul>
+    </div>
   </div>
 </section>
 
@@ -98,10 +98,11 @@
   <div role="tabpanel" id="painel-mundo" aria-labelledby="tab-mundo">
         <div class="map-ui">
       <div class="map-frame" id="map-frame">
-        <div class="map-inner" id="map-inner">
+        <div class="map-tilt"><div class="map-inner" id="map-inner">
           <svg class="map-svg" id="map-svg" viewBox="0 0 1600 1000" role="img" aria-label="Mapa ilustrado do mundo conhecido: Westeros, Essos e o norte de Sothoryos"></svg>
           <div class="map-pins" id="map-pins"></div>
-        </div>
+        </div></div>
+        <button type="button" class="relevo-btn" id="relevo" aria-pressed="false">Ver em relevo</button>
         <div class="map-zoom">
           <button type="button" data-zoom="1" aria-label="Aproximar">+</button>
           <button type="button" data-zoom="-1" aria-label="Afastar">−</button>
@@ -143,9 +144,9 @@
 <section class="trailers" id="trailers">
   <h2>Trailers Oficiais</h2>
   <ul class="lista-tr">
-<li><button class="tr" data-yt="bjqEWgDVPe0" aria-label="Assistir ao trailer de Game of Thrones"><img class="tr-img" src="https://i.ytimg.com/vi/bjqEWgDVPe0/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="tr-play" aria-hidden="true"></span><span class="tr-t">Game of Thrones</span><span class="tr-s">Temporada 1, 2011</span></button></li>
-<li><button class="tr" data-yt="DotnJ7tTA34" aria-label="Assistir ao trailer de A Casa do Dragão"><img class="tr-img" src="https://i.ytimg.com/vi/DotnJ7tTA34/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="tr-play" aria-hidden="true"></span><span class="tr-t">A Casa do Dragão</span><span class="tr-s">Temporada 1, 2022</span></button></li>
-<li><button class="tr" data-yt="UPFRItMOgPo" aria-label="Assistir ao trailer de O Cavaleiro dos Sete Reinos"><img class="tr-img" src="https://i.ytimg.com/vi/UPFRItMOgPo/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="tr-play" aria-hidden="true"></span><span class="tr-t">O Cavaleiro dos Sete Reinos</span><span class="tr-s">Temporada 1, 2026</span></button></li>
+<li><button class="tr" data-yt="bjqEWgDVPe0" aria-label="Assistir ao trailer de Game of Thrones"><img class="tr-img" src="img/tr-got.webp" alt="" loading="lazy" width="1200" height="675"><span class="tr-play" aria-hidden="true"></span><span class="tr-t">Game of Thrones</span><span class="tr-s">Temporada 1, 2011</span></button></li>
+<li><button class="tr" data-yt="DotnJ7tTA34" aria-label="Assistir ao trailer de A Casa do Dragão"><img class="tr-img" src="img/tr-dragao.webp" alt="" loading="lazy" width="1200" height="675"><span class="tr-play" aria-hidden="true"></span><span class="tr-t">A Casa do Dragão</span><span class="tr-s">Temporada 1, 2022</span></button></li>
+<li><button class="tr" data-yt="UPFRItMOgPo" aria-label="Assistir ao trailer de O Cavaleiro dos Sete Reinos"><img class="tr-img" src="img/tr-cavaleiro.webp" alt="" loading="lazy" width="1200" height="675"><span class="tr-play" aria-hidden="true"></span><span class="tr-t">O Cavaleiro dos Sete Reinos</span><span class="tr-s">Temporada 1, 2026</span></button></li>
   </ul>
 </section>
 
