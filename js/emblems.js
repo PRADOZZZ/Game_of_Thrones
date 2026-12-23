@@ -117,6 +117,6 @@
   };
   for (var k in X) E[k] = X[k];
   window.GOT_EMBLEM = function (id, withShield) {
-    return '<svg class="emblem" viewBox="0 0 100 100" aria-hidden="true" focusable="false">' + (withShield === false ? '' : shield) + '<g class="e-art">' + E[id] + '</g></svg>';
+    return '<svg class="emblem" viewBox="0 0 100 100" aria-hidden="true" focusable="false">' + (withShield === false ? '' : shield) + '<g class="e-art">' + ((window.GOT_BRASOES || {})[id] || E[id]) + '</g></svg>';
   };
 })();

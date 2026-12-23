@@ -21,13 +21,13 @@
     targaryen: ['oklch(17% .01 30)', 'oklch(58% .19 27)'], greyjoy: ['oklch(17% .01 250)', 'oklch(80% .12 85)'],
     baratheon: ['oklch(80% .13 85)', 'oklch(20% .01 60)'], tyrell: ['oklch(44% .09 150)', 'oklch(84% .12 88)'],
     martell: ['oklch(68% .15 55)', 'oklch(44% .17 27)'], arryn: ['oklch(48% .09 250)', 'oklch(96% .005 250)'],
-    tully: ['oklch(48% .1 250)', 'oklch(90% .01 250)'], bolton: ['oklch(85% .055 15)', 'oklch(40% .17 25)'],
+    tully: ['oklch(48% .1 250)', 'oklch(90% .01 250)', 'oklch(46% .16 25)'], bolton: ['oklch(85% .055 15)', 'oklch(40% .17 25)', 'oklch(66% .09 15)'],
     mormont: ['oklch(56% .1 150)', 'oklch(13% .01 60)'], karstark: ['oklch(17% .01 250)', 'oklch(94% .005 250)'],
     umber: ['oklch(42% .15 27)', 'oklch(92% .01 80)'], reed: ['oklch(64% .06 140)', 'oklch(14% .01 140)'],
     manderly: ['oklch(52% .07 190)', 'oklch(96% .005 190)'], frey: ['oklch(50% .09 250)', 'oklch(78% .01 250)'],
     royce: ['oklch(70% .09 70)', 'oklch(14% .01 60)'], clegane: ['oklch(84% .14 92)', 'oklch(17% .01 60)'],
-    tarly: ['oklch(44% .09 150)', 'oklch(90% .02 90)'], hightower: ['oklch(62% .01 250)', 'oklch(97% .005 90)'],
-    florent: ['oklch(88% .04 90)', 'oklch(55% .15 45)'], tarth: ['oklch(70% .08 0)', 'oklch(82% .13 85)'],
+    tarly: ['oklch(44% .09 150)', 'oklch(52% .17 27)'], hightower: ['oklch(62% .01 250)', 'oklch(97% .005 90)'],
+    florent: ['oklch(88% .04 90)', 'oklch(55% .15 45)', 'oklch(50% .11 255)'], tarth: ['oklch(70% .08 0)', 'oklch(82% .13 85)'],
     velaryon: ['oklch(48% .07 175)', 'oklch(90% .01 250)'], dayne: ['oklch(68% .07 310)', 'oklch(97% .005 310)'],
     mallister: ['oklch(36% .09 300)', 'oklch(88% .01 250)'], yronwood: ['oklch(76% .07 80)', 'oklch(18% .01 60)'],
     westerling: ['oklch(60% .07 70)', 'oklch(96% .01 90)'], marbrand: ['oklch(46% .01 250)', 'oklch(70% .16 50)'],
@@ -42,7 +42,16 @@
   }
   function salao() {
     var elenco = $('#elenco'), filtro = $('#filtro'), ban = $('#ban'), cap = $('#ban-cap'),
-      nome = $('#casa-nome'), ficha = $('#casa-ficha'), atual = null;
+      nome = $('#casa-nome'), ficha = $('#casa-ficha'), cronica = $('#cronica'), atual = null;
+    var NOMES = {}; GOT.houses.forEach(function (x) { NOMES[x.id] = x.name; });
+    var SUSERANO = {}, VASSALOS = {};
+    GOT.lieges.forEach(function (l) { l.sworn.forEach(function (sw) { if (NOMES[sw[0]] && l.id !== sw[0]) { SUSERANO[sw[0]] = l.id; (VASSALOS[l.id] = VASSALOS[l.id] || []).push(sw[0]); } }); });
+    function botaoCasa(cid) { return '<button type="button" class="ir-casa" data-ir="' + cid + '">' + esc(NOMES[cid]) + '</button>'; }
+    ficha.addEventListener('click', function (e) {
+      var b = e.target.closest('.ir-casa'); if (!b) return;
+      mostrar(b.dataset.ir);
+
+    });
     var regioes = GOT.regions.filter(function (r) { return r[0] !== 'grandes'; });
     filtro.innerHTML = regioes.map(function (r, i) {
       return '<button type="button" data-reg="' + r[0] + '" aria-pressed="' + (i ? 'false' : 'true') + '">' + esc(r[1]) + '</button>';
@@ -51,7 +60,7 @@
     var casas = GOT.houses.slice().sort(function (a, b) { return ordem.indexOf(a.r) - ordem.indexOf(b.r); });
     elenco.innerHTML = casas.map(function (h) {
       var c = CORES[h.id] || CORES.stark;
-      return '<li data-r="' + h.r + '"><button type="button" class="tile" data-casa="' + h.id + '" aria-pressed="false" style="--campo:' + c[0] + ';--fig:' + c[1] + '">' +
+      return '<li data-r="' + h.r + '"><button type="button" class="tile" data-casa="' + h.id + '" aria-pressed="false" style="--campo:' + c[0] + ';--fig:' + c[1] + (c[2] ? ';--fig2:' + c[2] : '') + '">' +
         '<span class="mini-ban"></span><span class="tile-nome">' + esc(h.name) + '</span></button></li>';
     }).join('');
     $$('.tile', elenco).forEach(function (b) { pintaEmblema($('.mini-ban', b), b.dataset.casa); });
@@ -59,16 +68,30 @@
     function mostrar(id, primeira) {
       var h = GOT.houses.filter(function (x) { return x.id === id; })[0]; if (!h || id === atual) return; atual = id;
       $$('.tile', elenco).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.casa === id)); });
+      var t = $('.tile[data-casa="' + id + '"]', elenco);
+      if (t && elenco.scrollWidth > elenco.clientWidth + 4) {
+        var rt = t.getBoundingClientRect(), re = elenco.getBoundingClientRect();
+        elenco.scrollTo({ left: elenco.scrollLeft + rt.left - re.left - (re.width - rt.width) / 2, behavior: primeira || reduce.matches ? 'auto' : 'smooth' });
+      }
       var c = CORES[id] || CORES.stark;
-      ban.style.setProperty('--campo', c[0]); ban.style.setProperty('--fig', c[1]);
+      ban.style.setProperty('--campo', c[0]); ban.style.setProperty('--fig', c[1]); ban.style.setProperty('--fig2', c[2] || c[1]);
       pintaEmblema(ban, id);
       cap.textContent = h.sigil;
       var sem = h.motto === 'Lema desconhecido';
       nome.innerHTML = '<h3>' + esc(h.name) + '</h3><p class="lema' + (sem ? ' sem' : '') + '">' + (sem ? 'Lema não registrado nos livros' : esc(h.motto)) + '</p>';
-      ficha.innerHTML = '<p>' + esc(h.story) + '</p><dl><dt>Sede</dt><dd>' + esc(h.seat) + '</dd><dt>Região</dt><dd>' + esc(h.region) + '</dd><dt>Gente</dt><dd>' + esc(h.people) + '</dd></dl>';
-      document.dispatchEvent(new CustomEvent('casa', { detail: { id: id, campo: c[0], fig: c[1], primeira: !!primeira } }));
+      var lig = SUSERANO[id] ? '<dt>Jura a</dt><dd>' + botaoCasa(SUSERANO[id]) + '</dd>'
+        : (VASSALOS[id] ? '<dt>Vassalos</dt><dd class="lista-casas">' + VASSALOS[id].map(botaoCasa).join('') + '</dd>' : '');
+      ficha.innerHTML = '<p>' + esc(h.story) + '</p><dl><dt>Sede</dt><dd>' + esc(h.seat) + '</dd><dt>Região</dt><dd>' + esc(h.region) + '</dd>' + lig + '<dt>Gente</dt><dd>' + esc(h.people) + '</dd></dl>';
+      var cr = (GOT.cronica || {})[id];
+      if (cr && cronica) {
+        cronica.innerHTML = '<h3>A crônica dos ' + esc(h.name) + '</h3><ol class="cr-linha">' +
+          '<li class="cr-origem"><p class="cr-quando">Origem</p><p>' + esc(cr.origem) + '</p></li>' +
+          cr.momentos.map(function (m) { return '<li><p class="cr-quando">' + esc(m[0]) + '</p><p>' + esc(m[1]) + '</p></li>'; }).join('') +
+          '<li class="cr-fim"><p class="cr-quando">Como termina</p><p>' + esc(cr.destino) + '</p></li></ol>';
+      }
+      document.dispatchEvent(new CustomEvent('casa', { detail: { id: id, campo: c[0], fig: c[1], fig2: c[2] || c[1], primeira: !!primeira } }));
       if (!primeira && !reduce.matches) {
-        [nome, ficha].forEach(function (el) { el.classList.remove('troca'); void el.offsetWidth; el.classList.add('troca'); });
+        [nome, ficha, cronica].forEach(function (el) { if (!el) return; el.classList.remove('troca'); void el.offsetWidth; el.classList.add('troca'); });
         if (!ban.closest('.tem-3d')) { ban.classList.remove('balanca'); void ban.offsetWidth; ban.classList.add('balanca'); }
       }
       if (!primeira) history.replaceState(null, '', '#' + id);
@@ -91,6 +114,7 @@
     });
     var ini = location.hash.slice(1);
     mostrar(CORES[ini] ? ini : 'stark', true);
+    if (CORES[ini]) addEventListener('load', function () { var r = $('#salao').getBoundingClientRect(), y = r.height ? r.top + r.height / 2 - innerHeight / 2 : $('#ban-wrap').getBoundingClientRect().top - 84; scrollTo(0, scrollY + y); });
   }
 
   /* ---------- Casas: salão dos estandartes ---------- */

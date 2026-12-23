@@ -142,3 +142,44 @@
   .map-ctl .map-zoom button{width:46px;height:44px}
   .relevo-btn{padding:13px 16px}
 }
+
+/* brasões feitos de ícones: preenchidos, sem contorno grosso */
+.emblem .e-ico{stroke:none;fill:var(--fg)}
+.bandeira svg .e-ico,.mini-ban svg .e-ico{fill:var(--fig)}
+.bandeira svg .e-2,.mini-ban svg .e-2{fill:var(--fig2,var(--fig));stroke:var(--fig2,var(--fig))}
+.bandeira svg .e-linha .e-ico,.mini-ban svg .e-linha .e-ico{fill:none;stroke:none}
+.emblem .e-2s{fill:none;stroke:var(--fg);stroke-width:5}
+.bandeira svg .e-2s,.mini-ban svg .e-2s{fill:none;stroke:var(--fig2,var(--fig));stroke-width:5.5;stroke-linecap:butt}
+.emblem .e-tr{fill:none;stroke:var(--fg);stroke-width:6.5;stroke-linecap:round}
+.bandeira svg .e-tr,.mini-ban svg .e-tr{fill:none;stroke:var(--fig);stroke-width:6.5}
+.emblem .e-tr.fino,.bandeira svg .e-tr.fino,.mini-ban svg .e-tr.fino,.emblem .e-2s.fino,.bandeira svg .e-2s.fino,.mini-ban svg .e-2s.fino{stroke-width:2.6}
+.bandeira svg .e-tr,.mini-ban svg .e-tr{stroke-width:7.5}
+.bandeira svg .e-2s.fino,.mini-ban svg .e-2s.fino,.bandeira svg .e-tr.fino,.mini-ban svg .e-tr.fino{stroke-width:2.6}
+
+/* ligação entre casas: suserano e vassalos */
+.ir-casa{font:inherit;color:var(--texto);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:oklch(60% .14 27);text-underline-offset:4px;text-decoration-thickness:1px;transition:color .2s ease,text-decoration-color .2s ease}
+.ir-casa:hover{color:oklch(86% .08 70);text-decoration-color:currentColor}
+.lista-casas{display:flex;flex-wrap:wrap;gap:4px 14px}
+.palco-ficha .ir-casa{min-height:28px}
+
+/* a crônica da casa escolhida */
+.cronica{position:relative;max-width:1240px;margin:clamp(48px,6vw,88px) auto 0;text-align:center}
+.cronica h3{font-size:clamp(1.9rem,2.8vw,2.6rem);line-height:1.05;margin:0 0 clamp(26px,3vw,40px)}
+.cr-linha{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 clamp(18px,2vw,32px);text-align:left;position:relative}
+.cr-linha::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:linear-gradient(90deg,transparent,oklch(55% .02 70) 8%,oklch(55% .02 70) 92%,transparent)}
+.cr-linha li{position:relative;padding-top:34px}
+.cr-linha li::before{content:"";position:absolute;left:0;top:5px;width:9px;height:9px;background:#0b0a09;border:1.5px solid oklch(80% .04 70);transform:rotate(45deg)}
+.cr-linha .cr-origem::before{background:oklch(80% .04 70)}
+.cr-linha .cr-fim::before{background:var(--vermelho);border-color:var(--vermelho)}
+.cr-quando{font:italic 500 19px/1.15 var(--d);color:oklch(86% .07 70);margin:0 0 8px}
+.cr-linha p:last-child{margin:0;font-size:15px;line-height:1.55;color:oklch(86% .01 80);text-wrap:pretty}
+.cr-fim .cr-quando{color:oklch(72% .15 27)}
+.cronica.troca{animation:troca .5s var(--ease-chega)}
+@media (max-width:980px){
+  .cronica{order:5;padding:0 var(--pad);margin-top:44px;width:100%}
+  .cr-linha{grid-template-columns:1fr;gap:22px;max-width:520px;margin:0 auto}
+  .cr-linha::before{left:4px;right:auto;top:8px;bottom:8px;width:1px;height:auto;background:oklch(45% .02 70)}
+  .cr-linha li{padding:0 0 0 30px}
+  .cr-linha li::before{top:6px}
+}
+@media (prefers-reduced-motion:reduce){.cronica.troca{animation:none}}
