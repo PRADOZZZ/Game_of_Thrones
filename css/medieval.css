@@ -1,0 +1,145 @@
+/* acabamento medieval: ferro forjado, cera vermelha e pano */
+:root{
+  --ferro-a:#2d2a26;--ferro-b:#151311;--ferro-borda:#4f483f;--ferro-luz:#8c8274;--aco:#d8d1c5;
+  --cera-a:oklch(47% .17 27);--cera-b:oklch(33% .13 27);--cera-borda:oklch(58% .16 32);
+  --martelado:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .92 0 0 0 0 .82 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");
+  --filete:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 12'%3E%3Cdefs%3E%3ClinearGradient id='a'%3E%3Cstop offset='0' stop-color='%238c8274' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%238c8274'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='1' x2='0'%3E%3Cstop offset='0' stop-color='%238c8274' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%238c8274'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 6h76' stroke='url(%23a)'/%3E%3Cpath d='M104 6h76' stroke='url(%23b)'/%3E%3Cpath d='M78 6l3-3 3 3-3 3zM96 6l3-3 3 3-3 3z' fill='%238c8274'/%3E%3Cpath d='M90 .8 95.2 6 90 11.2 84.8 6z' fill='%23962a20' stroke='%23c9a27a' stroke-width='.8'/%3E%3C/svg%3E");
+}
+html{scrollbar-color:var(--ferro-borda) #000}
+body{font-size:18.5px;line-height:1.55}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* placas de ferro: cantos chanfrados, martelado, luz no topo */
+.relevo-btn,.map-zoom button,.chips button,.temp,.q-op,.etapas-nav button{
+  font:600 13px/1.1 var(--c)!important;letter-spacing:.09em;color:var(--aco);
+  background:var(--martelado),linear-gradient(180deg,var(--ferro-a),var(--ferro-b) 70%);
+  border:1px solid var(--ferro-borda)!important;
+  box-shadow:inset 0 1px 0 rgba(255,236,210,.13),inset 0 -2px 0 rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.55);
+  transition:border-color .2s ease,color .2s ease,background-color .2s ease}
+.relevo-btn:hover,.map-zoom button:hover,.chips button:hover,.temp:hover,.q-op:hover:not(:disabled),.etapas-nav button:hover:not(:disabled){border-color:var(--ferro-luz)!important;color:#fff}
+.q-op{font:500 18px/1.3 var(--s)!important;letter-spacing:0}
+@supports (corner-shape:bevel){
+  .relevo-btn,.map-zoom button,.chips button,.temp,.q-op,.etapas-nav button,.btn{corner-shape:bevel;border-radius:7px!important}
+  .q-op{border-radius:10px!important}
+}
+
+/* escolhido: pano vermelho com cera */
+.chips button[aria-pressed="true"],.temp[aria-current],.relevo-btn[aria-pressed="true"]{
+  color:#fff;background:var(--martelado),linear-gradient(180deg,var(--cera-a),var(--cera-b));border-color:var(--cera-borda)!important}
+.chips button small{font:600 10px/1 var(--c);opacity:.7}
+.temp span{font:italic 400 14px/1 var(--s);letter-spacing:0;color:var(--ferro-luz)}
+.temp[aria-current] span{color:oklch(86% .05 40)}
+.q-op.certa{background:var(--martelado),linear-gradient(180deg,oklch(34% .06 140),oklch(22% .04 140));border-color:oklch(58% .09 140)!important;color:#fff}
+.q-op.errada{background:var(--martelado),linear-gradient(180deg,var(--cera-a),var(--cera-b));border-color:var(--cera-borda)!important;color:#fff}
+
+/* o botão vermelho: estandarte de pano com bainha e dois cravos */
+.btn{display:inline-flex;align-items:center;gap:14px;font:600 15px/1 var(--c);letter-spacing:.16em;padding:18px 34px;
+  background:var(--martelado),url(../img/tecido.webp) 0 0/300px auto,linear-gradient(180deg,oklch(52% .19 27),oklch(40% .16 27));
+  background-blend-mode:normal,multiply,normal;
+  border:1px solid oklch(30% .12 27);
+  outline:1px solid oklch(82% .08 60 / .4);outline-offset:-5px;box-shadow:inset 0 1px 0 rgba(255,220,200,.25),0 10px 26px rgba(0,0,0,.55)}
+.btn:focus-visible{outline:2px solid var(--texto);outline-offset:3px}
+.btn::before,.btn::after{content:"";width:6px;height:6px;flex:none;transform:rotate(45deg);background:oklch(86% .06 70 / .85);box-shadow:0 0 0 1px oklch(30% .12 27 / .6)}
+.btn:hover{background-color:transparent;filter:brightness(1.1)}
+.btn:active{transform:translateY(1px)}
+
+/* topo */
+.marca{font:600 22px/1 var(--c);letter-spacing:.24em}
+.nav nav a{font:600 12.5px/1 var(--c);letter-spacing:.14em}
+.nav.solida{box-shadow:0 1px 0 #24211e,0 2px 0 #000}
+
+/* símbolo do menu: três espadas, que se cruzam ao abrir */
+.menu-btn{min-width:48px;min-height:48px}
+.espadas{display:block;width:40px;height:30px;overflow:visible;fill:var(--aco);filter:drop-shadow(0 1px 1px rgba(0,0,0,.8))}
+.espadas .cabo{fill:var(--ferro-luz)}
+.espadas .fio{fill:none;stroke:#7d7468;stroke-width:.6}
+.espadas g{transform-box:view-box;transform-origin:19px 14px;transition:transform .32s var(--ease-troca),opacity .2s ease}
+.menu-btn:hover .espadas{fill:#fff}
+.menu-btn[aria-expanded="true"] .e1{transform:translateY(9.5px) rotate(36deg)}
+.menu-btn[aria-expanded="true"] .e3{transform:translateY(-9.5px) rotate(-36deg)}
+.menu-btn[aria-expanded="true"] .e2{opacity:0;transform:translateX(6px)}
+
+@media (max-width:900px){
+  .menu-btn{display:grid;place-items:center;padding:10px 0 10px 12px}
+  .nav.aberto nav{background:var(--martelado),linear-gradient(180deg,#151311,#0a0908);border-color:var(--ferro-borda)}
+  .nav.aberto nav:not(.redes) a{font:600 15px/1.2 var(--c);letter-spacing:.14em;display:flex;align-items:center;gap:14px;padding:14px 0;border-color:#26231f}
+  .nav.aberto nav:not(.redes) a::before{content:"";width:6px;height:6px;flex:none;transform:rotate(45deg);border:1px solid var(--ferro-luz);transition:background-color .2s ease,border-color .2s ease}
+  .nav.aberto nav:not(.redes) a:hover::before,.nav.aberto nav:not(.redes) a:focus-visible::before{background:var(--vermelho);border-color:var(--cera-borda)}
+  .nav.aberto .redes{border-color:#26231f;padding-bottom:20px;
+    background:radial-gradient(circle at 9px calc(100% - 9px),#9b9081 0 1.6px,#2b2723 2.2px,transparent 3.2px),
+      radial-gradient(circle at calc(100% - 9px) calc(100% - 9px),#9b9081 0 1.6px,#2b2723 2.2px,transparent 3.2px),
+      var(--martelado),linear-gradient(180deg,#0f0e0c,#0a0908)}
+  .nav.aberto .redes{gap:14px!important;flex-wrap:wrap}
+  .nav.aberto .redes a{font:italic 400 15px/1 var(--s);color:var(--suave)}
+  .nav.aberto .redes a:hover{color:#fff}
+}
+@media (prefers-reduced-motion:reduce){.espadas g{transition:opacity .2s ease}}
+
+/* títulos de seção: um filete forjado com o losango de cera */
+.abre-txt h2::after,.tr-topo h2::after,.mapas-topo h2::after{content:"";display:block;width:170px;height:12px;margin:18px auto 0;background:var(--filete) center/contain no-repeat}
+.mapas-topo h2::after{margin-top:12px}
+.rodape{border-top:0;position:relative;padding-top:44px}
+.rodape::before{content:"";position:absolute;top:10px;left:50%;width:220px;height:12px;margin-left:-110px;background:var(--filete) center/contain no-repeat}
+.rodape p:first-child{font:600 13px/1 var(--c);letter-spacing:.2em;color:var(--texto)}
+.rodape{font-size:15px}
+
+/* abas: barra de ferro e losango que acende */
+.tabs button{font:600 14px/1.2 var(--c)!important;letter-spacing:.1em}
+.tabs button::after{height:3px;bottom:-2px;background:linear-gradient(90deg,transparent,var(--ferro-luz) 18%,var(--aco) 50%,var(--ferro-luz) 82%,transparent)}
+.tabs button::before{content:"";position:absolute;left:50%;bottom:-5px;width:8px;height:8px;margin-left:-4px;z-index:1;background:var(--vermelho);border:1px solid #c9a27a;transform:rotate(45deg) scale(0);transition:transform .3s var(--ease-chega) .1s}
+.tabs button[aria-selected="true"]::before{transform:rotate(45deg) scale(1)}
+@media (max-width:640px){.mapas-topo .tabs button{font-size:12px!important;letter-spacing:.06em;margin-right:0}}
+
+/* rótulos pequenos */
+.mono,#j-title{font:600 12px/1 var(--c);letter-spacing:.16em;text-transform:none;color:var(--ferro-luz)}
+.filtro button{font:600 12.5px/1 var(--c);letter-spacing:.12em}
+.era-n{font:600 clamp(1rem,1.4vw,1.25rem)/1 var(--c);letter-spacing:.2em}
+.q-cont{font:600 12px/1 var(--c);letter-spacing:.14em}
+.q-ano{font:italic 400 16px/1 var(--s)}
+.ano-e{font:600 12px/1 var(--c);letter-spacing:.14em}
+.palco-ficha dt{font:600 12px/1.9 var(--c);letter-spacing:.12em}
+.palco-ficha dl{font-size:16px}
+
+/* "Saiba mais": losango que se enche quando abre */
+summary{font:600 12.5px/1 var(--c);letter-spacing:.14em;text-decoration:none;display:inline-flex;align-items:center;gap:10px;color:var(--aco)}
+summary::before{content:"";width:6px;height:6px;transform:rotate(45deg);border:1px solid var(--ferro-luz);transition:background-color .2s ease,transform .25s var(--ease-chega)}
+summary:hover{color:#fff}
+details[open] summary::before{background:var(--vermelho);border-color:var(--cera-borda);transform:rotate(135deg)}
+
+/* linha do tempo: barra de ferro com cravos */
+.linha::before{width:3px;margin-left:-1px;background:linear-gradient(90deg,#141210,#4d473f 50%,#141210);mask:linear-gradient(180deg,#000 92%,transparent)}
+.ev::after{width:11px;height:11px;left:calc(50% - 5.5px);background:#1c1a17;border:1px solid var(--ferro-luz);box-shadow:0 0 0 3px #000}
+.ev.visto::after{background:var(--vermelho);border-color:var(--cera-borda)}
+@supports (animation-timeline:view()){
+  @keyframes acende{from{background:#1c1a17;border-color:var(--ferro-luz)}to{background:var(--vermelho);border-color:var(--cera-borda)}}
+}
+@media (max-width:760px){
+  .linha::before{left:calc(var(--pad) + 3px)}
+  .ev::after,.ev:first-child::after{left:-1.5px}
+}
+
+/* mapa: moldura de ferro com quatro cravos */
+.map-frame,#oath-frame{border:1px solid var(--ferro-borda);outline:1px solid #1f1c19;outline-offset:4px}
+.map-frame::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,236,210,.06),inset 0 0 50px rgba(0,0,0,.55);
+  background:radial-gradient(circle at 10px 10px,#9b9081 0 1.8px,#26221e 2.4px,transparent 3.4px),radial-gradient(circle at calc(100% - 10px) 10px,#9b9081 0 1.8px,#26221e 2.4px,transparent 3.4px),
+  radial-gradient(circle at 10px calc(100% - 10px),#9b9081 0 1.8px,#26221e 2.4px,transparent 3.4px),radial-gradient(circle at calc(100% - 10px) calc(100% - 10px),#9b9081 0 1.8px,#26221e 2.4px,transparent 3.4px)}
+.map-zoom{background:none;border:0;gap:4px}
+.map-zoom button+button{border-top:1px solid var(--ferro-borda)}
+.map-zoom button{width:42px;height:42px;font:600 20px/1 var(--c)!important;display:grid;place-items:center}
+.map-zoom svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:square}
+.relevo-btn{padding:13px 16px}
+.etapas-nav button{padding:12px 14px}
+.journeys button{font:500 18px/1.25 var(--d)!important}
+
+/* trailers: a tela com moldura de ferro, o play é um selo de cera */
+.tela{outline:1px solid var(--ferro-borda);outline-offset:5px}
+.tela::after{background:radial-gradient(circle at 12px 12px,#9b9081 0 1.8px,#26221e 2.4px,transparent 3.4px),radial-gradient(circle at calc(100% - 12px) 12px,#9b9081 0 1.8px,#26221e 2.4px,transparent 3.4px),
+  radial-gradient(circle at 12px calc(100% - 12px),#9b9081 0 1.8px,#26221e 2.4px,transparent 3.4px),radial-gradient(circle at calc(100% - 12px) calc(100% - 12px),#9b9081 0 1.8px,#26221e 2.4px,transparent 3.4px),
+  radial-gradient(ellipse 60% 55% at 50% 50%,transparent 30%,rgba(0,0,0,.55))}
+.tela-play span{width:86px;height:86px;margin:-43px 0 0 -43px;border-radius:52% 48% 50% 46% / 47% 53% 45% 55%;
+  background:radial-gradient(circle at 38% 32%,oklch(58% .19 28),oklch(42% .17 27) 55%,oklch(30% .12 27));
+  box-shadow:inset 0 -3px 6px rgba(0,0,0,.45),inset 0 2px 3px rgba(255,200,180,.25),0 8px 18px rgba(0,0,0,.6)}
+.tela-play span::before{content:"";position:absolute;inset:11px;border-radius:50%;box-shadow:inset 0 0 0 1.5px oklch(30% .12 27 / .7),0 0 0 1px oklch(70% .12 35 / .3)}
+.tela-play span::after{left:34px;top:28px;border-left:22px solid oklch(90% .04 70);border-top:15px solid transparent;border-bottom:15px solid transparent;filter:drop-shadow(0 1px 0 rgba(0,0,0,.4))}
+.tela-play:hover span{background:radial-gradient(circle at 38% 32%,oklch(62% .19 28),oklch(46% .17 27) 55%,oklch(32% .12 27))}
+.obra-ano{font:italic 400 17px/1 var(--s)}

@@ -1,7 +1,7 @@
 :root{
   --preto:#000;--carvao:oklch(15% .006 60);--linha:oklch(30% .008 60);
   --texto:oklch(93% .01 80);--suave:oklch(74% .012 80);--vermelho:oklch(50% .19 27);--vermelho-2:oklch(44% .18 27);
-  --d:'Cormorant Garamond',Georgia,serif;--s:'IBM Plex Sans',system-ui,sans-serif;
+  --d:'Cormorant Garamond',Georgia,serif;--s:'EB Garamond',Garamond,Georgia,serif;--c:'Cinzel','Trajan Pro',Georgia,serif;
   --ease-chega:cubic-bezier(.16,.84,.3,1);--ease-troca:cubic-bezier(.65,0,.35,1);
   --pad:clamp(20px,6vw,96px);
 }

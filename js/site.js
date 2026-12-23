@@ -6,7 +6,7 @@
 
   var mb=document.getElementById('menu-btn');
   function menu(abre){
-    nav.classList.toggle('aberto',abre);mb.setAttribute('aria-expanded',String(abre));mb.textContent=abre?'Fechar':'Menu';
+    nav.classList.toggle('aberto',abre);mb.setAttribute('aria-expanded',String(abre));mb.querySelector('.vh').textContent=abre?'Fechar menu':'Menu';
     if(abre){var ms=document.getElementById('menu-secoes');nav.style.setProperty('--menu-h',ms.offsetHeight+'px');ms.querySelector('a').focus()}
   }
   mb.addEventListener('click',function(){menu(!nav.classList.contains('aberto'))});
