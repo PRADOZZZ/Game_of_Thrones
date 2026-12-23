@@ -211,6 +211,10 @@
         window.GOT_JORNADA = on ? { pts: routePts[k], stops: paradas(k) } : null;
         document.dispatchEvent(new CustomEvent('jornada', { detail: window.GOT_JORNADA }));
         if (!on) return;
+        var fr = frame.getBoundingClientRect();
+        if (fr.top < 0 || fr.bottom > innerHeight) { frame.style.scrollMarginTop = '72px'; frame.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' }); }
+        var ps = routePts[k], xs = ps.map(function (q) { return q[0]; }), ys = ps.map(function (q) { return q[1]; });
+        centra((Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2, (Math.min.apply(null, ys) + Math.max.apply(null, ys)) / 2);
         var rt = GOT.routes.filter(function (r) { return r.id === k; })[0];
         var named = rt.stops.filter(function (s) { return typeof s === 'string'; });
         named.forEach(function (id) { byId[id].classList.add('stop'); });
@@ -229,12 +233,13 @@
     var rel = $('#relevo');
     if (rel) {
       var con = navigator.connection || {}, leve = reduce.matches || con.saveData || (navigator.hardwareConcurrency || 4) < 4 ||
-        innerWidth < 760 || (navigator.deviceMemory || 8) < 4, m3 = null;
+        (navigator.deviceMemory || 8) < 3, m3 = null;
       rel.addEventListener('click', function () {
         var on = rel.getAttribute('aria-pressed') !== 'true';
         rel.setAttribute('aria-pressed', String(on));
         rel.textContent = on ? 'Ver o mapa plano' : 'Ver em relevo';
         if (leve) { $('#map-frame').classList.toggle('inclinado', on); return; }
+        $('.map-palco').classList.toggle('em-3d', on);
         if (m3) { m3.liga(on); return; }
         rel.disabled = true;
         import(new URL('js/mapa3d.js', document.baseURI).href).then(function (m) { m3 = m; m.liga(true); })
@@ -245,11 +250,20 @@
 
     // zoom e arrasto (só transform)
     var frame = $('#map-frame'), inner = $('#map-inner'), st = { s: 1, x: 0, y: 0 }, dragged = false;
+    function tam() {
+      var w = frame.clientWidth, h = frame.clientHeight, iw = Math.max(w, h * 1.6);
+      return { w: w, h: h, iw: iw, ih: iw / 1.6 };
+    }
     function clamp() {
-      var w = frame.clientWidth, h = frame.clientHeight;
+      var t = tam();
+      inner.style.width = t.iw + 'px'; inner.style.height = t.ih + 'px';
       st.s = Math.min(4, Math.max(1, st.s));
-      st.x = Math.min(0, Math.max(w - w * st.s, st.x));
-      st.y = Math.min(0, Math.max(h - h * st.s, st.y));
+      st.x = Math.min(0, Math.max(t.w - t.iw * st.s, st.x));
+      st.y = Math.min(0, Math.max(t.h - t.ih * st.s, st.y));
+    }
+    function centra(x, y) {
+      var t = tam();
+      st.x = t.w / 2 - x / 1600 * t.iw * st.s; st.y = t.h / 2 - y / 1000 * t.ih * st.s; apply(true);
     }
     function apply(anim) {
       clamp();
@@ -277,7 +291,7 @@
     }, { passive: false });
     var pts = {}, start = null, pinch = null;
     frame.addEventListener('pointerdown', function (e) {
-      if (e.target.closest('.map-zoom')) return;
+      if (e.target.closest('.map-ctl')) return;
       pts[e.pointerId] = { x: e.clientX, y: e.clientY };
       var ids = Object.keys(pts);
       if (ids.length === 1) { start = { x: e.clientX, y: e.clientY, sx: st.x, sy: st.y }; dragged = false; }
@@ -306,6 +320,8 @@
     }
     frame.addEventListener('pointerup', up); frame.addEventListener('pointercancel', up);
     addEventListener('resize', function () { apply(false); });
+    apply(false);
+    if ('ResizeObserver' in window) new ResizeObserver(function () { apply(false); }).observe(frame);
   })();
 
   /* ---------- Juramentos ---------- */

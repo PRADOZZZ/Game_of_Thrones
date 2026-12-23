@@ -7,7 +7,7 @@ const ALT = .075;
 function carrega(src) {
   return new Promise((ok, erro) => { const im = new Image(); im.onload = () => ok(im); im.onerror = erro; im.src = src; });
 }
-const [imCor, imAlt] = await Promise.all([carrega('img/mapa-mundo.webp'), carrega('img/mapa-relevo.webp')]);
+const [imCor, imAlt] = await Promise.all([carrega('img/mapa-relevo-cor.webp'), carrega('img/mapa-relevo.webp')]);
 
 // altura em qualquer ponto do mapa, lida da mesma imagem que levanta o relevo
 const amostra = document.createElement('canvas');
@@ -34,36 +34,46 @@ const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPrefere
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.3;
-renderer.setClearColor(0x04080b);
+renderer.toneMappingExposure = 1.45;
+renderer.setClearColor(0x0a1724);
 
 const cena = new THREE.Scene();
-cena.fog = new THREE.Fog(0x04080b, 1.8, 3.6);
+cena.fog = new THREE.Fog(0x0a1724, 2.2, 4.2);
 const camera = new THREE.PerspectiveCamera(32, 1, .01, 20);
 
 const cor = new THREE.Texture(imCor); cor.colorSpace = THREE.SRGBColorSpace; cor.anisotropy = 8; cor.needsUpdate = true;
 const alt = new THREE.Texture(imAlt); alt.needsUpdate = true;
 const geo = new THREE.PlaneGeometry(1.6, 1, 480, 300);
 geo.rotateX(-Math.PI / 2);
-const terra = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: cor, displacementMap: alt, displacementScale: ALT, bumpMap: alt, bumpScale: 2, roughness: .95, metalness: 0 }));
+const terra = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: cor, displacementMap: alt, displacementScale: ALT, bumpMap: alt, bumpScale: 3, roughness: .92, metalness: 0 }));
 cena.add(terra);
-const mar = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), new THREE.MeshStandardMaterial({ color: 0x04080b, roughness: .95, metalness: 0 }));
+const mar = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), new THREE.MeshStandardMaterial({ color: 0x0a1724, roughness: .95, metalness: 0 }));
 mar.rotation.x = -Math.PI / 2; mar.position.y = -.0005; cena.add(mar);
 
-cena.add(new THREE.HemisphereLight(0x8996a6, 0x0b0806, .75));
-const fogo = new THREE.DirectionalLight(0xffcf9e, 2.4); fogo.position.set(-1.2, .55, .5); cena.add(fogo);
+cena.add(new THREE.HemisphereLight(0x9aa8b8, 0x0b0806, .55));
+const fogo = new THREE.DirectionalLight(0xffd6ab, 3.6); fogo.position.set(-1.5, .42, .35); cena.add(fogo);
 const frio = new THREE.DirectionalLight(0x9fb3c8, .45); frio.position.set(1, .6, -1); cena.add(frio);
+
+// a Muralha, de gelo, de ponta a ponta do Norte
+{
+  const a = mundo(85.7, 94.4), b = mundo(352.5, 89.3), m = a.clone().add(b).multiplyScalar(.5);
+  const muro = new THREE.Mesh(new THREE.BoxGeometry(a.distanceTo(b), .022, .006), new THREE.MeshStandardMaterial({ color: 0xe9f1f6, roughness: .35, emissive: 0x1a2630 }));
+  muro.position.set(m.x, Math.max(a.y, b.y) + .006, m.z);
+  muro.rotation.y = -Math.atan2(b.z - a.z, b.x - a.x);
+  cena.add(muro);
+}
 
 // nomes dos lugares, presos ao chão
 const nomes = GOT.places.filter(p => p.major).map(p => {
-  const s = document.createElement('span'); s.textContent = p.name; rotulos.appendChild(s);
+  const s = document.createElement('span'); s.innerHTML = '<b></b>'; s.append(p.name); rotulos.appendChild(s);
   return { el: s, v: mundo(p.x, p.y, .006) };
 });
 
 // câmera em órbita, só se move por interação
 const alvo = new THREE.Vector3(0, 0, 0);
 const orb = { r: 1.55, fi: .0001, te: 0 };
-const fim = { r: 1.78, fi: .72, te: 0, x: -.03, z: .02 };
+const largo = () => camera.aspect >= 1;
+const fim = () => largo() ? { r: 1.78, fi: .72, te: 0, x: -.03, z: .02 } : { r: 1.25, fi: .66, te: 0, x: -.52, z: .04 };
 function poe() {
   const s = Math.sin(orb.fi);
   camera.position.set(alvo.x + orb.r * s * Math.sin(orb.te), alvo.y + orb.r * Math.cos(orb.fi), alvo.z + orb.r * s * Math.cos(orb.te));
@@ -109,11 +119,19 @@ function leva(para, ms = 1600) {
 
 // arrastar gira, roda aproxima
 let arr = null;
-canvas.addEventListener('pointerdown', e => { arr = { x: e.clientX, y: e.clientY, te: orb.te, fi: orb.fi }; canvas.setPointerCapture(e.pointerId); cancelAnimationFrame(anim); });
+canvas.addEventListener('pointerdown', e => { arr = { x: e.clientX, y: e.clientY, te: orb.te, fi: orb.fi, ax: alvo.x, az: alvo.z, toque: e.pointerType === 'touch' }; canvas.setPointerCapture(e.pointerId); cancelAnimationFrame(anim); });
 canvas.addEventListener('pointermove', e => {
   if (!arr) return;
-  orb.te = Math.max(-.7, Math.min(.7, arr.te - (e.clientX - arr.x) * .005));
-  orb.fi = Math.max(.35, Math.min(1.15, arr.fi - (e.clientY - arr.y) * .004));
+  const dx = e.clientX - arr.x, dy = e.clientY - arr.y;
+  if (arr.toque) {
+    // no celular, o dedo arrasta o mapa
+    const k = orb.r * 1.1 / canvas.clientHeight;
+    alvo.x = Math.max(-.8, Math.min(.8, arr.ax - dx * k));
+    alvo.z = Math.max(-.5, Math.min(.5, arr.az - dy * k * 1.4));
+  } else {
+    orb.te = Math.max(-.7, Math.min(.7, arr.te - dx * .005));
+    orb.fi = Math.max(.35, Math.min(1.15, arr.fi - dy * .004));
+  }
   desenha();
 });
 canvas.addEventListener('pointerup', () => { arr = null; });
@@ -140,7 +158,7 @@ function jornada(d) {
   const xs = d.pts.map(p => p[0] / 1000 - .8), zs = d.pts.map(p => p[1] / 1000 - .5);
   const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cz = (Math.min(...zs) + Math.max(...zs)) / 2;
   const tam = Math.max(Math.max(...xs) - Math.min(...xs), (Math.max(...zs) - Math.min(...zs)) * 1.5);
-  if (ligado) leva({ r: Math.max(.6, Math.min(1.45, tam * 1.5 + .35)), fi: .82, te: orb.te, x: cx, z: cz + .05 }, 1700);
+  if (ligado) leva({ r: Math.max(.85, Math.min(2.2, (tam * 1.5 + .35) / Math.min(1, camera.aspect))), fi: .82, te: orb.te, x: cx, z: cz + .05 }, 1700);
 }
 document.addEventListener('jornada', e => jornada(e.detail));
 
@@ -151,8 +169,9 @@ new ResizeObserver(mede).observe(frame);
 export function liga(on) {
   ligado = on;
   frame.classList.toggle('em-3d', on);
+  frame.parentNode.classList.toggle('em-3d', on);
   if (!on) return;
   mede();
   orb.r = 1.55; orb.fi = .0001; orb.te = 0; alvo.set(0, 0, 0);
-  if (window.GOT_JORNADA) jornada(window.GOT_JORNADA); else leva(fim, 2000);
+  if (window.GOT_JORNADA) jornada(window.GOT_JORNADA); else leva(fim(), 2000);
 }

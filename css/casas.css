@@ -115,7 +115,7 @@
 .map-tilt{position:absolute;inset:0;transform-origin:50% 62%;transition:transform .9s var(--ease-chega)}
 .map-frame.inclinado{perspective:1300px}
 .map-frame.inclinado .map-tilt{transform:rotateX(38deg) scale(.92) translateY(-3%)}
-.relevo-btn{position:absolute;z-index:4;top:14px;left:14px;font:500 16px/1 var(--d);color:var(--texto);background:rgba(0,0,0,.78);border:1px solid var(--linha);padding:11px 14px;cursor:pointer;transition:border-color .2s ease,background-color .2s ease}
+.relevo-btn{font:500 16px/1 var(--d);color:var(--texto);background:rgba(0,0,0,.78);border:1px solid var(--linha);padding:11px 14px;cursor:pointer;transition:border-color .2s ease,background-color .2s ease}
 .relevo-btn:hover{border-color:var(--suave)}
 .relevo-btn[aria-pressed="true"]{border-color:var(--vermelho)}
 .relevo-btn:disabled{opacity:.6;cursor:progress}
@@ -123,7 +123,22 @@
 .mapa-3d{z-index:2;cursor:grab;touch-action:none}
 .mapa-3d:active{cursor:grabbing}
 .mapa-3d-nomes{z-index:3;pointer-events:none;overflow:hidden}
-.mapa-3d-nomes span{position:absolute;left:0;top:0;translate:-50% -140%;white-space:nowrap;font:italic 500 14px/1 var(--d);color:#f2ece2;text-shadow:0 0 3px #000,0 0 8px #000}
+.mapa-3d-nomes span{position:absolute;left:0;top:0;translate:-50% calc(-100% - 9px);white-space:nowrap;font:italic 500 14px/1 var(--d);color:#f2ece2;text-shadow:0 0 3px #000,0 0 8px #000}
 .em-3d .mapa-3d,.em-3d .mapa-3d-nomes{display:block}
 .em-3d .map-tilt,.em-3d .map-zoom{visibility:hidden}
+.map-palco.em-3d .map-zoom{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.map-tilt{transition:none}}
+
+.mapa-3d-nomes b{position:absolute;left:50%;top:calc(100% + 9px);width:7px;height:7px;margin:-3.5px 0 0 -3.5px;background:#0d0c0b;border:1.5px solid #efe7da;transform:rotate(45deg)}
+.map-palco{position:relative;min-width:0}
+.map-ctl{position:absolute;z-index:4;inset:14px 14px auto 14px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.map-ctl>*{pointer-events:auto}
+.map-ctl .map-zoom{position:static}
+@media (max-width:760px){
+  #painel-mundo .map-frame{aspect-ratio:auto;height:min(68svh,600px);max-height:none}
+  .map-ctl{position:static;margin-top:10px;align-items:center}
+  .map-ctl .map-zoom{flex-direction:row}
+  .map-ctl .map-zoom button+button{border-top:0;border-left:1px solid var(--linha)}
+  .map-ctl .map-zoom button{width:46px;height:44px}
+  .relevo-btn{padding:13px 16px}
+}

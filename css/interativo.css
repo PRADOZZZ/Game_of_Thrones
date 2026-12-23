@@ -11,7 +11,7 @@ button{font:inherit;color:inherit}
 .map-ui{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:stretch}
 .map-frame{position:relative;background:#163a6a;overflow:hidden;aspect-ratio:16/10;touch-action:none;cursor:grab}
 .map-frame.drag{cursor:grabbing}
-.map-inner{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+.map-inner{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0;will-change:transform}
 .map-svg{width:100%;height:100%}
 .map-svg .sea-line{fill:none;stroke:var(--border)}
 .map-svg .land{fill:var(--bg);stroke:var(--fg);stroke-opacity:.6;stroke-width:1.2;stroke-linejoin:round}
@@ -95,9 +95,9 @@ button{font:inherit;color:inherit}
 .oath-list li.on strong{color:var(--accent-texto)}
 @media (max-width:1100px){.map-ui{grid-template-columns:1fr}}
 @media (max-width:560px){.j-list{grid-template-columns:1fr}.tabs button{font-size:20px;margin-right:18px}}
-@media (max-width:640px){.pin span{font-size:9px;left:18px}#map-svg .region{font-size:50px}#map-svg .sea{font-size:26px}}
+@media (max-width:640px){.pin span{font-size:12px;left:18px}#map-svg .region{font-size:50px}#map-svg .sea{font-size:26px}}
 @media (max-width:1100px){#painel-westeros .map-ui{grid-template-columns:1fr}#oath-frame{max-width:520px;width:100%}}
-@media (max-width:640px){.map-inner:not(.zoomed) .pin:not(.on):not(.stop) span{opacity:0}}
+@media (max-width:640px){.map-inner:not(.zoomed) .pin:not(.major):not(.on):not(.stop) span{opacity:0}}
 #map-svg .region,#map-svg .sea{text-anchor:middle}
 #map-svg .region.big{text-anchor:start}
 .regiao{font-family:var(--font-display);font-style:italic;font-size:18px;color:var(--muted);margin-top:-4px}

@@ -97,17 +97,21 @@
   </div>
   <div role="tabpanel" id="painel-mundo" aria-labelledby="tab-mundo">
         <div class="map-ui">
+      <div class="map-palco">
       <div class="map-frame" id="map-frame">
         <div class="map-tilt"><div class="map-inner" id="map-inner">
           <svg class="map-svg" id="map-svg" viewBox="0 0 1600 1000" role="img" aria-label="Mapa ilustrado do mundo conhecido: Westeros, Essos e o norte de Sothoryos"></svg>
           <div class="map-pins" id="map-pins"></div>
         </div></div>
+      </div>
+      <div class="map-ctl">
         <button type="button" class="relevo-btn" id="relevo" aria-pressed="false">Ver em relevo</button>
         <div class="map-zoom">
           <button type="button" data-zoom="1" aria-label="Aproximar">+</button>
           <button type="button" data-zoom="-1" aria-label="Afastar">−</button>
           <button type="button" data-zoom="0" aria-label="Ver o mapa inteiro">⤢</button>
         </div>
+      </div>
       </div>
       <aside class="map-side" aria-live="polite">
         <div class="journeys" role="group" aria-labelledby="j-title">
