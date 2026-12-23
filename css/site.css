@@ -25,7 +25,7 @@ p{margin:0;text-wrap:pretty}
 .nav.solida{background:#000;box-shadow:0 1px 0 var(--linha);padding-block:14px}
 .marca{font:500 24px/1 var(--d);letter-spacing:.16em;text-decoration:none}
 .nav nav{display:flex;gap:26px}
-.nav nav a{font-size:14px;color:var(--suave);text-decoration:none;transition:color .2s ease}
+.nav nav a{font-size:14px;padding-block:4px;color:var(--suave);text-decoration:none;transition:color .2s ease}
 .nav nav a:hover{color:#fff}
 .redes{margin-left:auto}
 
@@ -135,8 +135,18 @@ details p{margin-top:8px;color:var(--suave)}
 .js .revela{opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease-chega),transform .8s var(--ease-chega)}
 .js .revela.visto{opacity:1;transform:none}
 
+.menu-btn{display:none}
 @media (max-width:900px){
-  .nav nav:not(.redes){display:none}
+  .menu-btn{display:block;margin-left:auto;background:none;border:0;color:var(--texto);font:500 19px/1 var(--d);letter-spacing:.14em;padding:12px 0 12px 16px;cursor:pointer}
+  .nav nav{display:none}
+  .nav.aberto{background:#000;inset:0;flex-wrap:wrap;align-content:flex-start;height:100svh;padding-block:22px}
+  .nav.aberto nav{display:flex;flex-direction:column;width:100%}
+  .nav.aberto nav:not(.redes){gap:2px;margin-top:12vh}
+  .nav.aberto nav:not(.redes) a{font:500 clamp(2.4rem,11vw,3.4rem)/1.15 var(--d);color:var(--texto);padding:6px 0;border-bottom:1px solid var(--linha);animation:aparece-menu .5s var(--ease-chega) both}
+  .nav.aberto nav:not(.redes) a:nth-child(2){animation-delay:.04s}.nav.aberto nav:not(.redes) a:nth-child(3){animation-delay:.08s}.nav.aberto nav:not(.redes) a:nth-child(4){animation-delay:.12s}.nav.aberto nav:not(.redes) a:nth-child(5){animation-delay:.16s}
+  .nav.aberto .redes{flex-direction:row;margin:auto 0 0;gap:22px!important;position:absolute;left:var(--pad);bottom:max(28px,env(safe-area-inset-bottom))}
+  .nav.aberto .redes a{font-size:15px;padding:10px 0}
+  @keyframes aparece-menu{from{opacity:0;transform:translateY(10px)}}
   .lista-tr{grid-template-columns:1fr}
   .abre{min-height:clamp(360px,64svh,560px)}
 }
@@ -148,12 +158,13 @@ details p{margin-top:8px;color:var(--suave)}
   .ev:nth-child(odd) details{text-align:left}
 }
 @media (max-width:560px){
-  .nav{gap:16px}.redes{gap:16px!important}.nav nav a{font-size:13px}
+  .nav{gap:16px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .capa-foto img{animation:none;transform:none}
   .capa h1,.capa p,.capa .btn{animation-name:aparece}
   .js .revela{transform:none}
+  .nav.aberto nav:not(.redes) a{animation:none}
   @keyframes aparece{from{opacity:0}}
 }

@@ -10,6 +10,8 @@
 <meta property="og:image" content="og.jpg">
 <link rel="preload" as="image" href="img/capa-fogo.webp" media="(min-width: 761px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/capa-fogo-m.webp" media="(max-width: 760px)" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="fonts/CormorantGaramond-500.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/IBMPlexSans-400.woff2" crossorigin>
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/interativo.css">
@@ -19,7 +21,8 @@
 <body>
 <header class="nav" id="nav">
   <a class="marca" href="#home">GOT</a>
-  <nav aria-label="Seções">
+  <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu-secoes">Menu</button>
+  <nav aria-label="Seções" id="menu-secoes">
     <a href="#historia">História</a><a href="#casas">Casas</a><a href="#mapas">Mapa</a><a href="#trailers">Trailers</a><a href="#quiz">Quiz</a>
   </nav>
   <nav class="redes" aria-label="Redes">
@@ -42,7 +45,7 @@
 
 <section class="historia" id="historia">
   <div class="abre">
-    <img class="abre-foto" src="img/gelo.webp" alt="Geleira e montanhas cobertas de neve sob um céu fechado" loading="lazy" width="2200" height="1173">
+    <img class="abre-foto" src="img/gelo.webp" srcset="img/gelo-1400.webp 1400w, img/gelo.webp 2200w" sizes="(max-width: 760px) 190vw, 100vw" alt="Geleira e montanhas cobertas de neve sob um céu fechado" loading="lazy" width="2200" height="1173">
     <div class="abre-txt">
       <h2>Linha do Tempo de Westeros</h2>
       <p class="intro">Doze mil anos, da chegada dos Primeiros Homens ao fim da série. As datas contam a partir da coroação de Aegon.</p>
@@ -70,7 +73,7 @@
 
 <section class="casas" id="casas">
   <div class="casas-cena">
-    <img class="cena-foto" src="img/salao.webp" alt="" loading="lazy" width="2200" height="1701">
+    <img class="cena-foto" src="img/salao.webp" srcset="img/salao-1400.webp 1400w, img/salao.webp 2200w" sizes="(max-width: 760px) 190vw, 100vw" alt="" loading="lazy" width="2200" height="1701">
     <div class="abre-txt">
       <h2>As Grandes Casas</h2>
       <p class="intro">Escolha um estandarte. São 30 casas dos livros e da série, das nove grandes às famílias que juraram lealdade a elas.</p>
