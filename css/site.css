@@ -139,13 +139,13 @@ details p{margin-top:8px;color:var(--suave)}
 @media (max-width:900px){
   .menu-btn{display:block;margin-left:auto;background:none;border:0;color:var(--texto);font:500 19px/1 var(--d);letter-spacing:.14em;padding:12px 0 12px 16px;cursor:pointer}
   .nav nav{display:none}
-  .nav.aberto{background:#000;inset:0;flex-wrap:wrap;align-content:flex-start;height:100svh;padding-block:22px}
-  .nav.aberto nav{display:flex;flex-direction:column;width:100%}
-  .nav.aberto nav:not(.redes){gap:2px;margin-top:12vh}
-  .nav.aberto nav:not(.redes) a{font:500 clamp(2.4rem,11vw,3.4rem)/1.15 var(--d);color:var(--texto);padding:6px 0;border-bottom:1px solid var(--linha);animation:aparece-menu .5s var(--ease-chega) both}
-  .nav.aberto nav:not(.redes) a:nth-child(2){animation-delay:.04s}.nav.aberto nav:not(.redes) a:nth-child(3){animation-delay:.08s}.nav.aberto nav:not(.redes) a:nth-child(4){animation-delay:.12s}.nav.aberto nav:not(.redes) a:nth-child(5){animation-delay:.16s}
-  .nav.aberto .redes{flex-direction:row;margin:auto 0 0;gap:22px!important;position:absolute;left:var(--pad);bottom:max(28px,env(safe-area-inset-bottom))}
-  .nav.aberto .redes a{font-size:15px;padding:10px 0}
+  .nav.aberto{background:#000;box-shadow:0 1px 0 var(--linha)}
+  .nav.aberto nav{display:flex;flex-direction:column;position:absolute;right:var(--pad);width:min(260px,calc(100vw - 2 * var(--pad)));background:#000;border:1px solid var(--linha);border-top:0;padding:0 22px;animation:aparece-menu .35s var(--ease-chega) both}
+  .nav.aberto nav:not(.redes){top:100%;gap:0;padding-top:10px}
+  .nav.aberto nav:not(.redes) a{font:500 23px/1.2 var(--d);color:var(--texto);padding:9px 0;border-bottom:1px solid var(--linha)}
+  .nav.aberto nav:not(.redes) a:last-child{border-bottom:0}
+  .nav.aberto .redes{top:calc(100% + var(--menu-h,262px));flex-direction:row;gap:18px!important;padding-block:12px 16px;border-top:1px solid var(--linha)}
+  .nav.aberto .redes a{font-size:14px;padding:6px 0}
   @keyframes aparece-menu{from{opacity:0;transform:translateY(10px)}}
   .lista-tr{grid-template-columns:1fr}
   .abre{min-height:clamp(360px,64svh,560px)}
@@ -165,6 +165,6 @@ details p{margin-top:8px;color:var(--suave)}
   .capa-foto img{animation:none;transform:none}
   .capa h1,.capa p,.capa .btn{animation-name:aparece}
   .js .revela{transform:none}
-  .nav.aberto nav:not(.redes) a{animation:none}
+  .nav.aberto nav{animation:none}
   @keyframes aparece{from{opacity:0}}
 }

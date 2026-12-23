@@ -7,10 +7,11 @@
   var mb=document.getElementById('menu-btn');
   function menu(abre){
     nav.classList.toggle('aberto',abre);mb.setAttribute('aria-expanded',String(abre));mb.textContent=abre?'Fechar':'Menu';
-    if(abre)nav.querySelector('#menu-secoes a').focus();
+    if(abre){var ms=document.getElementById('menu-secoes');nav.style.setProperty('--menu-h',ms.offsetHeight+'px');ms.querySelector('a').focus()}
   }
   mb.addEventListener('click',function(){menu(!nav.classList.contains('aberto'))});
   nav.addEventListener('click',function(e){if(e.target.closest('nav a')&&nav.classList.contains('aberto'))menu(false)});
+  document.addEventListener('click',function(e){if(nav.classList.contains('aberto')&&!nav.contains(e.target))menu(false)});
   addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('aberto')){menu(false);mb.focus()}});
   matchMedia('(min-width:901px)').addEventListener('change',function(m){if(m.matches)menu(false)});
 
