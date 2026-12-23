@@ -43,10 +43,4 @@
   }
   var c=document.getElementById('quiz-comecar');if(c&&Q.length)c.addEventListener('click',pergunta);
 
-  var foto=new URLSearchParams(location.search).get('foto');
-  if(foto==='espadas'||foto==='nevoa'){
-    var pic=document.querySelector('.capa-foto');pic.querySelector('source').srcset='img/capa-'+foto+'-m.webp';
-    var im=pic.querySelector('img');if(foto==='espadas')im.style.objectPosition='50% 8%';im.src='img/capa-'+foto+'.webp';
-    im.alt=foto==='espadas'?'Três espadas gigantes de pedra cravadas numa colina':'Castelo no meio da floresta, coberto por nuvens baixas';
-  }
 })();
