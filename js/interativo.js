@@ -191,41 +191,110 @@
       pinsBox.appendChild(b); byId[p.id] = b; p.el = b;
     });
     var pName = $('#place-name'), pRegion = $('#place-region'), pText = $('#place-text');
+    var etapas = $('#etapas'), eLista = $('#etapas-lista'), eAnt = $('#etapa-ant'), eProx = $('#etapa-prox');
+    var routeById = {}; GOT.routes.forEach(function (r) { routeById[r.id] = r; });
+    var jorn = null, prog = svgEl('path', { class: 'route-prog', d: '' }, svg);
+    function cartao(regiao, nome, texto) {
+      pRegion.textContent = regiao; pName.textContent = nome || ''; pText.textContent = texto || '';
+      pName.hidden = !nome; pText.hidden = !texto;
+    }
     function showPlace(p) {
+      if (jorn) {
+        var i = jorn.named.indexOf(p.id);
+        if (i >= 0) { parada(i); return; }
+        fechaJornada();
+      }
       GOT.places.forEach(function (q) { q.el.classList.toggle('on', q === p); });
-      pRegion.textContent = p.region; pName.textContent = p.name; pText.textContent = p.text;
+      cartao(p.region, p.name, p.text);
     }
     var CASA_DE = { aegon: 'targaryen', ned: 'stark', jon: 'stark', bran: 'stark', arya: 'stark', brienne: 'tarth', theon: 'greyjoy', sam: 'tarly', samwell: 'tarly', tyrion: 'lannister', dany: 'targaryen', daenerys: 'targaryen' };
     $('#j-list').innerHTML = GOT.routes.map(function (rt) { var c = CASA_DE[rt.id]; return '<button type="button" data-route="' + rt.id + '" aria-pressed="false">' + (c ? GOT_EMBLEM(c) : '<i></i>') + '<span>' + esc(rt.label) + '</span></button>'; }).join('');
+    function nomeados(k) { return routeById[k].stops.filter(function (s) { return typeof s === 'string'; }); }
     function paradas(k) {
-      var rt = GOT.routes.filter(function (r) { return r.id === k; })[0];
-      return rt.stops.filter(function (s) { return typeof s === 'string'; }).map(function (id) { return [placeById[id].x, placeById[id].y, placeById[id].name]; });
+      return nomeados(k).map(function (id) { return [placeById[id].x, placeById[id].y, placeById[id].name]; });
+    }
+    // fração do caminho em que cada parada fica
+    function fracoes(k) {
+      var el = routes[k], L = el.getTotalLength(), n = 300, sm = [], de = 0;
+      for (var i = 0; i <= n; i++) { var q = el.getPointAtLength(L * i / n); sm.push([q.x, q.y]); }
+      return nomeados(k).map(function (id) {
+        var p = placeById[id], best = de, bd = 1e9;
+        for (var j = de; j <= n; j++) { var d = Math.hypot(sm[j][0] - p.x, sm[j][1] - p.y); if (d < bd - .01) { bd = d; best = j; } }
+        de = best; return best / n;
+      });
+    }
+    function avisa(nome, d) { if (nome === 'jornada-parada') window.GOT_PARADA = d; if (nome === 'jornada' && !d) window.GOT_PARADA = null; document.dispatchEvent(new CustomEvent(nome, { detail: d })); }
+    function desenhaAte(f, ms) {
+      prog.style.transition = reduce.matches ? 'none' : 'stroke-dashoffset ' + (ms || 1100) + 'ms cubic-bezier(.65,0,.35,1)';
+      prog.style.strokeDashoffset = (jorn.L * (1 - f)).toFixed(1);
+    }
+    function enquadra(pts, sMax) {
+      var t = tam(), xs = pts.map(function (q) { return q[0]; }), ys = pts.map(function (q) { return q[1]; });
+      var bw = (Math.max.apply(null, xs) - Math.min.apply(null, xs) + 160) / 1600 * t.iw, bh = (Math.max.apply(null, ys) - Math.min.apply(null, ys) + 140) / 1000 * t.ih;
+      st.s = Math.max(Math.min(1, t.w / t.iw), Math.min(sMax || 4, t.w / bw, t.h / bh));
+      centra((Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2, (Math.min.apply(null, ys) + Math.max.apply(null, ys)) / 2);
+    }
+    function marcaLista(i) {
+      $$('button', eLista).forEach(function (b, j) {
+        if (j === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+        b.classList.toggle('feita', j < i);
+      });
+    }
+    function visaoGeral(ms) {
+      jorn.i = -1;
+      GOT.places.forEach(function (q) { q.el.classList.remove('on'); });
+      cartao('Jornada · ' + jorn.named.length + ' paradas', jorn.rt.who, jorn.rt.note);
+      marcaLista(-1);
+      eAnt.disabled = true; eProx.textContent = 'Seguir a viagem';
+      desenhaAte(1, ms || 1600);
+      enquadra(routePts[jorn.k], 2);
+      avisa('jornada-parada', { i: -1, f: 1 });
+    }
+    function parada(i) {
+      jorn.i = i;
+      var id = jorn.named[i], p = placeById[id], ult = i === jorn.named.length - 1;
+      GOT.places.forEach(function (q) { q.el.classList.toggle('on', q === p); });
+      cartao('Parada ' + (i + 1) + ' de ' + jorn.named.length + ' · ' + jorn.rt.who, p.name, (jorn.rt.passos || {})[id] || p.text);
+      marcaLista(i);
+      eAnt.disabled = false; eProx.textContent = ult ? 'Ver a viagem inteira' : 'Próxima parada';
+      desenhaAte(jorn.f[i]);
+      st.s = Math.max(st.s, tam().w < 600 ? 1.6 : 1.9);
+      centra(p.x, p.y);
+      avisa('jornada-parada', { i: i, f: jorn.f[i], x: p.x, y: p.y });
+    }
+    eProx.addEventListener('click', function () { if (!jorn) return; if (jorn.i >= jorn.named.length - 1) visaoGeral(); else parada(jorn.i + 1); });
+    eAnt.addEventListener('click', function () { if (!jorn) return; if (jorn.i <= 0) visaoGeral(); else parada(jorn.i - 1); });
+    eLista.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b && jorn) parada(+b.dataset.i); });
+    function fechaJornada() {
+      jorn = null; etapas.hidden = true;
+      jBtns.forEach(function (o) { o.setAttribute('aria-pressed', 'false'); });
+      Object.keys(routes).forEach(function (rk) { routes[rk].classList.remove('on'); });
+      prog.setAttribute('d', '');
+      GOT.places.forEach(function (q) { q.el.classList.remove('stop', 'on'); });
+      cartao('Toque num lugar ou escolha uma jornada');
+      window.GOT_JORNADA = null; avisa('jornada', null);
+    }
+    function abreJornada(k) {
+      jBtns.forEach(function (o) { o.setAttribute('aria-pressed', String(o.dataset.route === k)); });
+      Object.keys(routes).forEach(function (rk) { routes[rk].classList.toggle('on', rk === k); });
+      jorn = { k: k, rt: routeById[k], named: nomeados(k), f: fracoes(k), i: -1, L: routes[k].getTotalLength() };
+      prog.setAttribute('d', routes[k].getAttribute('d'));
+      prog.style.transition = 'none'; prog.style.strokeDasharray = jorn.L.toFixed(1); prog.style.strokeDashoffset = jorn.L.toFixed(1);
+      prog.getBoundingClientRect();
+      GOT.places.forEach(function (q) { q.el.classList.remove('stop', 'on'); });
+      jorn.named.forEach(function (id) { byId[id].classList.add('stop'); });
+      eLista.innerHTML = jorn.named.map(function (id, i) { return '<li><button type="button" data-i="' + i + '">' + esc(placeById[id].name) + '</button></li>'; }).join('');
+      etapas.hidden = false;
+      window.GOT_JORNADA = { pts: routePts[k], stops: paradas(k), f: jorn.f };
+      avisa('jornada', window.GOT_JORNADA);
+      var fr = frame.getBoundingClientRect();
+      if (fr.top < 0 || fr.bottom > innerHeight) { frame.style.scrollMarginTop = '64px'; frame.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' }); }
+      visaoGeral();
     }
     var jBtns = $$('[data-route]');
     jBtns.forEach(function (b) {
       b.addEventListener('click', function () {
-        var k = b.dataset.route, on = b.getAttribute('aria-pressed') !== 'true';
-        jBtns.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b && on)); });
-        Object.keys(routes).forEach(function (rk) { routes[rk].classList.toggle('on', rk === k && on); });
-        GOT.places.forEach(function (q) { q.el.classList.remove('stop', 'on'); });
-        window.GOT_JORNADA = on ? { pts: routePts[k], stops: paradas(k) } : null;
-        document.dispatchEvent(new CustomEvent('jornada', { detail: window.GOT_JORNADA }));
-        if (!on) return;
-        var fr = frame.getBoundingClientRect();
-        if (fr.top < 0 || fr.bottom > innerHeight) { frame.style.scrollMarginTop = '72px'; frame.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' }); }
-        var ps = routePts[k], xs = ps.map(function (q) { return q[0]; }), ys = ps.map(function (q) { return q[1]; });
-        centra((Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2, (Math.min.apply(null, ys) + Math.max.apply(null, ys)) / 2);
-        var rt = GOT.routes.filter(function (r) { return r.id === k; })[0];
-        var named = rt.stops.filter(function (s) { return typeof s === 'string'; });
-        named.forEach(function (id) { byId[id].classList.add('stop'); });
-        pRegion.textContent = 'Jornada';
-        pName.textContent = rt.label;
-        pText.textContent = named.map(function (id) { return placeById[id].name; }).join(' → ') + '. ' + rt.note;
-        if (!reduce.matches && routes[k].animate) {
-          var len = routes[k].getTotalLength();
-          routes[k].style.strokeDasharray = len;
-          routes[k].animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 1600, easing: 'cubic-bezier(.65,0,.35,1)' });
-        }
+        if (b.getAttribute('aria-pressed') === 'true') fechaJornada(); else abreJornada(b.dataset.route);
       });
     });
 
@@ -257,9 +326,10 @@
     function clamp() {
       var t = tam();
       inner.style.width = t.iw + 'px'; inner.style.height = t.ih + 'px';
-      st.s = Math.min(4, Math.max(1, st.s));
-      st.x = Math.min(0, Math.max(t.w - t.iw * st.s, st.x));
-      st.y = Math.min(0, Math.max(t.h - t.ih * st.s, st.y));
+      st.s = Math.min(4, Math.max(Math.min(1, t.w / t.iw), st.s));
+      var W = t.iw * st.s, H = t.ih * st.s;
+      st.x = W <= t.w ? (t.w - W) / 2 : Math.min(0, Math.max(t.w - W, st.x));
+      st.y = H <= t.h ? (t.h - H) / 2 : Math.min(0, Math.max(t.h - H, st.y));
     }
     function centra(x, y) {
       var t = tam();
@@ -271,9 +341,15 @@
       inner.style.transform = 'translate(' + st.x + 'px,' + st.y + 'px) scale(' + st.s + ')';
       inner.style.setProperty('--inv', (1 / st.s).toFixed(3));
       inner.classList.toggle('zoomed', st.s > 1.4);
+      var t = tam();
+      GOT.places.forEach(function (p) {
+        if (p.lw == null) p.lw = p.el.lastChild.offsetWidth;
+        var x = st.x + p.x / 1600 * t.iw * st.s;
+        p.el.classList.toggle('esq', x + 22 + p.lw > t.w - 6);
+      });
     }
     function zoomAt(f, px, py, anim) {
-      var ns = Math.min(4, Math.max(1, st.s * f));
+      var ns = Math.min(4, Math.max(Math.min(1, frame.clientWidth / tam().iw), st.s * f));
       st.x = px - (px - st.x) * (ns / st.s); st.y = py - (py - st.y) * (ns / st.s); st.s = ns; apply(anim);
     }
     $$('[data-zoom]').forEach(function (b) {
@@ -389,7 +465,7 @@
     // enquadra a região da casa escolhida (só transform)
     function frameTo(id, anim) {
       var W = frameEl.clientWidth, Hf = frameEl.clientHeight, f = W / 500, bx = boxes[id];
-      var s = Math.max(1, Math.min(2.2, W / ((bx[2] - bx[0]) * f), Hf / ((bx[3] - bx[1]) * f)));
+      var s = Math.max(1, Math.min(1.8, W / ((bx[2] - bx[0]) * f), Hf / ((bx[3] - bx[1]) * f)));
       var cx = (bx[0] + bx[2]) / 2 * f * s, cy = (bx[1] + bx[3]) / 2 * f * s;
       var tx = Math.min(0, Math.max(W - W * s, W / 2 - cx)), ty = Math.min(0, Math.max(Hf - 2 * W * s, Hf / 2 - cy));
       innerEl.style.transition = anim && !reduce.matches ? '' : 'none';
