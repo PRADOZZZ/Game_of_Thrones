@@ -1,61 +1,6 @@
 /* Conteúdo do site. Datas: a.C. = antes da Conquista de Aegon, d.C. = depois dela. */
 window.GOT = {};
 
-GOT.timeline = [
-  { date: '~12.000 a.C.', title: 'A chegada dos Primeiros Homens', glyph: 'tree',
-    text: 'Vindos de Essos pela antiga ponte de terra, os Primeiros Homens entram em Westeros e entram em guerra com os Filhos da Floresta.',
-    more: 'A guerra durou séculos e só terminou com o Pacto da Ilha das Faces: os homens ficariam com as terras abertas e os Filhos da Floresta, com as matas profundas. Os represeiros de rosto entalhado são desse tempo.' },
-  { date: '~8.000 a.C.', disputa: true, title: 'A Longa Noite', glyph: 'moon',
-    text: 'Um inverno que durou uma geração inteira. Os Outros desceram do extremo norte e quase acabaram com os vivos.',
-    more: 'Na Batalha pela Alvorada, Primeiros Homens e Filhos da Floresta lutaram juntos e empurraram os Outros de volta para o gelo. A Patrulha da Noite nasce dessa vitória, com o juramento de guardar o reino dos homens.' },
-  { date: 'Depois da Longa Noite', title: 'A construção da Muralha', glyph: 'wall',
-    text: 'Bran, o Construtor, ergue a Muralha: cerca de 480 quilômetros de gelo, com mais de 200 metros de altura.',
-    more: 'A lenda diz que gigantes ajudaram a erguer os blocos e que os Filhos da Floresta teceram feitiços no gelo, para que os Outros não pudessem passar. O mesmo Bran teria fundado Winterfell, a sede da Casa Stark.' },
-  { date: '~6.000 a.C.', disputa: true, title: 'A chegada dos Ândalos', glyph: 'star',
-    text: 'Os Ândalos atravessam o Mar Estreito trazendo ferro, cavalaria e a Fé dos Sete, e conquistam quase todo o sul.',
-    more: 'Só o Norte resistiu, e por isso os Stark continuam sendo uma casa dos Primeiros Homens que reza aos deuses antigos. Os Lannister, os Arryn e muitas outras casas do sul se misturaram com os Ândalos ou descendem deles.' },
-  { date: '~700 a.C.', title: 'Nymeria chega a Dorne', glyph: 'ship',
-    text: 'Fugindo dos valirianos, a princesa roinar cruza o mar com seu povo, queima os navios na costa de Dorne e se casa com Mors Martell.',
-    more: 'Juntos, Nymeria e Mors submetem os outros senhores de Dorne. Os costumes roinares ficam: em Dorne, o filho mais velho herda, seja homem ou mulher.' },
-  { date: '114 a.C.', title: 'Os Targaryen vão para Pedra do Dragão', glyph: 'eye',
-    text: 'Daenys, a Sonhadora, sonha com o fim de Valíria. O pai dela, Aenar, leva a família e os dragões para Pedra do Dragão.',
-    more: 'Os Targaryen eram uma família menor entre os senhores dos dragões, e a mudança foi vista como fuga. Doze anos depois, o sonho se cumpre.' },
-  { date: '102 a.C.', title: 'A Perdição de Valíria', glyph: 'volcano',
-    text: 'Em um só dia, fogo e terremotos destroem a cidade mais poderosa do mundo.',
-    more: 'Ninguém sabe ao certo a causa. Os senhores dos dragões desaparecem com Valíria, e os Targaryen ficam com os últimos dragões do mundo.' },
-  { date: '1 d.C.', title: 'A Conquista de Aegon', glyph: 'crown',
-    text: 'Aegon Targaryen e suas irmãs, Visenya e Rhaenys, conquistam seis dos Sete Reinos com três dragões.',
-    more: 'Balerion, o Terror Negro, derreteu Harrenhal com seus donos dentro. Aegon mandou forjar o Trono de Ferro com as espadas dos inimigos rendidos, e o calendário de Westeros passou a ser contado a partir da sua coroação.',
-    onde: 'Fogo e Sangue e o filme Aegon’s Conquest, previsto para 2029' },
-  { date: '129 a 131 d.C.', title: 'A Dança dos Dragões', glyph: 'flames',
-    text: 'Uma guerra civil entre os Targaryen: Rhaenyra e seu meio-irmão Aegon II disputam o trono. Dragão contra dragão.',
-    more: 'Vhagar, Caraxes, Syrax e Meleys morreram nos céus e nas batalhas. A guerra matou a maior parte dos dragões, e o último deles morreu poucas décadas depois. Os Targaryen continuaram no trono, mas nunca mais com o mesmo poder.',
-    onde: 'Fogo e Sangue e a série A Casa do Dragão' },
-  { date: '187 d.C.', title: 'Dorne entra no reino', glyph: 'sun',
-    text: 'Por casamento: a princesa Daenerys Targaryen, irmã do rei Daeron II, se casa com o príncipe Maron Martell.',
-    more: 'Na Conquista, Dorne resistiu e matou Meraxes, o dragão de Rhaenys. Foi o único dos reinos que os dragões não dobraram.' },
-  { date: '209 d.C.', title: 'O Torneio de Vaufreixo', glyph: 'shield',
-    text: 'Sor Duncan, o Alto, um cavaleiro andante, entra no torneio com seu escudeiro careca, Egg.',
-    more: 'Egg é Aegon Targaryen, neto do rei Daeron II, escondido sob um apelido. É a história de O Cavaleiro Andante, a primeira das novelas de Dunk e Egg.',
-    onde: 'a série O Cavaleiro dos Sete Reinos, de 2026' },
-  { date: '259 d.C.', title: 'A Tragédia de Solarestival', glyph: 'tower',
-    text: 'Um incêndio no palácio de verão mata o rei Aegon V, o mesmo Egg, e o sonho de trazer os dragões de volta.',
-    more: 'Sor Duncan, já comandante da Guarda Real, morre no mesmo fogo. Naquele dia nasce Rhaegar Targaryen.' },
-  { date: '282 a 283 d.C.', title: 'A Rebelião de Robert', glyph: 'hammer',
-    text: 'Robert Baratheon, Eddard Stark e Jon Arryn se levantam contra o Rei Louco, Aerys II Targaryen.',
-    more: 'A guerra começa quando Aerys executa o pai e o irmão de Eddard. Robert vence a Batalha dos Sinos e mata Rhaegar no Tridente. Em Porto Real, Jaime Lannister mata Aerys, que planejava queimar a cidade com fogovivo, e ganha o apelido de Regicida.' },
-  { date: '289 d.C.', title: 'A Rebelião Greyjoy', glyph: 'wave',
-    text: 'Balon Greyjoy se coroa rei das Ilhas de Ferro e perde a guerra.',
-    more: 'Os dois filhos mais velhos de Balon morrem nos combates. O único que sobra, Theon, vai para Winterfell como refém e é criado pelos Stark.' },
-  { date: '298 d.C.', title: 'Eddard Stark vira Mão do Rei', glyph: 'pin',
-    text: 'Depois da morte de Jon Arryn, Robert vai a Winterfell e chama Eddard para ser sua Mão. É aqui que a série começa.',
-    more: 'Em Porto Real, Eddard descobre que os filhos de Cersei não são de Robert, e sim de Jaime. O segredo custa a vida dele e acende a guerra que vem a seguir.',
-    onde: 'A Guerra dos Tronos e a série Game of Thrones' },
-  { date: '298 a 300 d.C.', title: 'A Guerra dos Cinco Reis', glyph: 'swords',
-    text: 'Joffrey, Robb, Stannis, Renly e Balon disputam a coroa, enquanto o inverno e os Outros chegam pelo norte.',
-    more: 'Do outro lado do mar, Daenerys choca três dragões e começa sua volta a Westeros. Na série, a guerra termina com a queda dos Outros em Winterfell, a destruição de Porto Real e Bran Stark escolhido rei dos Seis Reinos.' }
-];
-
 GOT.houses = [
   { id: 'stark', great: true, r: 'norte', name: 'Stark', motto: 'O Inverno Está Chegando', seat: 'Winterfell', region: 'Norte',
     sigil: 'Um lobo gigante cinzento num campo branco.',
@@ -328,37 +273,6 @@ GOT.links = [
   ['olenna', 'joffrey', 'conflito', 'Olenna envenenou Joffrey'],
   ['oberyn', 'tywin', 'conflito', 'Oberyn quer vingar a irmã, Elia'],
   ['arya', 'jon', 'sangue', 'primos, criados como irmãos']
-];
-
-/* Corrente de meistre: cada acerto forja um elo no metal do saber da pergunta. */
-GOT.metais = {
-  cobre: { nome: 'Cobre', saber: 'história', cor: 'oklch(62% .12 48)' },
-  ferro: { nome: 'Ferro', saber: 'guerra', cor: 'oklch(52% .012 250)' },
-  prata: { nome: 'Prata', saber: 'medicina e venenos', cor: 'oklch(84% .01 250)' },
-  aco: { nome: 'Aço valiriano', saber: 'os mistérios maiores', cor: 'oklch(40% .03 265)' }
-};
-
-GOT.quiz = [
-  { m: 'cobre', q: 'Quem conquistou os Sete Reinos?', o: ['Aegon Targaryen', 'Robert Baratheon', 'Eddard Stark', 'Daenerys Targaryen'], a: 0,
-    e: 'Aegon, o Conquistador, unificou seis dos Sete Reinos com suas irmãs, Visenya e Rhaenys, e três dragões.' },
-  { m: 'cobre', q: 'Qual é o lema da Casa Stark?', o: ['Fogo e Sangue', 'O Inverno Está Chegando', 'Ouça-me Rugir!', 'Nossa é a Fúria'], a: 1,
-    e: 'O lema dos Stark é “O Inverno Está Chegando”. “O Norte se lembra” é um ditado do Norte, não o lema da casa.' },
-  { m: 'ferro', q: 'O que foi a Dança dos Dragões?', o: ['Uma dança tradicional', 'Uma guerra civil Targaryen', 'Um torneio', 'Uma festa de casamento'], a: 1,
-    e: 'Foi a guerra civil entre Rhaenyra Targaryen e seu meio-irmão Aegon II pelo Trono de Ferro, entre 129 e 131 d.C.' },
-  { m: 'cobre', q: 'Quem é o pai de Jon Snow?', o: ['Eddard Stark', 'Rhaegar Targaryen', 'Robert Baratheon', 'Jaime Lannister'], a: 1,
-    e: 'Jon é filho de Lyanna Stark e Rhaegar Targaryen. Eddard o criou como seu bastardo para protegê-lo de Robert.' },
-  { m: 'aco', q: 'Quais são os dragões de Daenerys?', o: ['Balerion', 'Vhagar', 'Drogon, Rhaegal e Viserion', 'Meraxes'], a: 2,
-    e: 'Daenerys chocou três ovos na pira de Khal Drogo: Drogon (negro), Rhaegal (verde) e Viserion (creme).' },
-  { m: 'ferro', q: 'Como se chama a espada de Arya Stark?', o: ['Agulha', 'Garra Longa', 'Lamento de Viúva', 'Gelo'], a: 0,
-    e: 'Agulha foi um presente de Jon Snow, feita sob medida pelo ferreiro de Winterfell. Garra Longa é a espada de Jon, e Gelo era a de Eddard.' },
-  { m: 'prata', q: 'Quem envenenou o rei Joffrey?', o: ['Tyrion Lannister', 'Olenna Tyrell', 'Sansa Stark', 'Mindinho'], a: 1,
-    e: 'Olenna Tyrell, com a ajuda de Mindinho. Tyrion foi acusado e julgado pelo crime, mas era inocente.' },
-  { m: 'aco', q: 'Qual é o nome do lobo gigante de Bran Stark?', o: ['Fantasma', 'Verão', 'Nymeria', 'Lady'], a: 1,
-    e: 'Verão é o lobo de Bran. Fantasma é de Jon, Nymeria de Arya e Lady de Sansa.' },
-  { m: 'ferro', q: 'Quem é conhecido como o Regicida?', o: ['Jaime Lannister', 'Barristan Selmy', 'Gregor Clegane', 'Sandor Clegane'], a: 0,
-    e: 'Jaime Lannister matou o Rei Louco, Aerys II, que pretendia queimar Porto Real com fogovivo.' },
-  { m: 'cobre', q: 'Qual casa tem o lema “Nós Não Semeamos”?', o: ['Greyjoy', 'Martell', 'Tyrell', 'Arryn'], a: 0,
-    e: 'É o lema dos Greyjoy de Pyke: eles não plantam, tomam o que querem do mar e da costa.' }
 ];
 
 /* Quiz de casa: cada opção soma pontos para casas */
