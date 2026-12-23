@@ -24,7 +24,7 @@
       if(a.dataset.yt===play.dataset.yt)marca(a);
       a.addEventListener('click',function(ev){
         ev.preventDefault();marca(a);
-        img.src=a.dataset.img;play.dataset.yt=a.dataset.yt;play.setAttribute('aria-label',a.getAttribute('aria-label').replace('Trailer','Assistir ao trailer'));
+        img.src=a.dataset.img;play.dataset.yt=a.dataset.yt;play.setAttribute('aria-label','Assistir: '+a.getAttribute('aria-label'));
         toca(a.dataset.yt,a.getAttribute('aria-label'));
         var r=tela.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)tela.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
       });
