@@ -28,41 +28,84 @@
     royce: ['oklch(60% .08 65)', 'oklch(18% .01 60)'], clegane: ['oklch(84% .14 92)', 'oklch(17% .01 60)'],
     tarly: ['oklch(44% .09 150)', 'oklch(90% .02 90)'], hightower: ['oklch(62% .01 250)', 'oklch(97% .005 90)'],
     florent: ['oklch(88% .04 90)', 'oklch(55% .15 45)'], tarth: ['oklch(70% .08 0)', 'oklch(82% .13 85)'],
-    velaryon: ['oklch(48% .07 175)', 'oklch(90% .01 250)'], dayne: ['oklch(68% .07 310)', 'oklch(97% .005 310)']
+    velaryon: ['oklch(48% .07 175)', 'oklch(90% .01 250)'], dayne: ['oklch(68% .07 310)', 'oklch(97% .005 310)'],
+    mallister: ['oklch(36% .09 300)', 'oklch(88% .01 250)'], yronwood: ['oklch(76% .07 80)', 'oklch(18% .01 60)'],
+    westerling: ['oklch(60% .07 70)', 'oklch(96% .01 90)'], marbrand: ['oklch(46% .01 250)', 'oklch(70% .16 50)'],
+    crakehall: ['oklch(40% .06 55)', 'oklch(92% .005 90)'], caron: ['oklch(82% .14 92)', 'oklch(17% .01 60)']
   };
+  function pintaEmblema(alvo, id) {
+    alvo.innerHTML = GOT_EMBLEM(id);
+    var sv = $('svg', alvo), linha = document.createElementNS(NS, 'g');
+    linha.setAttribute('class', 'e-linha');
+    Array.prototype.slice.call(sv.children).forEach(function (c) { if (!c.classList.contains('e-shield') && !c.classList.contains('e-det')) linha.appendChild(c.cloneNode(true)); });
+    sv.appendChild(linha);
+  }
   function salao() {
-    var lista = $('#salao-lista'), ban = $('#ban'), cap = $('#ban-cap'), info = $('#salao-info'), atual = null;
-    lista.innerHTML = GOT.regions.filter(function (r) { return r[0] !== 'todas' && r[0] !== 'grandes'; }).map(function (r) {
-      return '<div class="reg"><p>' + esc(r[1]) + '</p>' + GOT.houses.filter(function (h) { return h.r === r[0]; }).map(function (h) {
-        return '<button type="button" data-casa="' + h.id + '" aria-pressed="false">' + esc(h.name) + '</button>';
-      }).join('') + '</div>';
+    var elenco = $('#elenco'), filtro = $('#filtro'), ban = $('#ban'), cap = $('#ban-cap'),
+      nome = $('#casa-nome'), ficha = $('#casa-ficha'), atual = null;
+    var regioes = GOT.regions.filter(function (r) { return r[0] !== 'grandes'; });
+    filtro.innerHTML = regioes.map(function (r, i) {
+      return '<button type="button" data-reg="' + r[0] + '" aria-pressed="' + (i ? 'false' : 'true') + '">' + esc(r[1]) + '</button>';
     }).join('');
+    var ordem = regioes.slice(1).map(function (r) { return r[0]; });
+    var casas = GOT.houses.slice().sort(function (a, b) { return ordem.indexOf(a.r) - ordem.indexOf(b.r); });
+    elenco.innerHTML = casas.map(function (h) {
+      var c = CORES[h.id] || CORES.stark;
+      return '<li data-r="' + h.r + '"><button type="button" class="tile" data-casa="' + h.id + '" aria-pressed="false" style="--campo:' + c[0] + ';--fig:' + c[1] + '">' +
+        '<span class="mini-ban"></span><span class="tile-nome">' + esc(h.name) + '</span></button></li>';
+    }).join('');
+    $$('.tile', elenco).forEach(function (b) { pintaEmblema($('.mini-ban', b), b.dataset.casa); });
+
     function mostrar(id, primeira) {
       var h = GOT.houses.filter(function (x) { return x.id === id; })[0]; if (!h || id === atual) return; atual = id;
-      $$('button', lista).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.casa === id)); });
+      $$('.tile', elenco).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.casa === id)); });
       var c = CORES[id] || CORES.stark;
       ban.style.setProperty('--campo', c[0]); ban.style.setProperty('--fig', c[1]);
-      ban.innerHTML = GOT_EMBLEM(id);
-      var sv = $('svg', ban), linha = document.createElementNS(NS, 'g');
-      linha.setAttribute('class', 'e-linha');
-      Array.prototype.slice.call(sv.children).forEach(function (c) { if (!c.classList.contains('e-shield') && !c.classList.contains('e-det')) linha.appendChild(c.cloneNode(true)); });
-      sv.appendChild(linha);
+      pintaEmblema(ban, id);
       cap.textContent = h.sigil;
       var sem = h.motto === 'Lema desconhecido';
-      info.innerHTML = '<h2>' + esc(h.name) + '</h2><p class="lema' + (sem ? ' sem' : '') + '">' + (sem ? 'Lema não registrado nos livros' : esc(h.motto)) + '</p>' +
-        '<p>' + esc(h.story) + '</p><dl><dt>Sede</dt><dd>' + esc(h.seat) + '</dd><dt>Região</dt><dd>' + esc(h.region) + '</dd><dt>Gente</dt><dd>' + esc(h.people) + '</dd></dl>';
+      nome.innerHTML = '<h3>' + esc(h.name) + '</h3><p class="lema' + (sem ? ' sem' : '') + '">' + (sem ? 'Lema não registrado nos livros' : esc(h.motto)) + '</p>';
+      ficha.innerHTML = '<p>' + esc(h.story) + '</p><dl><dt>Sede</dt><dd>' + esc(h.seat) + '</dd><dt>Região</dt><dd>' + esc(h.region) + '</dd><dt>Gente</dt><dd>' + esc(h.people) + '</dd></dl>';
+      document.dispatchEvent(new CustomEvent('casa', { detail: { id: id, campo: c[0], fig: c[1], primeira: !!primeira } }));
       if (!primeira && !reduce.matches) {
-        [ban, info].forEach(function (el, i) { el.classList.remove(i ? 'troca' : 'desce'); void el.offsetWidth; el.classList.add(i ? 'troca' : 'desce'); });
+        [nome, ficha].forEach(function (el) { el.classList.remove('troca'); void el.offsetWidth; el.classList.add('troca'); });
+        if (!ban.closest('.tem-3d')) { ban.classList.remove('balanca'); void ban.offsetWidth; ban.classList.add('balanca'); }
       }
       if (!primeira) history.replaceState(null, '', '#' + id);
     }
-    lista.addEventListener('click', function (e) { var b = e.target.closest('button[data-casa]'); if (b) mostrar(b.dataset.casa); });
+    elenco.addEventListener('click', function (e) {
+      var b = e.target.closest('.tile'); if (!b) return;
+      mostrar(b.dataset.casa);
+      var palco = $('#salao'), r = palco.getBoundingClientRect();
+      if (r.top < -r.height * .4 || r.top > innerHeight * .5) palco.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'center' });
+    });
+    elenco.addEventListener('keydown', function (e) {
+      var passo = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!passo) return;
+      var vis = $$('li:not([hidden]) .tile', elenco), i = vis.indexOf(document.activeElement);
+      if (i < 0) return; e.preventDefault(); vis[(i + passo + vis.length) % vis.length].focus();
+    });
+    filtro.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-reg]'); if (!b) return;
+      $$('button', filtro).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      $$('li', elenco).forEach(function (li) { li.hidden = b.dataset.reg !== 'todas' && li.dataset.r !== b.dataset.reg; });
+    });
     var ini = location.hash.slice(1);
     mostrar(CORES[ini] ? ini : 'stark', true);
   }
 
   /* ---------- Casas: salão dos estandartes ---------- */
-  if ($('#salao')) salao();
+  if ($('#salao')) {
+    salao();
+    var con = navigator.connection || {}, fraco = reduce.matches || con.saveData || (navigator.hardwareConcurrency || 4) < 4 ||
+      (innerWidth < 700 && ((navigator.deviceMemory || 4) < 4 || (navigator.hardwareConcurrency || 4) < 6));
+    if (!fraco && 'IntersectionObserver' in window) {
+      var io3 = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return; io3.disconnect();
+        import(new URL('js/pano3d.js', document.baseURI).href).catch(function () {});
+      }, { rootMargin: '600px 0px' });
+      io3.observe($('#salao'));
+    }
+  }
 
   /* ---------- Mapa ---------- */
   function smooth(pts) { // Catmull-Rom fechado -> Bézier

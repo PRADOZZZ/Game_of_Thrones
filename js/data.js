@@ -157,6 +157,33 @@ GOT.houses = GOT.houses.concat([
     story: 'Guardiões de Alvorada, uma espada forjada do coração de uma estrela caída. Arthur Dayne, a Espada da Manhã, foi o cavaleiro mais temido da sua época.',
     people: 'Arthur, Ashara e Edric' }
 ]);
+GOT.houses = GOT.houses.concat([
+  { id: 'mallister', r: 'fluviais', name: 'Mallister', motto: 'Acima do Resto', seat: 'Guardamar', region: 'Terras Fluviais',
+    sigil: 'Uma águia prateada de asas abertas num campo púrpura.',
+    story: 'Guardam a costa das Terras Fluviais contra os homens de ferro. Ser Denys Mallister comanda a Torre Sombria, na Muralha.',
+    people: 'Jason, Patrek e Denys Mallister' },
+  { id: 'yronwood', r: 'dorne', name: 'Yronwood', motto: 'Nós Guardamos o Caminho', seat: 'Yronwood', region: 'Dorne',
+    sigil: 'Uma grade levadiça negra sobre campo cor de areia.',
+    story: 'A casa mais forte de Dorne depois dos Martell, e reis antes deles. Yorick V Yronwood foi o último rei da casa.',
+    people: 'Anders, Cletus e Gwyneth Yronwood' },
+  { id: 'westerling', r: 'oeste', name: 'Westerling', motto: 'Honra, Não Honrarias', seat: 'O Rochedo', region: 'Oeste',
+    sigil: 'Seis conchas brancas sobre campo de areia.',
+    story: 'Casa antiga e empobrecida do Oeste. Nos livros, Jeyne Westerling se casa com Robb Stark e quebra o pacto com os Frey.',
+    people: 'Gawen, Jeyne e Harrold Westerling' },
+  { id: 'marbrand', r: 'oeste', name: 'Marbrand', motto: 'Queimando com Brilho', seat: 'Cinzamarca', region: 'Oeste',
+    sigil: 'Uma árvore em chamas, laranja, sobre campo cinza-fumaça.',
+    story: 'Vassalos leais dos Lannister. Ser Addam Marbrand comandou a ala direita de Tywin na batalha do Ramo Verde.',
+    people: 'Damon, Addam e Lorent Marbrand' },
+  { id: 'crakehall', r: 'oeste', name: 'Crakehall', motto: 'Nenhum Tão Feroz', seat: 'Crakehall', region: 'Oeste',
+    sigil: 'Um javali malhado de preto e branco sobre campo marrom.',
+    story: 'Senhores na Estrada do Oceano, juramentados ao Rochedo Casterly. Ser Lyle, o Javali Forte, é o cavaleiro mais famoso da casa.',
+    people: 'Roland, Lyle e Burton Crakehall' },
+  { id: 'caron', r: 'tempestade', name: 'Caron', motto: 'Nenhuma Canção Tão Doce', seat: 'Canção da Noite', region: 'Terras da Tempestade',
+    sigil: 'Rouxinóis negros espalhados sobre campo amarelo.',
+    story: 'Senhores das Marcas de Dorne. Lorde Bryce Caron, o Laranja, morreu na Batalha da Água Negra.',
+    people: 'Bryce e Royce Caron, Rolland Storm' }
+]);
+
 GOT.regions = [
   ['todas', 'Todas'], ['grandes', 'Grandes casas'], ['norte', 'Norte'], ['fluviais', 'Terras Fluviais'], ['vale', 'Vale'], ['oeste', 'Oeste'],
   ['campina', 'Campina'], ['tempestade', 'Tempestade'], ['dorne', 'Dorne'], ['mar', 'Ilhas e mar']

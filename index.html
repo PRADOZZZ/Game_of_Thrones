@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/interativo.css">
 <link rel="stylesheet" href="css/acabamento.css">
+<link rel="stylesheet" href="css/casas.css">
 </head>
 <body>
 <header class="nav" id="nav">
@@ -40,11 +41,14 @@
 </section>
 
 <section class="historia" id="historia">
-  <div class="historia-foto"><img src="img/gelo.webp" alt="Geleira e montanhas cobertas de neve" loading="lazy" width="1600" height="1066"></div>
-  <div class="historia-txt">
-    <h2>Linha do Tempo de Westeros</h2>
-    <p class="intro">Doze mil anos, da chegada dos Primeiros Homens ao fim da série. As datas contam a partir da coroação de Aegon.</p>
-    <ol class="linha">
+  <div class="abre">
+    <img class="abre-foto" src="img/gelo.webp" alt="Geleira e montanhas cobertas de neve sob um céu fechado" loading="lazy" width="2200" height="1173">
+    <div class="abre-txt">
+      <h2>Linha do Tempo de Westeros</h2>
+      <p class="intro">Doze mil anos, da chegada dos Primeiros Homens ao fim da série. As datas contam a partir da coroação de Aegon.</p>
+    </div>
+  </div>
+  <ol class="linha">
 <li class="ev"><p class="ev-data">~12.000 a.C.</p><h3>A chegada dos Primeiros Homens</h3><p>Vindos de Essos pela antiga ponte de terra, os Primeiros Homens entram em Westeros e entram em guerra com os Filhos da Floresta.</p><details><summary>Saiba mais</summary><p>A guerra durou séculos e só terminou com o Pacto da Ilha das Faces: os homens ficariam com as terras abertas e os Filhos da Floresta, com as matas profundas. Os represeiros de rosto entalhado são desse tempo.</p></details></li>
 <li class="ev"><p class="ev-data">~8.000 a.C.</p><h3>A Longa Noite</h3><p>Um inverno que durou uma geração inteira. Os Outros desceram do extremo norte e quase acabaram com os vivos.</p><details><summary>Saiba mais</summary><p>Na Batalha pela Alvorada, Primeiros Homens e Filhos da Floresta lutaram juntos e empurraram os Outros de volta para o gelo. A Patrulha da Noite nasce dessa vitória, com o juramento de guardar o reino dos homens.</p></details></li>
 <li class="ev"><p class="ev-data">Depois da Longa Noite</p><h3>A construção da Muralha</h3><p>Bran, o Construtor, ergue a Muralha: cerca de 480 quilômetros de gelo, com mais de 200 metros de altura.</p><details><summary>Saiba mais</summary><p>A lenda diz que gigantes ajudaram a erguer os blocos e que os Filhos da Floresta teceram feitiços no gelo, para que os Outros não pudessem passar. O mesmo Bran teria fundado Winterfell, a sede da Casa Stark.</p></details></li>
@@ -61,24 +65,25 @@
 <li class="ev"><p class="ev-data">289 d.C.</p><h3>A Rebelião Greyjoy</h3><p>Balon Greyjoy se coroa rei das Ilhas de Ferro e perde a guerra.</p><details><summary>Saiba mais</summary><p>Os dois filhos mais velhos de Balon morrem nos combates. O único que sobra, Theon, vai para Winterfell como refém e é criado pelos Stark.</p></details></li>
 <li class="ev"><p class="ev-data">298 d.C.</p><h3>Eddard Stark vira Mão do Rei</h3><p>Depois da morte de Jon Arryn, Robert vai a Winterfell e chama Eddard para ser sua Mão. É aqui que a série começa.</p><details><summary>Saiba mais</summary><p>Em Porto Real, Eddard descobre que os filhos de Cersei não são de Robert, e sim de Jaime. O segredo custa a vida dele e acende a guerra que vem a seguir.</p><p class="onde">Onde aparece: A Guerra dos Tronos e a série Game of Thrones</p></details></li>
 <li class="ev"><p class="ev-data">298 a 300 d.C.</p><h3>A Guerra dos Cinco Reis</h3><p>Joffrey, Robb, Stannis, Renly e Balon disputam a coroa, enquanto o inverno e os Outros chegam pelo norte.</p><details><summary>Saiba mais</summary><p>Do outro lado do mar, Daenerys choca três dragões e começa sua volta a Westeros. Na série, a guerra termina com a queda dos Outros em Winterfell, a destruição de Porto Real e Bran Stark escolhido rei dos Seis Reinos.</p></details></li>
-    </ol>
-  </div>
+  </ol>
 </section>
 
 <section class="casas" id="casas">
-  <div class="casas-topo">
-    <img class="casas-foto" src="img/lobo.webp" alt="Lobo cinzento olhando para a câmera no escuro" loading="lazy" width="1400" height="1529">
-    <div class="casas-txt">
+  <div class="casas-cena">
+    <img class="cena-foto" src="img/salao.webp" alt="" loading="lazy" width="2200" height="1701">
+    <div class="abre-txt">
       <h2>As Grandes Casas</h2>
-      <p class="intro">Escolha uma casa para ver o estandarte, o lema, a sede e quem faz parte dela. São 24, das nove grandes às famílias menores.</p>
+      <p class="intro">Escolha um estandarte. São 30 casas dos livros e da série, das nove grandes às famílias que juraram lealdade a elas.</p>
+    </div>
+    <div class="palco" id="salao" aria-live="polite">
+      <div class="palco-nome" id="casa-nome"></div>
+      <figure class="bandeira-wrap" id="ban-wrap"><div class="bandeira" id="ban"></div><figcaption id="ban-cap"></figcaption></figure>
+      <div class="palco-ficha" id="casa-ficha"></div>
     </div>
   </div>
-  <div class="salao" id="salao">
-    <div class="salao-palco" aria-live="polite">
-      <figure class="bandeira-wrap"><div class="bandeira" id="ban"></div><figcaption id="ban-cap"></figcaption></figure>
-      <div class="salao-info" id="salao-info"></div>
-    </div>
-    <nav class="salao-lista" id="salao-lista" aria-label="Escolha uma casa"></nav>
+  <div class="escolha">
+    <div class="filtro" id="filtro" role="group" aria-label="Mostrar casas de uma região"></div>
+    <ul class="elenco" id="elenco" aria-label="Casas"></ul>
   </div>
 </section>
 
@@ -145,13 +150,15 @@
 </section>
 
 <section class="quiz" id="quiz">
-  <img class="quiz-foto" src="img/corvo.webp" alt="Corvo preto na neve" loading="lazy" width="1400" height="2100">
-  <div class="quiz-txt">
-    <h2>Você é um verdadeiro fã?</h2>
-    <div id="quiz-caixa" aria-live="polite">
-      <p class="quiz-intro">Dez perguntas, da Conquista ao último episódio.</p>
-      <button class="btn" id="quiz-comecar">Iniciar o quiz</button>
+  <div class="abre abre-quiz">
+    <img class="abre-foto" src="img/corvo.webp" alt="Corvo preto na neve, olhando para o lado" loading="lazy" width="1800" height="1944">
+    <div class="abre-txt">
+      <h2>Você é um verdadeiro fã?</h2>
+      <p class="intro">Dez perguntas, da Conquista ao último episódio.</p>
     </div>
+  </div>
+  <div class="quiz-txt" id="quiz-caixa" aria-live="polite">
+    <button class="btn" id="quiz-comecar">Iniciar o quiz</button>
   </div>
 </section>
 </main>
