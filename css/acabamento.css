@@ -86,3 +86,28 @@
   .salao-palco{position:sticky;top:96px}
 }
 .mini{clip-path:none;border-radius:50%;font-size:18px;color:oklch(80% .02 80)}
+
+/* brasões com massa, pintados no pano */
+.bandeira svg{width:84%;fill:var(--fig);fill-rule:evenodd;stroke:var(--fig);stroke-width:3;stroke-linecap:round;position:relative;z-index:1}
+.bandeira svg .e-det,.bandeira svg .e-linha{fill:none;stroke:color-mix(in srgb,var(--campo) 50%,black);stroke-width:.9}
+.bandeira svg .e-det{stroke-width:1.3}
+.bandeira::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:url(../img/tecido.webp) 0 0/520px auto;mix-blend-mode:multiply;opacity:.5}
+.emblem .e-det{fill:none;stroke:var(--bg)}
+
+/* mapa: quase a tela inteira */
+.mapas{padding:clamp(40px,5vw,72px) clamp(16px,2.4vw,36px)}
+.mapas-topo{display:flex;align-items:end;gap:clamp(24px,4vw,64px);flex-wrap:wrap;margin-bottom:18px;padding-inline:clamp(4px,1vw,12px)}
+.mapas-topo h2{margin:0;font-size:clamp(2.4rem,3.6vw,3.4rem)}
+.mapas-topo .tabs{margin:0;border:0}
+#painel-mundo .map-ui{grid-template-columns:minmax(0,1fr) 300px;gap:18px}
+#painel-mundo .map-frame{max-height:calc(100svh - 150px);aspect-ratio:16/10;width:100%;margin-inline:auto}
+#painel-westeros .chips{margin-bottom:14px}
+.map-side{max-height:calc(100svh - 150px);overflow:auto}
+.journeys button{grid-template-columns:30px 1fr;gap:12px;align-items:center}
+.journeys button::before{content:none}
+.journeys button svg{width:30px;height:30px;fill:currentColor;stroke:currentColor;stroke-width:2;opacity:.85}
+.journeys button svg .e-shield{display:none}
+.journeys button[aria-pressed="true"] svg{color:oklch(75% .14 40);opacity:1}
+@media (min-width:1024px){.map-inner .pin span{opacity:1!important;font-size:13px}}
+@media (max-width:1100px){#painel-mundo .map-ui{grid-template-columns:1fr}.map-side{max-height:none}}
+.map-zoom{top:14px;bottom:auto}

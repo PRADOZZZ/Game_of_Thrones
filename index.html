@@ -83,14 +83,15 @@
 </section>
 
 <section class="mapas" id="mapas">
+  <div class="mapas-topo">
   <h2>O Mapa</h2>
   <div class="tabs" role="tablist" aria-label="Escolha o mapa">
     <button type="button" role="tab" id="tab-mundo" aria-selected="true" aria-controls="painel-mundo">O mundo conhecido</button>
     <button type="button" role="tab" id="tab-westeros" aria-selected="false" aria-controls="painel-westeros" tabindex="-1">Westeros e suas casas</button>
   </div>
+  </div>
   <div role="tabpanel" id="painel-mundo" aria-labelledby="tab-mundo">
-    <p class="intro">Clique num lugar para ler sobre ele, ou escolha uma jornada para ver o caminho de um personagem. Arraste para mover e use os botões para aproximar.</p>
-    <div class="map-ui">
+        <div class="map-ui">
       <div class="map-frame" id="map-frame">
         <div class="map-inner" id="map-inner">
           <svg class="map-svg" id="map-svg" viewBox="0 0 1600 1000" role="img" aria-label="Mapa ilustrado do mundo conhecido: Westeros, Essos e o norte de Sothoryos"></svg>
@@ -110,14 +111,13 @@
         <div class="place" id="place">
           <h3 id="place-name">Westeros</h3>
           <p class="regiao" id="place-region">Escolha um lugar</p>
-          <p id="place-text">O continente dos Sete Reinos, governado do Trono de Ferro em Porto Real. A leste, do outro lado do Mar Estreito, fica Essos.</p>
+          <p id="place-text">Toque num lugar para ler sobre ele, ou escolha uma jornada para ver o caminho de um personagem. Arraste o mapa para mover e use + e − para aproximar.</p>
         </div>
       </aside>
     </div>
   </div>
   <div role="tabpanel" id="painel-westeros" aria-labelledby="tab-westeros" hidden>
-    <p class="intro">Escolha uma grande casa para ver, no mapa, as casas juramentadas a ela.</p>
-    <div class="chips" role="group" aria-label="Escolha a grande casa" id="liege-list"></div>
+        <div class="chips" role="group" aria-label="Escolha a grande casa" id="liege-list"></div>
     <div class="map-ui">
       <div class="map-frame static" id="oath-frame">
         <div class="oath-inner" id="oath-inner">
@@ -128,7 +128,7 @@
       <aside class="map-side oath-side" aria-live="polite">
         <h3 id="oath-name">Os Sete Reinos</h3>
         <p class="regiao" id="oath-region">Escolha uma casa</p>
-        <p id="oath-text">Cada grande casa governa uma região, e as casas menores juram lealdade a ela.</p>
+        <p id="oath-text">Escolha uma grande casa acima para ver, no mapa, as casas que juraram lealdade a ela.</p>
         <ul class="oath-list" id="oath-list"></ul>
       </aside>
     </div>

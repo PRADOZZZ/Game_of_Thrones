@@ -43,6 +43,10 @@
       var c = CORES[id] || CORES.stark;
       ban.style.setProperty('--campo', c[0]); ban.style.setProperty('--fig', c[1]);
       ban.innerHTML = GOT_EMBLEM(id);
+      var sv = $('svg', ban), linha = document.createElementNS(NS, 'g');
+      linha.setAttribute('class', 'e-linha');
+      Array.prototype.slice.call(sv.children).forEach(function (c) { if (!c.classList.contains('e-shield') && !c.classList.contains('e-det')) linha.appendChild(c.cloneNode(true)); });
+      sv.appendChild(linha);
       cap.textContent = h.sigil;
       var sem = h.motto === 'Lema desconhecido';
       info.innerHTML = '<h2>' + esc(h.name) + '</h2><p class="lema' + (sem ? ' sem' : '') + '">' + (sem ? 'Lema não registrado nos livros' : esc(h.motto)) + '</p>' +
@@ -96,7 +100,7 @@
   function drawWorld(svg) {
     svgEl('image', { href: 'img/mapa-mundo.webp', x: 0, y: 0, width: 1600, height: 1000, preserveAspectRatio: 'none' }, svg);
     svgEl('path', { class: 'wall', d: 'M' + toWorld(GEO.wall[0]).join(' ') + ' L' + toWorld(GEO.wall[1]).join(' ') }, svg);
-    label(svg, 'region big', 'Westeros', 236, 470);
+    label(svg, 'region big', 'Westeros', 236, 340);
     GW.regions.forEach(function (r) {
       var sea = /^(Mar|Baía|Golfo)/.test(r[0]);
       label(svg, sea ? 'sea' : 'region', r[0], r[1], r[2], { 'Mar Estreito': 90, 'Montanhas dos Ossos': 90 }[r[0]] || 0);
@@ -147,7 +151,8 @@
       GOT.places.forEach(function (q) { q.el.classList.toggle('on', q === p); });
       pRegion.textContent = p.region; pName.textContent = p.name; pText.textContent = p.text;
     }
-    $('#j-list').innerHTML = GOT.routes.map(function (rt) { return '<button type="button" data-route="' + rt.id + '" aria-pressed="false">' + esc(rt.label) + '</button>'; }).join('');
+    var CASA_DE = { aegon: 'targaryen', ned: 'stark', jon: 'stark', bran: 'stark', arya: 'stark', brienne: 'tarth', theon: 'greyjoy', sam: 'tarly', samwell: 'tarly', tyrion: 'lannister', dany: 'targaryen', daenerys: 'targaryen' };
+    $('#j-list').innerHTML = GOT.routes.map(function (rt) { var c = CASA_DE[rt.id]; return '<button type="button" data-route="' + rt.id + '" aria-pressed="false">' + (c ? GOT_EMBLEM(c) : '<i></i>') + '<span>' + esc(rt.label) + '</span></button>'; }).join('');
     var jBtns = $$('[data-route]');
     jBtns.forEach(function (b) {
       b.addEventListener('click', function () {
