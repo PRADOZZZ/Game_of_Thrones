@@ -1,0 +1,88 @@
+/* salão: estandartes de tecido pendurados numa sala de pedra */
+.casas{background:#000}
+.salao{position:relative;isolation:isolate;padding-block:clamp(56px,7vw,96px)}
+.salao::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(ellipse 30% 45% at 18% 45%,rgba(255,190,120,.16),transparent 70%),
+  linear-gradient(180deg,#000 0%,rgba(0,0,0,.3) 16%,rgba(0,0,0,.35) 78%,#000 100%),
+  linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.7) 60%),
+  url(../img/salao.webp) 30% 55%/cover no-repeat}
+.bandeira-wrap{position:relative;padding-top:18px}
+.bandeira-wrap::before{content:"";position:absolute;left:-7%;right:-7%;top:6px;height:12px;z-index:2;border-radius:6px;
+  background:linear-gradient(180deg,#6d655a,#2a2621 55%,#141210)}
+.bandeira-wrap::after{content:"";position:absolute;left:50%;top:-34px;width:1px;height:42px;background:linear-gradient(#0000,#8a7f70)}
+.bandeira{--tecido:url(../img/tecido.webp);
+  background-color:var(--campo);
+  background-image:
+    linear-gradient(90deg,rgba(0,0,0,.42) 0%,rgba(0,0,0,0) 14%,rgba(255,255,255,.07) 30%,rgba(0,0,0,.18) 46%,rgba(255,255,255,.06) 62%,rgba(0,0,0,.12) 78%,rgba(0,0,0,.45) 100%),
+    radial-gradient(ellipse 90% 55% at 40% 18%,rgba(255,236,200,.22),transparent 70%),
+    linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.35)),
+    var(--tecido);
+  background-size:auto,auto,auto,520px auto;
+  background-blend-mode:normal,soft-light,normal,multiply;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%);
+  filter:drop-shadow(0 28px 30px rgba(0,0,0,.7))}
+.bandeira::before{height:4%;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.1))}
+.bandeira svg{stroke-width:3.2;filter:drop-shadow(0 1px 0 rgba(0,0,0,.45)) drop-shadow(0 -1px 0 rgba(255,255,255,.12))}
+.bandeira-wrap figcaption{color:oklch(78% .012 80);font:italic 500 17px/1.35 var(--d)}
+.salao-info h2{font-size:clamp(3.4rem,6vw,6.4rem);scroll-margin-top:90px}
+.salao-info .lema{color:oklch(86% .03 70)}
+.reg button{font-size:clamp(20px,1.7vw,25px)}
+
+/* mapas: noite, pedra e brasa, como a abertura */
+.map-frame,#oath-frame{background:#0a0e12;border:1px solid var(--linha);box-shadow:0 30px 60px -20px rgba(0,0,0,.9)}
+.map-svg .region{fill:oklch(88% .02 80);stroke:rgba(0,0,0,.8);stroke-width:5px;font-size:30px}
+.map-svg .region.big{fill:#f1ebe0;font-size:40px;letter-spacing:.32em}
+.map-svg .sea{fill:oklch(72% .035 225);font-size:18px}
+.map-svg .wall{stroke:#dfe8ec;stroke-width:3}
+.map-svg .route.route{stroke:oklch(70% .16 45);stroke-width:3;filter:drop-shadow(0 0 3px rgba(0,0,0,.9))}
+.map-svg .compass{stroke:oklch(70% .02 80);opacity:.5}
+.pin i{width:9px;height:9px;border-radius:0;transform:rotate(45deg);background:#0d0c0b;border:1.5px solid oklch(84% .03 80)!important}
+.pin:hover i,.pin.on i,.pin.stop i{transform:rotate(45deg) scale(1.5);background:var(--vermelho);border-color:oklch(80% .1 40)!important}
+.pin span{font:italic 500 15px/1 var(--d);letter-spacing:.01em;color:#f2ece2;text-shadow:0 0 3px #000,0 0 8px #000,0 0 2px #000}
+.pin.on span{color:oklch(78% .13 45)}
+.map-zoom{background:rgba(0,0,0,.75);border-color:var(--linha)}
+.map-zoom button{color:var(--texto)}
+.journeys{gap:0}
+.j-list{display:block;counter-reset:j;border-top:1px solid var(--linha)}
+.journeys button{display:grid;grid-template-columns:2.2rem 1fr;align-items:baseline;width:100%;border:0;border-bottom:1px solid var(--linha);padding:11px 0;background:none;font:500 18px/1.25 var(--d)!important;color:oklch(80% .012 80);transition:color .2s ease,background-color .2s ease}
+.journeys button::before{counter-increment:j;content:counter(j,decimal-leading-zero);font:400 12px/1 var(--s);color:var(--suave);font-variant-numeric:tabular-nums}
+.journeys button:hover{color:#fff;border-color:var(--linha)}
+.journeys button[aria-pressed="true"]{color:#fff;background:linear-gradient(90deg,oklch(30% .09 27 / .55),transparent);border-color:var(--linha)}
+.journeys button[aria-pressed="true"]::before{color:oklch(75% .14 40)}
+.place h3{font-size:clamp(1.8rem,2.4vw,2.3rem)}
+.tabs{border-color:var(--linha)}
+.tabs button{color:var(--suave)}
+.tabs button[aria-selected="true"]{color:var(--texto)}
+.chips button{border-radius:0;font:500 17px/1 var(--d);letter-spacing:.01em;padding:10px 14px;color:var(--texto);border-color:var(--linha)}
+.chips button small{font:400 11px/1 var(--s)}
+.chips button[aria-pressed="true"]{background:var(--vermelho);border-color:var(--vermelho);color:#fff}
+#oath-svg .road{stroke:oklch(62% .09 70);opacity:.55}
+#oath-svg .wall{stroke:#cfdbe0}
+#oath-svg .region.atlas{fill:oklch(72% .015 80);opacity:.8}
+#oath-svg .sea{fill:oklch(62% .03 225)}
+#oath-svg .house-name{fill:oklch(74% .15 35);stroke:rgba(0,0,0,.7);stroke-width:2.5px;stroke-linejoin:round}
+#oath-svg .halo{fill:rgba(190,40,30,.08);stroke:oklch(62% .16 30);stroke-opacity:.7}
+#oath-pins .vassal i{border-color:oklch(84% .03 80);background:#0d0c0b}
+#oath-pins .vassal.liege i{background:var(--vermelho);border-color:oklch(80% .1 40)}
+#oath-pins .vassal span{color:#f2ece2;font:italic 500 14px/1 var(--d);text-shadow:0 0 3px #000,0 0 8px #000,0 0 2px #000}
+#oath-pins .vassal.liege span{color:oklch(78% .13 45);font-size:18px}
+.oath-list{border-color:var(--linha)}
+.oath-list li{border-color:var(--linha)}
+.oath-list strong{font:500 20px/1.2 var(--d)}
+.oath-list .emblem{stroke:oklch(84% .03 80)}
+.mini{border-color:var(--linha)}
+
+/* ritmo: menos vazio entre seções */
+.historia,.trailers{padding-block:clamp(56px,7vw,100px)}
+.mapas{padding-block:clamp(56px,7vw,100px)}
+.casas-txt{padding-block:clamp(32px,4vw,64px)}
+@media (max-width:900px){.salao::before{background:linear-gradient(180deg,#000,rgba(0,0,0,.7) 20%,rgba(0,0,0,.78) 80%,#000),url(../img/salao.webp) 50% 40%/cover no-repeat}}
+
+.bandeira{outline:1px solid rgba(255,255,255,.06);outline-offset:-1px}
+.reg{margin-bottom:14px}
+.reg button{padding:2px 0;margin-right:14px}
+@media (min-width:981px){
+  .salao{align-items:start}
+  .salao-palco{position:sticky;top:96px}
+}
+.mini{clip-path:none;border-radius:50%;font-size:18px;color:oklch(80% .02 80)}

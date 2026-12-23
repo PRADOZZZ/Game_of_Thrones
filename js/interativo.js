@@ -99,7 +99,7 @@
     label(svg, 'region big', 'Westeros', 236, 470);
     GW.regions.forEach(function (r) {
       var sea = /^(Mar|Baía|Golfo)/.test(r[0]);
-      label(svg, sea ? 'sea' : 'region', r[0], r[1], r[2], sea && r[0] === 'Mar Estreito' ? 90 : 0);
+      label(svg, sea ? 'sea' : 'region', r[0], r[1], r[2], { 'Mar Estreito': 90, 'Montanhas dos Ossos': 90 }[r[0]] || 0);
     });
     compass(svg, 1500, 900, 1.3);
   }
