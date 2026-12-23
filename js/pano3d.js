@@ -34,7 +34,7 @@ function cobre(ctx) {
   ctx.drawImage(tecido, (W - tecido.width * e) / 2, (H - tecido.height * e) / 2, tecido.width * e, tecido.height * e);
 }
 async function pinta(ctx, d) {
-  const campo = oklch(d.campo), fig = oklch(d.fig);
+  const campo = oklch(d.campo), fig = oklch(d.fig), fig2 = oklch(d.fig2 || d.fig);
   ctx.globalCompositeOperation = 'source-over';
   ctx.clearRect(0, 0, W, H);
   ctx.fillStyle = campo; ctx.fillRect(0, 0, W, H);
@@ -44,7 +44,7 @@ async function pinta(ctx, d) {
   const sv = ban.querySelector('svg').cloneNode(true);
   sv.setAttribute('width', '512'); sv.setAttribute('height', '512');
   sv.insertAdjacentHTML('afterbegin', '<style>*{fill:' + fig + ';fill-rule:evenodd;stroke:' + fig + ';stroke-width:3;stroke-linecap:round;stroke-linejoin:round}' +
-    '.e-shield{display:none}.e-det,.e-det *,.e-linha,.e-linha *{fill:none;stroke:' + escurece(campo, .5) + ';stroke-width:.9}</style>');
+    '.e-ico{stroke:none}.e-tr{fill:none;stroke-width:6.5}.e-tr{stroke-width:7.5}.e-tr.fino,.e-2s.fino{stroke-width:2.6}.e-linha .e-tr{stroke:none}.e-2{fill:' + fig2 + ';stroke:' + fig2 + '}.e-2s{fill:none;stroke:' + fig2 + ';stroke-width:5.5;stroke-linecap:butt}.e-shield{display:none}.e-linha .e-ico{fill:none}.e-det,.e-det *,.e-linha,.e-linha *{fill:none;stroke:' + escurece(campo, .5) + ';stroke-width:.9}</style>');
   const im = await carrega('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(sv)));
   const lado = W * .84;
   ctx.drawImage(im, (W - lado) / 2, H * .39 - lado / 2, lado, lado);
@@ -141,7 +141,7 @@ wrap.appendChild(canvas);
 wrap.classList.add('tem-3d');
 mede();
 new ResizeObserver(mede).observe(wrap);
-await troca({ campo: ban.style.getPropertyValue('--campo'), fig: ban.style.getPropertyValue('--fig'), primeira: true });
+await troca({ campo: ban.style.getPropertyValue('--campo'), fig: ban.style.getPropertyValue('--fig'), fig2: ban.style.getPropertyValue('--fig2'), primeira: true });
 document.addEventListener('casa', e => troca(e.detail));
 
 let visto = false;
