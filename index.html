@@ -12,12 +12,13 @@
 <link rel="preload" as="image" href="img/capa-fogo-m.webp" media="(max-width: 760px)" fetchpriority="high">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/interativo.css">
 </head>
 <body>
 <header class="nav" id="nav">
   <a class="marca" href="#home">GOT</a>
   <nav aria-label="Seções">
-    <a href="#historia">História</a><a href="#casas">Casas</a><a href="#trailers">Trailers</a><a href="#quiz">Quiz</a>
+    <a href="#historia">História</a><a href="#casas">Casas</a><a href="#mapas">Mapa</a><a href="#trailers">Trailers</a><a href="#quiz">Quiz</a>
   </nav>
   <nav class="redes" aria-label="Redes">
     <a href="https://github.com/PRADOZZZ">GitHub</a><a href="https://www.instagram.com/nbk_pradoz/">Instagram</a><a href="https://www.linkedin.com/in/pradoz/">LinkedIn</a>
@@ -64,20 +65,72 @@
 </section>
 
 <section class="casas" id="casas">
-  <img class="casas-foto" src="img/lobo.webp" alt="Lobo cinzento olhando para a câmera no escuro" loading="lazy" width="1400" height="1529">
-  <div class="casas-txt">
-    <h2>As Grandes Casas</h2>
-    <ul class="lista-casas">
-<li><h3>Stark</h3><p class="lema">O Inverno Está Chegando</p><p class="sede">Winterfell, Norte</p></li>
-<li><h3>Lannister</h3><p class="lema">Ouça-me Rugir!</p><p class="sede">Rochedo Casterly, Oeste</p></li>
-<li><h3>Targaryen</h3><p class="lema">Fogo e Sangue</p><p class="sede">Pedra do Dragão, Mar Estreito</p></li>
-<li><h3>Greyjoy</h3><p class="lema">Nós Não Semeamos</p><p class="sede">Pyke, Ilhas de Ferro</p></li>
-<li><h3>Baratheon</h3><p class="lema">Nossa é a Fúria</p><p class="sede">Ponta Tempestade, Terras da Tempestade</p></li>
-<li><h3>Tyrell</h3><p class="lema">Crescendo Fortes</p><p class="sede">Jardim de Cima, Campina</p></li>
-<li><h3>Martell</h3><p class="lema">Insubmissos, Não Curvados, Não Quebrados</p><p class="sede">Lançassolar, Dorne</p></li>
-<li><h3>Arryn</h3><p class="lema">Tão Alto Como a Honra</p><p class="sede">Ninho da Águia, Vale de Arryn</p></li>
-<li><h3>Tully</h3><p class="lema">Família, Dever, Honra</p><p class="sede">Correrrio, Terras Fluviais</p></li>
-    </ul>
+  <div class="casas-topo">
+    <img class="casas-foto" src="img/lobo.webp" alt="Lobo cinzento olhando para a câmera no escuro" loading="lazy" width="1400" height="1529">
+    <div class="casas-txt">
+      <h2>As Grandes Casas</h2>
+      <p class="intro">Escolha uma casa para ver o estandarte, o lema, a sede e quem faz parte dela. São 24, das nove grandes às famílias menores.</p>
+    </div>
+  </div>
+  <div class="salao" id="salao">
+    <div class="salao-palco" aria-live="polite">
+      <figure class="bandeira-wrap"><div class="bandeira" id="ban"></div><figcaption id="ban-cap"></figcaption></figure>
+      <div class="salao-info" id="salao-info"></div>
+    </div>
+    <nav class="salao-lista" id="salao-lista" aria-label="Escolha uma casa"></nav>
+  </div>
+</section>
+
+<section class="mapas" id="mapas">
+  <h2>O Mapa</h2>
+  <div class="tabs" role="tablist" aria-label="Escolha o mapa">
+    <button type="button" role="tab" id="tab-mundo" aria-selected="true" aria-controls="painel-mundo">O mundo conhecido</button>
+    <button type="button" role="tab" id="tab-westeros" aria-selected="false" aria-controls="painel-westeros" tabindex="-1">Westeros e suas casas</button>
+  </div>
+  <div role="tabpanel" id="painel-mundo" aria-labelledby="tab-mundo">
+    <p class="intro">Clique num lugar para ler sobre ele, ou escolha uma jornada para ver o caminho de um personagem. Arraste para mover e use os botões para aproximar.</p>
+    <div class="map-ui">
+      <div class="map-frame" id="map-frame">
+        <div class="map-inner" id="map-inner">
+          <svg class="map-svg" id="map-svg" viewBox="0 0 1600 1000" role="img" aria-label="Mapa ilustrado do mundo conhecido: Westeros, Essos e o norte de Sothoryos"></svg>
+          <div class="map-pins" id="map-pins"></div>
+        </div>
+        <div class="map-zoom">
+          <button type="button" data-zoom="1" aria-label="Aproximar">+</button>
+          <button type="button" data-zoom="-1" aria-label="Afastar">−</button>
+          <button type="button" data-zoom="0" aria-label="Ver o mapa inteiro">⤢</button>
+        </div>
+      </div>
+      <aside class="map-side" aria-live="polite">
+        <div class="journeys" role="group" aria-labelledby="j-title">
+          <p class="mono" id="j-title">Jornadas</p>
+          <div class="j-list" id="j-list"></div>
+        </div>
+        <div class="place" id="place">
+          <h3 id="place-name">Westeros</h3>
+          <p class="regiao" id="place-region">Escolha um lugar</p>
+          <p id="place-text">O continente dos Sete Reinos, governado do Trono de Ferro em Porto Real. A leste, do outro lado do Mar Estreito, fica Essos.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <div role="tabpanel" id="painel-westeros" aria-labelledby="tab-westeros" hidden>
+    <p class="intro">Escolha uma grande casa para ver, no mapa, as casas juramentadas a ela.</p>
+    <div class="chips" role="group" aria-label="Escolha a grande casa" id="liege-list"></div>
+    <div class="map-ui">
+      <div class="map-frame static" id="oath-frame">
+        <div class="oath-inner" id="oath-inner">
+          <svg class="map-svg" id="oath-svg" viewBox="0 0 500 1000" role="img" aria-label="Mapa de Westeros com as casas juramentadas"></svg>
+          <div class="map-pins" id="oath-pins"></div>
+        </div>
+      </div>
+      <aside class="map-side oath-side" aria-live="polite">
+        <h3 id="oath-name">Os Sete Reinos</h3>
+        <p class="regiao" id="oath-region">Escolha uma casa</p>
+        <p id="oath-text">Cada grande casa governa uma região, e as casas menores juram lealdade a ela.</p>
+        <ul class="oath-list" id="oath-list"></ul>
+      </aside>
+    </div>
   </div>
 </section>
 
@@ -106,7 +159,10 @@
   <p>© PRADOZ</p>
   <p>Projeto de fã, sem vínculo com a HBO. Fotos: Unsplash (castelo de Ian Edokov).</p>
 </footer>
-<script src="js/quiz.js"></script>
+<script src="js/data.js"></script>
+<script src="js/geo.js"></script>
+<script src="js/emblems.js"></script>
+<script src="js/interativo.js"></script>
 <script src="js/site.js"></script>
 </body>
 </html>

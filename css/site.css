@@ -63,15 +63,16 @@ details p{margin-top:8px;color:var(--suave)}
 .onde{font-style:italic}
 
 /* casas */
-.casas{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:var(--carvao)}
-.casas-foto{width:100%;height:100%;object-fit:cover;min-height:560px;filter:saturate(.8)}
-.casas-txt{padding:clamp(56px,7vw,110px) var(--pad) clamp(56px,7vw,110px) clamp(32px,5vw,80px)}
-.lista-casas{list-style:none;margin:36px 0 0;padding:0}
-.lista-casas li{display:grid;grid-template-columns:9.5rem 1fr;column-gap:20px;padding:14px 0;border-top:1px solid var(--linha)}
-.lista-casas h3{font-size:1.6rem;line-height:1.2;grid-row:span 2}
-.lema{font:italic 500 1.15rem/1.3 var(--d)}
-.sede{font-size:13px;color:var(--suave)}
-
+.casas{background:var(--carvao)}
+.casas-topo{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:end}
+.casas-foto{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 30%;filter:saturate(.8)}
+.casas-txt{padding:clamp(40px,5vw,80px) var(--pad) clamp(40px,5vw,80px) clamp(32px,5vw,80px)}
+.casas .intro{margin-bottom:0}
+.salao{display:grid;gap:clamp(32px,4vw,64px);padding:clamp(56px,7vw,100px) var(--pad)}
+/* mapa */
+.mapas{padding:clamp(72px,10vw,140px) var(--pad)}
+.mapas h2{margin-bottom:28px}
+.mapas .intro{margin:0 0 24px}
 /* trailers */
 .trailers{padding:clamp(72px,10vw,140px) var(--pad)}
 .lista-tr{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -115,17 +116,14 @@ details p{margin-top:8px;color:var(--suave)}
 
 @media (max-width:900px){
   .nav nav:not(.redes){display:none}
-  .historia,.casas,.quiz{grid-template-columns:1fr}
+  .historia,.casas-topo,.quiz{grid-template-columns:1fr}
   .historia-foto{position:relative;top:0;aspect-ratio:16/10}
-  .casas-foto{min-height:0;aspect-ratio:4/3;height:auto}
-  .casas-txt{padding:56px var(--pad)}
+  .casas-txt{padding:40px var(--pad) 0}
   .lista-tr{grid-template-columns:1fr}
   .quiz-foto{aspect-ratio:16/10;height:auto}
 }
 @media (max-width:560px){
   .nav{gap:16px}.redes{gap:16px!important}.nav nav a{font-size:13px}
-  .lista-casas li{grid-template-columns:1fr}
-  .lista-casas h3{grid-row:auto}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

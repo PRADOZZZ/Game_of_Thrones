@@ -6,7 +6,7 @@
 
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visto');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'});
-    document.querySelectorAll('.historia h2,.intro,.casas h2,.lista-casas,.trailers h2,.lista-tr,.quiz h2').forEach(function(el){el.classList.add('revela');io.observe(el)});
+    document.querySelectorAll('.historia h2,.historia .intro,.casas h2,.mapas h2,.trailers h2,.lista-tr,.quiz h2').forEach(function(el){el.classList.add('revela');io.observe(el)});
   }
 
   document.querySelectorAll('.tr-img').forEach(function(im){im.addEventListener('error',function(){im.remove()})});

@@ -1,0 +1,102 @@
+/* Emblemas originais em SVG (viewBox 0 0 100 100). Traço só, sem preenchimento,
+   para herdar a cor do tema. Desenhados para este site, não copiam arte oficial. */
+(function () {
+  var shield = '<path class="e-shield" d="M50 5 L88 15 V47 C88 71 71 87 50 95 C29 87 12 71 12 47 V15 Z"/>';
+  var E = {
+    stark:
+      '<path d="M37 37 L31 19 L45 31"/><path d="M63 37 L69 19 L55 31"/>' +
+      '<path d="M45 31 L50 30 L55 31 L63 37 L68 50 L61 58 L57 71 L50 77 L43 71 L39 58 L32 50 L37 37 Z"/>' +
+      '<path d="M41 48 L46 50 M59 48 L54 50"/><path d="M50 52 V68 M46 68 H54 L50 73 Z"/>' +
+      '<path d="M32 50 L26 57 L36 57 M68 50 L74 57 L64 57"/><path d="M39 58 L44 63 M61 58 L56 63"/>',
+    lannister:
+      '<circle cx="50" cy="50" r="12"/>' +
+      (function () { var s = ''; for (var i = 0; i < 14; i++) { var a = i / 14 * Math.PI * 2, b = a + Math.PI / 14;
+        s += '<path d="M' + (50 + Math.cos(a) * 13).toFixed(1) + ' ' + (50 + Math.sin(a) * 13).toFixed(1) +
+          ' Q' + (50 + Math.cos(b) * 33).toFixed(1) + ' ' + (50 + Math.sin(b) * 33).toFixed(1) + ' ' +
+          (50 + Math.cos(a + Math.PI / 7) * 13).toFixed(1) + ' ' + (50 + Math.sin(a + Math.PI / 7) * 13).toFixed(1) + '"/>'; } return s; })() +
+      '<path d="M42 45 L47 47 M58 45 L53 47"/><path d="M47 51 L53 51 L50 55 Z"/><path d="M45 59 L50 56 L55 59"/><path d="M38 38 L41 34 L44 38 M62 38 L59 34 L56 38"/>',
+    targaryen:
+      '<path d="M50 78 C38 72 37 58 44 48 C44 54 47 57 50 57 C45 47 49 34 50 22 C55 33 59 43 55 55 C58 55 61 52 61 46 C66 58 63 72 50 78 Z"/>' +
+      '<path d="M33 76 C25 70 24 60 29 52 C30 57 32 59 35 59 C32 52 35 45 36 38 C41 46 42 55 39 62"/>' +
+      '<path d="M67 76 C75 70 76 60 71 52 C70 57 68 59 65 59 C68 52 65 45 64 38 C59 46 58 55 61 62"/>',
+    greyjoy:
+      '<path d="M50 18 C60 24 61 38 55 46 L45 46 C39 38 40 24 50 18 Z"/><path d="M46 34 h0.1 M54 34 h0.1" stroke-linecap="round" stroke-width="3"/>' +
+      '<path d="M45 46 C40 56 30 56 28 66 C27 72 33 74 35 69"/><path d="M48 46 C46 60 40 68 42 78 C43 82 48 81 47 77"/>' +
+      '<path d="M52 46 C54 60 60 68 58 78 C57 82 52 81 53 77"/><path d="M55 46 C60 56 70 56 72 66 C73 72 67 74 65 69"/>' +
+      '<path d="M44 46 C34 50 24 46 22 54 M56 46 C66 50 76 46 78 54"/>',
+    baratheon:
+      '<path d="M44 50 L56 50 L58 58 L53 72 L50 76 L47 72 L42 58 Z"/><path d="M44 50 L36 46 L42 54 M56 50 L64 46 L58 54"/>' +
+      '<path d="M46 50 C40 40 36 32 30 22 M38 37 L28 34 M34 29 L26 22 M30 22 L31 14"/>' +
+      '<path d="M54 50 C60 40 64 32 70 22 M62 37 L72 34 M66 29 L74 22 M70 22 L69 14"/>' +
+      '<path d="M43 49 L43 42 L46.5 45 L50 39 L53.5 45 L57 42 L57 49"/><path d="M47 60 h0.1 M53 60 h0.1" stroke-linecap="round" stroke-width="3"/>',
+    tyrell:
+      '<path d="M50 46 C46 44 46 39 50 38 C55 37 57 42 54 46 C51 50 44 49 42 44 C40 37 46 32 52 32 C60 32 64 40 60 47 C56 54 44 55 38 49"/>' +
+      '<path d="M38 49 C34 44 34 36 38 31 M60 47 C64 52 62 58 56 60 C50 62 42 61 38 56 C34 52 34 49 38 49"/>' +
+      '<path d="M50 61 V82"/><path d="M50 70 C42 70 37 66 35 60 C42 60 47 64 50 70 Z"/><path d="M50 75 C58 75 63 71 65 65 C58 65 53 69 50 75 Z"/>',
+    martell:
+      '<circle cx="50" cy="50" r="13"/>' +
+      (function () { var s = ''; for (var i = 0; i < 12; i++) { var a = i / 12 * Math.PI * 2;
+        s += '<path d="M' + (50 + Math.cos(a) * 18).toFixed(1) + ' ' + (50 + Math.sin(a) * 18).toFixed(1) + ' L' + (50 + Math.cos(a) * (i % 2 ? 24 : 29)).toFixed(1) + ' ' + (50 + Math.sin(a) * (i % 2 ? 24 : 29)).toFixed(1) + '"/>'; } return s; })() +
+      '<path d="M24 80 L76 20"/><path d="M76 20 L68 22 L74 28 Z"/><path d="M28 75 L32 79"/>',
+    arryn:
+      '<path d="M62 22 A22 22 0 1 0 62 62 A17 17 0 1 1 62 22 Z"/>' +
+      '<path d="M50 70 L44 58 L30 50 L42 52 L48 46 L52 30 L54 46 L60 52 L72 50 L58 58 Z"/><path d="M47 70 L50 78 L53 70"/>',
+    tully:
+      '<path d="M24 60 C30 40 46 28 64 32 C70 33 76 30 80 26 C78 32 79 38 76 42 C70 50 58 52 46 48 C38 46 30 50 24 60 Z"/>' +
+      '<path d="M64 32 L62 26 L56 30"/><path d="M48 48 L46 54 L54 50"/><circle cx="70" cy="36" r="1.4"/>' +
+      '<path d="M18 70 Q26 65 34 70 T50 70 T66 70 T82 70"/><path d="M18 78 Q26 73 34 78 T50 78 T66 78 T82 78"/>'
+  };
+
+  var X = {
+    bolton:
+      '<path d="M32 28 L68 72 M68 28 L32 72"/><circle cx="50" cy="33" r="5"/><path d="M50 38 V60 M50 44 L38 36 M50 44 L62 36 M50 60 L42 72 M50 60 L58 72"/>' +
+      '<path d="M44 80 q0 4 2 6 M56 80 q0 4 -2 6"/>',
+    mormont:
+      '<path d="M30 58 C30 40 38 30 50 30 C62 30 70 40 70 58 C70 70 62 76 50 76 C38 76 30 70 30 58 Z"/>' +
+      '<circle cx="36" cy="32" r="6"/><circle cx="64" cy="32" r="6"/><path d="M44 52 h0.1 M56 52 h0.1" stroke-width="3"/><path d="M44 62 Q50 58 56 62 L50 68 Z"/>',
+    karstark:
+      '<circle cx="50" cy="50" r="7"/>' +
+      (function () { var s = ''; for (var i = 0; i < 16; i++) { var a = i / 16 * Math.PI * 2, L = i % 2 ? 20 : 32;
+        s += '<path d="M' + (50 + Math.cos(a) * 11).toFixed(1) + ' ' + (50 + Math.sin(a) * 11).toFixed(1) + ' L' + (50 + Math.cos(a) * L).toFixed(1) + ' ' + (50 + Math.sin(a) * L).toFixed(1) + '"/>'; } return s; })(),
+    umber:
+      '<rect x="26" y="36" width="16" height="10" rx="5"/><rect x="58" y="36" width="16" height="10" rx="5"/><path d="M42 41 L46 41 M54 41 L58 41"/>' +
+      '<path d="M46 37 L49 45 M54 37 L51 45"/><rect x="30" y="56" width="16" height="10" rx="5" transform="rotate(-20 38 61)"/><rect x="54" y="56" width="16" height="10" rx="5" transform="rotate(20 62 61)"/><path d="M50 22 V30 M50 72 V80"/>',
+    reed:
+      '<path d="M28 60 C34 52 46 50 56 52 C64 53 70 50 74 44 C74 52 70 58 62 60 C52 62 40 62 28 60 Z"/><path d="M36 60 L32 68 M48 61 L46 69 M58 60 L60 68"/>' +
+      '<path d="M68 48 h0.1" stroke-width="3"/><path d="M28 60 C22 62 18 58 20 54"/><path d="M24 80 V66 M30 80 V70 M70 80 V68 M76 80 V72"/><path d="M20 82 H80"/>',
+    manderly:
+      '<path d="M50 22 V78 M40 22 V32 Q40 38 50 38 Q60 38 60 32 V22"/><path d="M38 22 L40 16 L42 22 M48 22 L50 16 L52 22 M58 22 L60 16 L62 22"/>' +
+      '<path d="M22 62 Q30 56 38 62 T54 62 T70 62 T86 62 M22 72 Q30 66 38 72 T54 72 T70 72 T86 72"/>',
+    frey:
+      '<path d="M24 78 V30 H38 V78 M62 78 V30 H76 V78"/><path d="M24 30 V24 H28 V30 M34 30 V24 H38 V30 M62 30 V24 H66 V30 M72 30 V24 H76 V30"/>' +
+      '<path d="M38 52 Q50 44 62 52 M38 58 H62"/><path d="M29 42 h2 M69 42 h2 M29 62 h2 M69 62 h2"/><path d="M18 78 H82"/><path d="M22 84 Q30 80 38 84 T54 84 T70 84 T86 84"/>',
+    royce:
+      '<circle cx="36" cy="36" r="3"/><circle cx="64" cy="36" r="3"/><circle cx="50" cy="50" r="3"/><circle cx="36" cy="64" r="3"/><circle cx="64" cy="64" r="3"/>' +
+      '<path d="M24 24 h6 M34 24 l3 -4 l3 4 M44 24 h4 v-4 M54 24 l4 -4 M62 24 h6 M72 22 v4"/><path d="M24 78 l4 -4 M32 78 h6 M42 78 v-4 h4 M52 78 l3 -4 l3 4 M64 78 h6 M74 74 v4"/>',
+    clegane:
+      (function () { var s = ''; [[50, 30], [34, 58], [66, 58]].forEach(function (c) { var x = c[0], y = c[1];
+        s += '<path d="M' + (x - 9) + ' ' + (y - 4) + ' L' + (x - 7) + ' ' + (y - 12) + ' L' + (x - 3) + ' ' + (y - 6) + ' L' + (x + 3) + ' ' + (y - 6) + ' L' + (x + 7) + ' ' + (y - 12) + ' L' + (x + 9) + ' ' + (y - 4) + ' L' + (x + 6) + ' ' + (y + 6) + ' L' + x + ' ' + (y + 11) + ' L' + (x - 6) + ' ' + (y + 6) + ' Z"/>' +
+          '<path d="M' + (x - 2) + ' ' + (y + 6) + ' H' + (x + 2) + '"/>'; }); return s; })(),
+    tarly:
+      '<path d="M38 20 Q66 50 38 80"/><path d="M38 20 L38 80"/><path d="M24 50 H72 M66 45 L72 50 L66 55 M26 46 L22 50 L26 54"/>',
+    hightower:
+      '<path d="M32 80 H68 M35 80 V66 H65 V80 M39 66 V52 H61 V66 M43 52 V38 H57 V52 M46 38 V28 H54 V38"/>' +
+      '<path d="M50 26 C46 22 46 16 50 12 C50 16 53 17 53 20 C55 18 55 16 55 15 C57 19 55 24 50 26 Z"/><path d="M50 58 V62 M50 44 V47"/>',
+    florent:
+      '<path d="M50 70 L38 50 L36 32 L44 40 L50 36 L56 40 L64 32 L62 50 Z"/><path d="M44 50 L47 51 M56 50 L53 51 M48 64 H52"/>' +
+      (function () { var s = ''; for (var i = 0; i < 10; i++) { var a = i / 10 * Math.PI * 2; s += '<circle cx="' + (50 + Math.cos(a) * 31).toFixed(1) + '" cy="' + (52 + Math.sin(a) * 31).toFixed(1) + '" r="2.6"/>'; } return s; })(),
+    tarth:
+      '<path d="M50 18 V84 M14 50 H86"/><circle cx="34" cy="34" r="6"/><path d="M34 22 V25 M34 43 V46 M22 34 H25 M43 34 H46"/>' +
+      '<path d="M70 28 A8 8 0 1 0 70 42 A6 6 0 1 1 70 28 Z"/><path d="M34 58 A8 8 0 1 0 34 72 A6 6 0 1 1 34 58 Z"/><circle cx="66" cy="66" r="6"/><path d="M66 54 V57 M66 75 V78 M54 66 H57 M75 66 H78"/>',
+    velaryon:
+      '<path d="M54 24 C64 24 66 34 58 38 C50 42 46 50 52 58 C58 66 54 76 44 76 C38 76 36 70 40 68 C44 66 46 70 44 72"/>' +
+      '<path d="M54 24 L46 22 L50 30 M58 38 C66 44 64 52 58 56"/><path d="M56 28 h0.1" stroke-width="3"/><path d="M50 30 L44 34 L50 38"/>',
+    dayne:
+      '<path d="M50 84 V40 M44 40 H56 M50 40 L47 30 L50 18 L53 30 Z" transform="rotate(0)"/><path d="M42 80 H58"/>' +
+      '<path d="M72 22 L74 28 L80 28 L75 32 L77 38 L72 34 L67 38 L69 32 L64 28 L70 28 Z"/><path d="M66 40 L58 52 M70 42 L64 50"/>'
+  };
+  for (var k in X) E[k] = X[k];
+  window.GOT_EMBLEM = function (id, withShield) {
+    return '<svg class="emblem" viewBox="0 0 100 100" aria-hidden="true" focusable="false">' + (withShield === false ? '' : shield) + '<g class="e-art">' + E[id] + '</g></svg>';
+  };
+})();
