@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="css/acabamento.css">
 <link rel="stylesheet" href="css/casas.css">
 <link rel="stylesheet" href="css/historia.css">
+<link rel="stylesheet" href="css/mapas.css">
 </head>
 <body>
 <header class="nav" id="nav">
@@ -137,15 +138,22 @@
         </div>
       </div>
       </div>
-      <aside class="map-side" aria-live="polite">
+      <aside class="map-side">
+        <div class="place" id="place" aria-live="polite">
+          <p class="regiao" id="place-region">Toque num lugar ou escolha uma jornada</p>
+          <h3 id="place-name" hidden></h3>
+          <p id="place-text" hidden></p>
+          <div class="etapas" id="etapas" hidden>
+            <ol id="etapas-lista"></ol>
+            <div class="etapas-nav">
+              <button type="button" id="etapa-ant">Anterior</button>
+              <button type="button" id="etapa-prox">Próxima parada</button>
+            </div>
+          </div>
+        </div>
         <div class="journeys" role="group" aria-labelledby="j-title">
           <p class="mono" id="j-title">Jornadas</p>
           <div class="j-list" id="j-list"></div>
-        </div>
-        <div class="place" id="place">
-          <h3 id="place-name">Westeros</h3>
-          <p class="regiao" id="place-region">Escolha um lugar</p>
-          <p id="place-text">Toque num lugar para ler sobre ele, ou escolha uma jornada para ver o caminho de um personagem. Arraste o mapa para mover e use + e − para aproximar.</p>
         </div>
       </aside>
     </div>

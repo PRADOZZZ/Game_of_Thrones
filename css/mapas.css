@@ -1,0 +1,96 @@
+/* O Mapa: o quadro inteiro numa tela, controles fora do desenho, jornadas parada por parada */
+.mapas{scroll-margin-top:52px;padding-block:clamp(20px,3vw,40px) clamp(40px,5vw,72px)}
+.mapas-topo{display:grid;justify-items:center;gap:6px;margin-bottom:clamp(14px,1.6vw,22px)}
+.mapas-topo h2{font-size:clamp(2rem,3vw,2.9rem);line-height:1}
+.mapas-topo .tabs{justify-content:center;gap:clamp(14px,2.4vw,36px)}
+.mapas-topo .tabs button{margin:0;padding:10px 2px;font-size:clamp(17px,1.6vw,22px);white-space:nowrap}
+
+/* controles numa faixa abaixo do quadro, em todos os tamanhos */
+.map-ctl{position:static;inset:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;pointer-events:auto}
+.map-ctl .map-zoom{position:static;flex-direction:row;background:none}
+.map-ctl .map-zoom button{width:44px;height:44px}
+.map-ctl .map-zoom button+button{border-top:0;border-left:1px solid var(--linha)}
+.relevo-btn{padding:12px 16px}
+
+/* notebook: quadro + coluna lateral cabem entre o menu e a borda de baixo */
+#painel-mundo .map-ui{grid-template-columns:minmax(0,1fr) clamp(280px,23vw,340px);gap:clamp(16px,1.6vw,24px);align-items:stretch}
+#painel-mundo .map-frame{aspect-ratio:auto;height:min(calc(100svh - 282px),calc((100vw - 420px) / 1.6));min-height:320px;max-height:none}
+.map-side{max-height:calc(100svh - 228px);overflow:hidden;display:flex;flex-direction:column;gap:14px}
+.map-side .journeys{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+
+/* cartão do lugar ou da parada */
+.place{border-left:2px solid var(--vermelho);padding:2px 0 2px 16px;flex:none}
+.place .regiao{margin:0;font:italic 500 16px/1.3 var(--d);color:var(--suave)}
+.place h3{margin:4px 0 6px;font:500 clamp(26px,2.2vw,32px)/1.05 var(--d);color:var(--texto)}
+.place p:not(.regiao){margin:0;font-size:15px;line-height:1.5;color:color-mix(in srgb,var(--texto) 86%,transparent);text-wrap:pretty}
+.etapas{margin-top:12px}
+.etapas ol{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:4px 0;counter-reset:e}
+.etapas li{display:flex;align-items:center}
+.etapas li+li::before{content:"";width:14px;height:1px;background:var(--linha);margin:0 4px}
+.etapas li button{counter-increment:e;border:0;background:none;padding:6px 2px;min-height:32px;cursor:pointer;font:italic 500 15px/1 var(--d);color:var(--suave);transition:color .2s ease}
+.etapas li button.feita{color:oklch(70% .1 40)}
+.etapas li button[aria-current]{color:var(--texto);text-decoration:underline;text-decoration-color:var(--vermelho);text-underline-offset:5px;text-decoration-thickness:2px}
+.etapas li button:hover{color:var(--texto)}
+.etapas-nav{display:flex;gap:8px}
+.etapas-nav button{flex:1;min-height:44px;padding:10px 12px;border:1px solid var(--linha);background:none;color:var(--texto);cursor:pointer;font:500 16px/1 var(--d);transition:border-color .2s ease,background-color .2s ease}
+.etapas-nav button:last-child{border-color:var(--vermelho);background:oklch(32% .11 27 / .35)}
+.etapas-nav button:hover:not(:disabled){border-color:var(--suave)}
+.etapas-nav button:disabled{opacity:.35;cursor:default}
+.etapas-nav button:active:not(:disabled){transform:scale(.97)}
+
+/* lista de jornadas mais curta */
+.journeys button{padding:8px 0;font-size:16px!important;line-height:1.25}
+.journeys button svg{width:26px;height:26px}
+
+/* caminho: trilha apagada + brasa que avança */
+.map-svg .route.route{stroke:oklch(70% .05 60);stroke-width:2;stroke-dasharray:5 7;opacity:0;filter:none}
+.map-svg .route.route.on{opacity:.55}
+.map-svg .route-prog{fill:none;stroke:oklch(72% .17 45);stroke-width:3.2;stroke-linecap:round;filter:drop-shadow(0 0 2px rgba(0,0,0,.95))}
+.pin.on i{transform:rotate(45deg) scale(1.9)}
+.pin.on span{font-size:17px}
+.pin.esq span{left:auto;right:22px}
+
+/* rótulos do 3D */
+.mapa-3d-nomes span{transition:opacity .2s ease}
+.mapa-3d-nomes span.parada{color:oklch(84% .1 50)}
+.mapa-3d-nomes span.parada b{background:var(--vermelho);border-color:oklch(80% .1 40)}
+.mapa-3d-nomes span.atual{font-size:18px;color:#fff}
+
+/* Westeros e as casas: quadro maior, sem desfoque de zoom exagerado */
+@media (min-width:1101px){#painel-westeros .map-ui{grid-template-columns:minmax(0,min(560px,calc((100svh - 200px) * .8))) minmax(0,1fr)}}
+#painel-westeros .chips{justify-content:center}
+
+@media (max-width:1100px){
+  #painel-mundo .map-ui{grid-template-columns:1fr}
+  #painel-mundo .map-frame{height:min(60svh,calc(100vw / 1.2))}
+  .map-side{max-height:none;overflow:visible}
+  .map-side .journeys{overflow:visible}
+}
+@media (max-width:640px){
+  .mapas{padding-inline:12px}
+  .mapas-topo .tabs{gap:16px}
+  .mapas-topo .tabs button{font-size:17px}
+  #painel-mundo .map-frame{height:56svh}
+  #map-svg .region.big{letter-spacing:.16em}
+  #painel-westeros .chips{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin-inline:-12px;padding:0 12px 6px;scrollbar-width:none}
+  #painel-westeros .chips button{flex:none}
+}
+@media (max-width:380px){.mapas-topo .tabs button{font-size:15.5px}}
+/* celular deitado: quadro e controles na mesma tela */
+@media (max-height:520px) and (orientation:landscape){
+  #painel-mundo .map-ui{grid-template-columns:minmax(0,1fr) 260px}
+  #painel-mundo .map-frame{height:calc(100svh - 132px);min-height:0}
+  .map-side{max-height:calc(100svh - 72px);overflow:hidden}
+  .map-side .journeys{overflow-y:auto}
+  .place h3{font-size:22px}
+  .place p:not(.regiao){font-size:14px}
+}
+/* nomes de região crescem menos que o mapa quando se aproxima */
+#map-svg .region{font-size:calc(30px * (.42 + .58 * var(--inv,1)))}
+#map-svg .region.big{font-size:calc(40px * (.42 + .58 * var(--inv,1)))}
+#map-svg .sea{font-size:calc(18px * (.42 + .58 * var(--inv,1)))}
+@media (max-width:640px){
+  #map-svg .region{font-size:calc(46px * (.42 + .58 * var(--inv,1)))}
+  #map-svg .region.big{font-size:calc(34px * (.42 + .58 * var(--inv,1)))}
+  #map-svg .sea{font-size:calc(26px * (.42 + .58 * var(--inv,1)))}
+}
